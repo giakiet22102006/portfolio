@@ -1,0 +1,39 @@
+{
+  "name": "giakiet-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal Hub & Engineering Portfolio for Nguyễn Gia Kiệt (@giakiet22102006) — Frontend & Full-Stack Web Engineer.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "prepare": "lefthook install || true"
+  },
+  "dependencies": {
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "eslint": "^9.26.0",
+    "eslint-config-next": "^16.5.1",
+    "lefthook": "^1.11.13",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

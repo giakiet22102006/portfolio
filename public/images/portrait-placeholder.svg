@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EBE8E1" />
+  <rect x="32" y="32" width="736" height="936" stroke="#141413" stroke-opacity="0.14" stroke-width="1.5" />
+  <line x1="32" y1="220" x2="768" y2="220" stroke="#141413" stroke-opacity="0.1" stroke-width="1" />
+  <line x1="32" y1="780" x2="768" y2="780" stroke="#141413" stroke-opacity="0.1" stroke-width="1" />
+  <line x1="400" y1="32" x2="400" y2="968" stroke="#141413" stroke-opacity="0.06" stroke-width="1" />
+  <circle cx="400" cy="430" r="108" stroke="#141413" stroke-opacity="0.24" stroke-width="1.5" />
+  <path d="M220 780C235 645 304 585 400 585C496 585 565 645 580 780" stroke="#141413" stroke-opacity="0.24" stroke-width="1.5" />
+  <circle cx="400" cy="430" r="6" fill="#B8350E" />
+  <text x="64" y="96" fill="#141413" fill-opacity="0.78" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20">PORTRAIT FRAME · 4:5</text>
+  <text x="64" y="130" fill="#4A4844" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18">Nguyen Gia Kiet · HCMUTE K24</text>
+  <text x="400" y="852" text-anchor="middle" fill="#141413" font-family="ui-sans-serif, system-ui, sans-serif" font-size="44" font-weight="600" letter-spacing="-1.5">NGK</text>
+  <text x="400" y="896" text-anchor="middle" fill="#625F59" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16">public/images/portrait.webp</text>
+</svg>

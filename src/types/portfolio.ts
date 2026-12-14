@@ -1,0 +1,108 @@
+import type { z } from "zod";
+import type {
+  ArchitectureDecisionSchema,
+  LocaleSchema,
+  LocalizedTextSchema,
+  MilestoneSchema,
+  ProfileSchema,
+  ProjectCaseStudySchema,
+  ProjectMetricSchema,
+  SkillGroupSchema,
+} from "@/data/schema";
+
+export type Locale = z.infer<typeof LocaleSchema>;
+export type LocalizedText = z.infer<typeof LocalizedTextSchema>;
+export type ProjectMetric = z.infer<typeof ProjectMetricSchema>;
+export type ArchitectureDecision = z.infer<typeof ArchitectureDecisionSchema>;
+export type ProjectCaseStudy = z.infer<typeof ProjectCaseStudySchema>;
+export type Milestone = z.infer<typeof MilestoneSchema>;
+export type SkillGroup = z.infer<typeof SkillGroupSchema>;
+export type Profile = z.infer<typeof ProfileSchema>;
+
+export interface GitHubRepoStats {
+  stars: number;
+  forks: number;
+  source: "live" | "fallback";
+}
+
+export interface Dictionary {
+  meta: {
+    title: string;
+    description: string;
+  };
+  nav: {
+    skipToContent: string;
+    work: string;
+    craft: string;
+    journey: string;
+    contact: string;
+    switchLangLabel: string;
+    switchThemeToDark: string;
+    switchThemeToLight: string;
+  };
+  hero: {
+    headline: string;
+    supporting: string;
+    primaryCta: string;
+    secondaryLink: string;
+    availability: string;
+    locationLabel: string;
+    verificationLabel: string;
+    verificationValue: string;
+    verificationNote: string;
+  };
+  work: {
+    heading: string;
+    intro: string;
+    readCaseStudy: string;
+    liveSite: string;
+    sourceCode: string;
+    starsLabel: string;
+    forksLabel: string;
+    roleLabel: string;
+    stackLabel: string;
+  };
+  craft: {
+    heading: string;
+    intro: string;
+  };
+  journey: {
+    heading: string;
+    intro: string;
+  };
+  contact: {
+    heading: string;
+    intro: string;
+    copyEmail: string;
+    copiedEmail: string;
+    openMail: string;
+    githubProfile: string;
+    responseNote: string;
+  };
+  caseStudy: {
+    backToWork: string;
+    problemHeading: string;
+    solutionHeading: string;
+    engineeringHeading: string;
+    decisionsHeading: string;
+    rationaleLabel: string;
+    tradeoffLabel: string;
+    verifiedProofHeading: string;
+    visitLive: string;
+    inspectRepo: string;
+    nextProject: string;
+    roleLabel: string;
+    yearLabel: string;
+    stackLabel: string;
+  };
+  footer: {
+    builtWith: string;
+    sourceNote: string;
+    backToTop: string;
+  };
+  notFound: {
+    title: string;
+    description: string;
+    backHome: string;
+  };
+}

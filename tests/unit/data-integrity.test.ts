@@ -1,0 +1,88 @@
+import { describe, expect, it } from "vitest";
+import { en } from "@/data/locales/en";
+import { vi } from "@/data/locales/vi";
+import { milestones, profile, skillGroups } from "@/data/profile";
+import { getProjectBySlug, projects } from "@/data/projects";
+import {
+  MilestoneSchema,
+  ProfileSchema,
+  ProjectCaseStudySchema,
+  SkillGroupSchema,
+} from "@/data/schema";
+
+function collectKeys(obj: Record<string, unknown>, prefix = ""): string[] {
+  const keys: string[] = [];
+  for (const [key, value] of Object.entries(obj)) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+      keys.push(...collectKeys(value as Record<string, unknown>, path));
+    } else {
+      keys.push(path);
+    }
+  }
+  return keys.sort();
+}
+
+describe("Portfolio data integrity", () => {
+  it("validates profile, milestones, skills, and projects against Zod schemas", () => {
+    expect(() => ProfileSchema.parse(profile)).not.toThrow();
+    expect(() => MilestoneSchema.array().parse(milestones)).not.toThrow();
+    expect(() => SkillGroupSchema.array().parse(skillGroups)).not.toThrow();
+    expect(() => ProjectCaseStudySchema.array().parse(projects)).not.toThrow();
+  });
+
+  it("exposes all 3 featured case studies with unique slugs", () => {
+    const slugs = projects.map((project) => project.slug);
+    expect(slugs).toEqual([
+      "travelvn",
+      "vn-itjobs",
+      "antigravity-custom-theme-skill",
+    ]);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(getProjectBySlug("travelvn")?.name).toBe("TravelVN (VN.TRAVEL)");
+    expect(getProjectBySlug("missing-slug")).toBeUndefined();
+  });
+
+  it("maintains exact key parity and non-empty values between VI and EN dictionaries", () => {
+    const viKeys = collectKeys(vi as unknown as Record<string, unknown>);
+    const enKeys = collectKeys(en as unknown as Record<string, unknown>);
+    expect(viKeys).toEqual(enKeys);
+
+    const checkNoEmDash = (value: unknown, path: string) => {
+      if (typeof value === "string") {
+        expect(value.trim().length, `${path} should be non-empty`).toBeGreaterThan(0);
+        expect(value, `${path} must not contain em-dash`).not.toContain("—");
+        expect(value, `${path} must not contain spaced en-dash`).not.toContain(" – ");
+        return;
+      }
+      if (typeof value === "object" && value !== null) {
+        for (const [k, v] of Object.entries(value)) {
+          checkNoEmDash(v, `${path}.${k}`);
+        }
+      }
+    };
+
+    checkNoEmDash(vi, "vi");
+    checkNoEmDash(en, "en");
+    checkNoEmDash(profile, "profile");
+    checkNoEmDash(skillGroups, "skillGroups");
+    checkNoEmDash(milestones, "milestones");
+    checkNoEmDash(projects, "projects");
+  });
+
+  it("exposes verified engineering metrics and real WebP previews for flagship web apps", () => {
+    const travelvn = getProjectBySlug("travelvn");
+    const vnitjobs = getProjectBySlug("vn-itjobs");
+
+    expect(travelvn?.preview.image).toBe("/images/projects/travelvn.webp");
+    expect(vnitjobs?.preview.image).toBe("/images/projects/vnitjobs.webp");
+    expect(travelvn?.links.repo).toBe("https://github.com/giakiet22102006/TravelVN");
+    expect(vnitjobs?.links.repo).toBe("https://github.com/giakiet22102006/tuyen-dung-IT");
+    expect(vnitjobs?.stack).toContain("MongoDB");
+    expect(vnitjobs?.metrics.some((m) => m.value.includes("747"))).toBe(true);
+    expect(vnitjobs?.metrics.some((m) => m.value.includes("1–5 ms"))).toBe(true);
+    expect(travelvn?.metrics.some((m) => m.value.includes("259+"))).toBe(true);
+    expect(vi.hero.verificationValue).toBe("1,000+ Automated Tests");
+    expect(en.hero.verificationValue).toBe("1,000+ Automated Tests");
+  });
+});
