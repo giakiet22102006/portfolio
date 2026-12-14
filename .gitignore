@@ -46,3 +46,6 @@ Thumbs.db
 note.txt
 notes.txt
 PROJECT_BRIEF.md
+
+.vercel
+.env*
