@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-bricolage-grotesque), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -91,20 +92,22 @@ body {
 
 /* Editorial typography tokens */
 .text-hero {
+  font-family: var(--font-display);
   font-size: clamp(2.25rem, 4.7vw, 3.85rem);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
   text-wrap: balance;
   overflow-wrap: break-word;
   min-width: 0;
 }
 
 .text-section-heading {
+  font-family: var(--font-display);
   font-size: var(--text-heading);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 700;
   overflow-wrap: break-word;
   min-width: 0;
 }

@@ -18,6 +18,9 @@ export const vi: Dictionary = {
   },
   hero: {
     headline: "Xây dựng ứng dụng web sắc nét từ giao diện đến cơ sở dữ liệu.",
+    headlinePrefix: "Xây dựng ứng dụng web",
+    headlineAccent: "sắc nét",
+    headlineSuffix: "từ giao diện đến cơ sở dữ liệu.",
     supporting:
       "Nguyễn Gia Kiệt, sinh viên K24 CNTT tại HCMUTE. Đam mê độ chỉn chu Frontend và chủ động làm chủ Full-Stack để tự vận hành sản phẩm web thực tế.",
     primaryCta: "Xem dự án tiêu biểu",

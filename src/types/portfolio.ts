@@ -52,6 +52,9 @@ export interface Dictionary {
   };
   hero: {
     headline: string;
+    headlinePrefix: string;
+    headlineAccent: string;
+    headlineSuffix: string;
     supporting: string;
     primaryCta: string;
     secondaryLink: string;

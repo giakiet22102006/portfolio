@@ -27,7 +27,11 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
       <div className="mx-auto max-w-[1160px] px-6 pb-16 pt-8 sm:px-10 sm:pt-10 lg:pb-24 lg:pt-12">
       {/* Monumental full-width editorial headline (exempt from 3-size body scale) */}
       <h1 id="hero-heading" className="text-hero max-w-[24ch] text-ink">
-        {dict.hero.headline}
+        {dict.hero.headlinePrefix}{" "}
+        <span className="text-accent underline decoration-accent/35 decoration-2 underline-offset-[6px]">
+          {dict.hero.headlineAccent}
+        </span>{" "}
+        {dict.hero.headlineSuffix}
       </h1>
 
       {/* Architectural 1px Swiss hairline dividing display headline from grid stage */}
@@ -42,10 +46,14 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
             <div className="flex flex-wrap items-center gap-6">
               <a
                 href="#work"
-                className="interactive-link inline-flex h-11 items-center gap-2 rounded-[6px] bg-accent px-5 text-meta-scale font-medium text-accent-ink hover:bg-accent-hover"
+                className="group inline-flex h-11 items-center gap-2 rounded-[6px] bg-accent px-5 text-meta-scale font-medium text-accent-ink transition-[background-color,transform] duration-150 hover:bg-accent-hover active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
               >
                 <span>{dict.hero.primaryCta}</span>
-                <ArrowDownRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <ArrowDownRight
+                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
               </a>
 
               <CopyEmailButton
@@ -76,10 +84,10 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
             <div>
               <dt className="text-meta-scale text-ink-muted">{profile.role[locale]}</dt>
               <dd className="mt-1 flex items-start gap-2 text-meta-scale font-medium text-ink">
-                <span
-                  className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-accent"
-                  aria-hidden="true"
-                />
+                <span className="relative mt-1.5 flex h-2 w-2 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                </span>
                 <span>{dict.hero.availability}</span>
               </dd>
             </div>
@@ -88,7 +96,7 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
 
         {/* Right natural portrait stage */}
         <figure className="mx-auto w-full max-w-[340px] lg:col-span-4 lg:ml-auto lg:mr-0">
-          <div className="overflow-hidden rounded-[10px] border border-hairline bg-surface p-2">
+          <div className="group overflow-hidden rounded-[10px] border border-hairline bg-surface p-2 transition-colors duration-200 hover:border-hairline-strong">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[6px] bg-canvas">
               {isRealPortrait ? (
                 <Image
@@ -97,7 +105,7 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
                   fill
                   priority
                   sizes="(min-width: 1024px) 320px, (min-width: 640px) 340px, 90vw"
-                  className="object-cover object-top"
+                  className="media-zoom object-cover object-top"
                 />
               ) : (
                 <div

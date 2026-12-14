@@ -18,6 +18,9 @@ export const en: Dictionary = {
   },
   hero: {
     headline: "Building crisp web software from interface craft to database.",
+    headlinePrefix: "Building",
+    headlineAccent: "crisp web software",
+    headlineSuffix: "from interface craft to database.",
     supporting:
       "Nguyen Gia Kiet, IT undergraduate (K24) at HCMUTE. Rooted in frontend precision and expanding across the full stack to ship and operate complete web products.",
     primaryCta: "Explore selected work",
