@@ -87,6 +87,7 @@ export const ProfileSchema = z.object({
   }),
   links: z.object({
     github: z.string().url(),
+    linkedin: z.string().url(),
     emailMailto: z.string().startsWith("mailto:"),
   }),
 });

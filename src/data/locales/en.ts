@@ -107,6 +107,7 @@ export const en: Dictionary = {
     actionCopyEmail: "Copy work email",
     actionCopiedEmail: "Email copied",
     actionOpenGithub: "Open GitHub profile",
+    actionOpenLinkedin: "Open LinkedIn",
     actionSwitchLang: "Switch language to Vietnamese",
     actionToggleThemeToDark: "Switch to Dark Engineering",
     actionToggleThemeToLight: "Switch to Light Editorial",
@@ -127,6 +128,7 @@ export const en: Dictionary = {
     copiedEmail: "Email copied",
     openMail: "Open mail client",
     githubProfile: "View GitHub (@giakiet22102006)",
+    linkedinProfile: "LinkedIn profile",
     responseNote: "Typically responds within 24 hours on weekdays.",
   },
   caseStudy: {

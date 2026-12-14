@@ -107,6 +107,7 @@ export const vi: Dictionary = {
     actionCopyEmail: "Sao chép email công việc",
     actionCopiedEmail: "Đã sao chép email",
     actionOpenGithub: "Mở hồ sơ GitHub",
+    actionOpenLinkedin: "Mở LinkedIn",
     actionSwitchLang: "Chuyển ngôn ngữ sang English",
     actionToggleThemeToDark: "Chuyển sang Dark Engineering",
     actionToggleThemeToLight: "Chuyển sang Light Editorial",
@@ -127,6 +128,7 @@ export const vi: Dictionary = {
     copiedEmail: "Đã sao chép email",
     openMail: "Mở ứng dụng gửi thư",
     githubProfile: "Xem GitHub (@giakiet22102006)",
+    linkedinProfile: "Hồ sơ LinkedIn",
     responseNote: "Phản hồi trong vòng 24 giờ vào các ngày trong tuần.",
   },
   caseStudy: {

@@ -35,6 +35,7 @@ export const profile: Profile = ProfileSchema.parse({
   },
   links: {
     github: "https://github.com/giakiet22102006",
+    linkedin: "https://www.linkedin.com/in/giakietdev",
     emailMailto: "mailto:giakiet2210.work@gmail.com",
   },
 });

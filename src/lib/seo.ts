@@ -30,6 +30,6 @@ export function buildPersonJsonLd() {
       "@type": "CollegeOrUniversity",
       name: "Ho Chi Minh City University of Technology and Education (HCMUTE)",
     },
-    sameAs: [profile.links.github],
+    sameAs: [profile.links.github, profile.links.linkedin],
   };
 }

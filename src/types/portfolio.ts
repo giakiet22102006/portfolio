@@ -135,6 +135,7 @@ export interface Dictionary {
     actionCopyEmail: string;
     actionCopiedEmail: string;
     actionOpenGithub: string;
+    actionOpenLinkedin: string;
     actionSwitchLang: string;
     actionToggleThemeToDark: string;
     actionToggleThemeToLight: string;
@@ -153,6 +154,7 @@ export interface Dictionary {
     copiedEmail: string;
     openMail: string;
     githubProfile: string;
+    linkedinProfile: string;
     responseNote: string;
   };
   caseStudy: {

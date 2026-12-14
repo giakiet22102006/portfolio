@@ -18,10 +18,28 @@ export function Footer() {
           <p>{dict.footer.builtWith}</p>
         </div>
 
-        <div className="flex items-center gap-6 text-meta-scale">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-meta-scale">
           <span className="hidden text-ink-muted lg:inline">
             {dict.footer.sourceNote}
           </span>
+          <div className="flex items-center gap-4">
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="interactive-link font-medium text-ink-secondary hover:text-ink"
+            >
+              GitHub
+            </a>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="interactive-link font-medium text-ink-secondary hover:text-ink"
+            >
+              LinkedIn
+            </a>
+          </div>
           <a
             href="#top"
             className="interactive-link inline-flex items-center gap-1.5 font-medium text-ink-secondary hover:text-ink"

@@ -3,6 +3,7 @@ import { en } from "@/data/locales/en";
 import { vi } from "@/data/locales/vi";
 import { milestones, profile, skillGroups } from "@/data/profile";
 import { getProjectBySlug, projects } from "@/data/projects";
+import { buildPersonJsonLd } from "@/lib/seo";
 import {
   MilestoneSchema,
   ProfileSchema,
@@ -91,5 +92,10 @@ describe("Portfolio data integrity", () => {
     expect(en.hero.verificationValue).toBe("1,000+ Automated Tests");
     expect(vi.meta.description.length).toBeLessThanOrEqual(155);
     expect(en.meta.description.length).toBeLessThanOrEqual(155);
+    expect(profile.links.linkedin).toBe("https://www.linkedin.com/in/giakietdev");
+    expect(buildPersonJsonLd().sameAs).toEqual([
+      profile.links.github,
+      profile.links.linkedin,
+    ]);
   });
 });
