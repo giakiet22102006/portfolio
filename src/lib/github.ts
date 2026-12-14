@@ -98,7 +98,6 @@ export async function fetchMoreGitHubRepos(
   input: FetchMoreReposInput
 ): Promise<GitHubPublicRepo[]> {
   const limit = input.limit ?? DEFAULT_MORE_REPOS_LIMIT;
-  const excludedRepos = input.excludedRepos ?? DEFAULT_EXCLUDED_REPOS;
 
   try {
     const response = await fetch(
@@ -127,7 +126,7 @@ export async function fetchMoreGitHubRepos(
 
     return filterMoreGitHubRepos(payload, {
       owner: input.owner,
-      excludedRepos,
+      excludedRepos: input.excludedRepos,
       limit,
     });
   } catch (error) {
@@ -151,11 +150,12 @@ export function filterMoreGitHubRepos(
     limit?: number;
   }
 ): GitHubPublicRepo[] {
+  // Always merge default exclusions (profile/featured/self-portfolio) with caller-provided names
+  // so passing extra excludedRepos extends the filter instead of wiping defaults.
   const excludedSet = new Set<string>([
     options.owner.toLowerCase(),
-    ...(options.excludedRepos ?? DEFAULT_EXCLUDED_REPOS).map((name) =>
-      name.toLowerCase()
-    ),
+    ...DEFAULT_EXCLUDED_REPOS.map((name) => name.toLowerCase()),
+    ...(options.excludedRepos ?? []).map((name) => name.toLowerCase()),
   ]);
   const limit = Math.max(0, options.limit ?? DEFAULT_MORE_REPOS_LIMIT);
   const results: GitHubPublicRepo[] = [];

@@ -149,6 +149,16 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
         updatedAt: "2026-12-13T16:00:00Z",
       },
     ]);
+
+    // Regression guard: passing explicit excludedRepos from HomePage must still exclude self "portfolio"
+    const filteredWithCallerExclusions = filterMoreGitHubRepos(raw, {
+      owner: "giakiet22102006",
+      excludedRepos: ["TravelVN", "tuyen-dung-IT", "antigravity-custom-theme-skill", "dev-toolkit"],
+      limit: 6,
+    });
+    expect(filteredWithCallerExclusions.map((repo) => repo.name)).toEqual([
+      "bithawk-victim",
+    ]);
   });
 
   it("caps filtered repositories at the requested limit", () => {
