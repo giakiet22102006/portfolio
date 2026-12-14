@@ -20,30 +20,45 @@ export function JourneySection() {
         <p className="text-body-scale text-ink-secondary">{dict.journey.intro}</p>
       </div>
 
-      <div>
-        {milestones.map((item, index) => (
-          <MotionReveal key={item.id} delay={index * 0.04}>
-            <div className="grid grid-cols-1 gap-3 border-t border-hairline py-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8">
-              <div className="font-mono text-meta-scale text-ink-muted tabular-nums-strict">
-                {item.period[locale]}
-              </div>
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-body-scale font-semibold text-ink">
+      {/* Vertical timeline with continuous rail and soft elevated milestone cards */}
+      <ol className="relative ml-2 space-y-6 border-l-2 border-hairline pl-7 sm:ml-3 sm:pl-9">
+        {milestones.map((item, index) => {
+          const isLatest = index === 0;
+          return (
+            <li key={item.id} className="relative">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[35px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full sm:-left-[43px] ${
+                  isLatest
+                    ? "bg-accent ring-4 ring-accent/20"
+                    : "border-2 border-hairline-strong bg-elevated"
+                }`}
+              />
+
+              <MotionReveal delay={index * 0.05}>
+                <div className="rounded-2xl border border-hairline bg-elevated p-5 shadow-xs transition-colors duration-150 hover:border-hairline-strong sm:p-6">
+                  <div className="flex flex-wrap items-center gap-2.5 pb-2.5">
+                    <span className="rounded-full bg-surface px-3 py-0.5 text-[13px] font-medium text-ink-secondary tabular-nums-strict">
+                      {item.period[locale]}
+                    </span>
+                    <span className="text-[13px] font-medium text-ink-muted">
+                      {item.organization}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-[19px] font-bold tracking-[-0.015em] text-ink">
                     {item.title[locale]}
                   </h3>
-                  <span className="font-mono text-meta-scale text-ink-muted">
-                    {item.organization}
-                  </span>
+
+                  <p className="mt-2 max-w-[66ch] text-body-scale text-ink-secondary">
+                    {item.description[locale]}
+                  </p>
                 </div>
-                <p className="text-body-scale max-w-[62ch] text-ink-secondary">
-                  {item.description[locale]}
-                </p>
-              </div>
-            </div>
-          </MotionReveal>
-        ))}
-      </div>
+              </MotionReveal>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

@@ -23,7 +23,11 @@ export const ArchitectureDecisionSchema = z.object({
 export const ProjectCaseStudySchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
-  year: z.string().regex(/^\d{4}(\s*[–-]\s*(\d{4}|nay|present))?$/i),
+  year: z
+    .string()
+    .regex(
+      /^(?:(?:0[1-9]|1[0-2])\/)?\d{4}(\s*[–-]\s*(?:(?:0[1-9]|1[0-2])\/)?(\d{4}|nay|present))?$/i
+    ),
   category: LocalizedTextSchema,
   role: LocalizedTextSchema,
   tagline: LocalizedTextSchema,

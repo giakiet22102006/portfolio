@@ -500,7 +500,7 @@ function CommandPaletteDialog({ onClose }: CommandPaletteDialogProps) {
                                 {item.label}
                               </span>
                               {item.subtitle ? (
-                                <span className="block truncate font-mono text-[13px] text-ink-muted">
+                                <span className="block truncate text-[13px] text-ink-muted">
                                   {item.subtitle}
                                 </span>
                               ) : null}
@@ -529,26 +529,26 @@ function CommandPaletteDialog({ onClose }: CommandPaletteDialogProps) {
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-surface/60 px-4 py-2.5 text-[13px] text-ink-muted">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded-[4px] border border-hairline bg-elevated px-1.5 py-0.5 font-mono text-[12px] text-ink">
+              <kbd className="rounded-md border border-hairline bg-elevated px-1.5 py-0.5 font-sans text-[12px] font-medium text-ink">
                 ↑↓
               </kbd>
               <span>{dict.commandPalette.hintNavigate}</span>
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded-[4px] border border-hairline bg-elevated px-1.5 py-0.5 font-mono text-[12px] text-ink">
+              <kbd className="rounded-md border border-hairline bg-elevated px-1.5 py-0.5 font-sans text-[12px] font-medium text-ink">
                 Enter
               </kbd>
               <span>{dict.commandPalette.hintSelect}</span>
             </span>
             <span className="inline-flex items-center gap-1">
-              <kbd className="rounded-[4px] border border-hairline bg-elevated px-1.5 py-0.5 font-mono text-[12px] text-ink">
+              <kbd className="rounded-md border border-hairline bg-elevated px-1.5 py-0.5 font-sans text-[12px] font-medium text-ink">
                 Esc
               </kbd>
               <span>{dict.commandPalette.hintClose}</span>
             </span>
           </div>
 
-          <span aria-live="polite" className="font-mono text-[13px] text-accent">
+          <span aria-live="polite" className="text-[13px] font-medium text-accent">
             {copiedFeedback ? dict.commandPalette.actionCopiedEmail : ""}
           </span>
         </div>
@@ -608,10 +608,10 @@ export function CommandPalette() {
         aria-haspopup="dialog"
         aria-expanded={open}
         title={`${dict.commandPalette.triggerLabel} (${shortcutText})`}
-        className="interactive-link inline-flex h-9 items-center gap-2 rounded-[6px] border border-hairline bg-surface/60 px-2.5 text-ink-secondary hover:border-hairline-strong hover:bg-elevated hover:text-ink"
+        className="interactive-link inline-flex h-9 items-center gap-2 rounded-lg border border-hairline bg-surface/60 px-2.5 text-ink-secondary hover:border-hairline-strong hover:bg-elevated hover:text-ink"
       >
         <Search className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-        <kbd className="hidden font-mono text-[13px] font-medium text-ink-muted sm:inline">
+        <kbd className="hidden font-sans text-[13px] font-medium text-ink-muted sm:inline">
           {shortcutText}
         </kbd>
       </button>

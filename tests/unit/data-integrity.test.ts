@@ -75,6 +75,9 @@ describe("Portfolio data integrity", () => {
     const vnitjobs = getProjectBySlug("vn-itjobs");
     const antigravity = getProjectBySlug("antigravity-custom-theme-skill");
 
+    expect(travelvn?.year).toBe("11/2026");
+    expect(vnitjobs?.year).toBe("10/2026");
+    expect(antigravity?.year).toBe("11/2026");
     expect(travelvn?.preview.image).toBe("/images/projects/travelvn.webp");
     expect(vnitjobs?.preview.image).toBe("/images/projects/vnitjobs.webp");
     expect(antigravity?.preview.image).toBe("/images/projects/antigravity-theme.webp");

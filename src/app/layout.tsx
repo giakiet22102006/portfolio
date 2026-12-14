@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Bricolage_Grotesque,
-  IBM_Plex_Mono,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Be_Vietnam_Pro, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -12,24 +8,17 @@ import { vi } from "@/data/locales/vi";
 import { buildPersonJsonLd, getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bricolage-grotesque",
+  weight: ["600", "700"],
+  variable: "--font-be-vietnam-pro",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta-sans",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -86,7 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
+      className={`${beVietnamPro.variable} ${inter.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light" />

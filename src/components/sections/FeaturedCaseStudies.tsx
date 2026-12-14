@@ -17,12 +17,104 @@ export function FeaturedCaseStudies({
   githubStatsBySlug,
 }: FeaturedCaseStudiesProps) {
   const { locale, dict } = useLocale();
+  const [flagship, ...secondaryProjects] = projects;
+
+  const renderMetrics = (project: ProjectCaseStudy) => {
+    const liveStats = githubStatsBySlug[project.slug];
+
+    if (liveStats) {
+      return (
+        <div className="flex flex-wrap items-center gap-3 text-[13px] font-medium text-ink">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface/80 px-3 py-1 tabular-nums-strict">
+            <Star className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} aria-hidden="true" />
+            <span>
+              {liveStats.stars} {dict.work.starsLabel}
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface/80 px-3 py-1 tabular-nums-strict">
+            <GitFork className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
+            <span>
+              {liveStats.forks} {dict.work.forksLabel}
+            </span>
+          </span>
+        </div>
+      );
+    }
+
+    const verifiedMetrics = project.metrics.filter((metric) => metric.verified).slice(0, 2);
+    if (verifiedMetrics.length === 0) {
+      return null;
+    }
+
+    return (
+      <div className="flex flex-wrap items-center gap-2.5">
+        {verifiedMetrics.map((metric) => (
+          <span
+            key={metric.label.en}
+            className="inline-flex items-baseline gap-1.5 rounded-full border border-hairline bg-surface/80 px-3 py-1 text-[13px]"
+          >
+            <span className="font-semibold text-ink tabular-nums-strict">
+              {metric.value}
+            </span>
+            <span className="text-ink-muted">{metric.label[locale]}</span>
+          </span>
+        ))}
+      </div>
+    );
+  };
+
+  const renderActionRow = (project: ProjectCaseStudy) => (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-label={`${dict.work.readCaseStudy}: ${project.name}`}
+        className="group/cta interactive-link inline-flex items-center gap-1.5 text-meta-scale font-semibold text-accent hover:text-accent-hover"
+      >
+        <span>{dict.work.readCaseStudy}</span>
+        <ArrowRight className="arrow-slide h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+      </Link>
+
+      {project.links.live ? (
+        <a
+          href={project.links.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${dict.work.liveSite}: ${project.name}`}
+          className="group/ext interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
+        >
+          <span>{dict.work.liveSite}</span>
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5 motion-reduce:transform-none"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        </a>
+      ) : null}
+
+      {project.links.repo ? (
+        <a
+          href={project.links.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${dict.work.sourceCode}: ${project.name}`}
+          className="group/ext interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
+        >
+          <span>{dict.work.sourceCode}</span>
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5 motion-reduce:transform-none"
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        </a>
+      ) : null}
+    </div>
+  );
 
   return (
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="mx-auto max-w-[1160px] px-6 py-20 sm:px-10 lg:py-24"
+      className="mx-auto max-w-[1160px] px-6 py-16 sm:px-10 lg:py-24"
     >
       <div className="max-w-[60ch] space-y-3 pb-10">
         <h2 id="work-heading" className="text-section-heading text-ink">
@@ -31,152 +123,153 @@ export function FeaturedCaseStudies({
         <p className="text-body-scale text-ink-secondary">{dict.work.intro}</p>
       </div>
 
-      <div>
-        {projects.map((project, index) => {
-          const liveStats = githubStatsBySlug[project.slug];
-
-          return (
-            <MotionReveal key={project.slug} delay={index * 0.04}>
-              <article className="group grid grid-cols-1 gap-8 border-t border-hairline py-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12 lg:py-16">
-                {/* Wide editorial visual showcase frame */}
+      {/* Asymmetric Soft Bento Showcase: 1 Flagship Horizontal Card + 2 Balanced Cards Below */}
+      <div className="space-y-6">
+        {flagship ? (
+          <MotionReveal>
+            <article className="group case-study-frame overflow-hidden rounded-2xl border border-hairline bg-elevated p-5 sm:p-6 lg:p-7">
+              <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
                 <Link
-                  href={`/projects/${project.slug}`}
-                  className="case-study-frame block self-start overflow-hidden rounded-[10px] border border-hairline bg-surface p-3 sm:p-4"
+                  href={`/projects/${flagship.slug}`}
+                  aria-label={`${dict.work.readCaseStudy}: ${flagship.name}`}
+                  className="block overflow-hidden rounded-xl border border-hairline bg-surface p-2 lg:col-span-7"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-canvas">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-canvas">
                     <Image
-                      src={project.preview.image}
-                      alt={project.preview.alt[locale]}
+                      src={flagship.preview.image}
+                      alt={flagship.preview.alt[locale]}
                       fill
-                      sizes="(min-width: 1024px) 52vw, 92vw"
+                      sizes="(min-width: 1024px) 54vw, 92vw"
                       className="media-zoom object-cover object-top"
                     />
                   </div>
                 </Link>
 
-                {/* Narrative & proof column */}
-                <div className="flex min-w-0 flex-col justify-between gap-6">
-                  <div className="space-y-4">
-                    <p className="text-meta-scale text-ink-muted">
-                      <span className="font-mono tabular-nums-strict">{project.year}</span>
-                      <span className="mx-2" aria-hidden="true">·</span>
-                      <span>{project.category[locale]}</span>
-                    </p>
+                <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-5">
+                  <div className="space-y-3.5">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
+                      <span className="rounded-full bg-surface px-2.5 py-0.5 font-medium text-ink-secondary tabular-nums-strict">
+                        {flagship.year}
+                      </span>
+                      <span>{flagship.category[locale]}</span>
+                    </div>
 
                     <h3 className="text-section-heading text-ink">
                       <Link
-                        href={`/projects/${project.slug}`}
+                        href={`/projects/${flagship.slug}`}
                         className="interactive-link hover:text-accent"
                       >
-                        {project.name}
+                        {flagship.name}
                       </Link>
                     </h3>
 
-                    <p className="text-body-scale max-w-[52ch] text-ink-secondary">
-                      {project.tagline[locale]}
+                    <p className="text-body-scale text-ink-secondary">
+                      {flagship.tagline[locale]}
                     </p>
-
-                    <p className="text-body-scale max-w-[52ch] text-ink-muted">
-                      {project.summary[locale]}
-                    </p>
-                  </div>
-
-                  <div className="space-y-5 border-t border-hairline pt-5">
-                    {liveStats ? (
-                      <div className="flex flex-wrap items-center gap-5 text-meta-scale font-medium text-ink">
-                        <span className="inline-flex items-center gap-1.5 tabular-nums-strict">
-                          <Star className="h-4 w-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
-                          <span>
-                            {liveStats.stars} {dict.work.starsLabel}
-                          </span>
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 tabular-nums-strict">
-                          <GitFork className="h-4 w-4 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-                          <span>
-                            {liveStats.forks} {dict.work.forksLabel}
-                          </span>
-                        </span>
-                      </div>
-                    ) : project.metrics.some((metric) => metric.verified) ? (
-                      <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-meta-scale text-ink">
-                        {project.metrics
-                          .filter((metric) => metric.verified)
-                          .slice(0, 2)
-                          .map((metric) => (
-                            <span
-                              key={metric.label.en}
-                              className="inline-flex items-baseline gap-1.5"
-                            >
-                              <span className="font-mono font-semibold text-ink tabular-nums-strict">
-                                {metric.value}
-                              </span>
-                              <span className="text-ink-muted">{metric.label[locale]}</span>
-                            </span>
-                          ))}
-                      </div>
-                    ) : null}
 
                     <p className="text-meta-scale text-ink-muted">
-                      <span className="font-medium text-ink-secondary">
-                        {dict.work.stackLabel}:{" "}
-                      </span>
-                      {project.stack.join(" · ")}
+                      {flagship.summary[locale]}
                     </p>
+                  </div>
 
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-                      <Link
-                        href={`/projects/${project.slug}`}
-                        aria-label={`${dict.work.readCaseStudy}: ${project.name}`}
-                        className="group/cta interactive-link inline-flex items-center gap-1.5 text-meta-scale font-medium text-accent hover:text-accent-hover"
-                      >
-                        <span>{dict.work.readCaseStudy}</span>
-                        <ArrowRight
-                          className="arrow-slide h-4 w-4"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      </Link>
+                  <div className="space-y-4">
+                    {renderMetrics(flagship)}
 
-                      {project.links.live ? (
-                        <a
-                          href={project.links.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${dict.work.liveSite}: ${project.name}`}
-                          className="group/ext interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                    <ul
+                      aria-label={dict.work.stackLabel}
+                      className="flex flex-wrap gap-1.5"
+                    >
+                      {flagship.stack.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-full border border-hairline bg-canvas/80 px-2.5 py-1 text-[12px] font-medium text-ink-secondary"
                         >
-                          <span>{dict.work.liveSite}</span>
-                          <ArrowUpRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5 motion-reduce:transform-none"
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          />
-                        </a>
-                      ) : null}
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
 
-                      {project.links.repo ? (
-                        <a
-                          href={project.links.repo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${dict.work.sourceCode}: ${project.name}`}
-                          className="group/ext interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
-                        >
-                          <span>{dict.work.sourceCode}</span>
-                          <ArrowUpRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5 motion-reduce:transform-none"
-                            strokeWidth={1.5}
-                            aria-hidden="true"
-                          />
-                        </a>
-                      ) : null}
-                    </div>
+                    {renderActionRow(flagship)}
                   </div>
                 </div>
-              </article>
-            </MotionReveal>
-          );
-        })}
+              </div>
+            </article>
+          </MotionReveal>
+        ) : null}
+
+        {secondaryProjects.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {secondaryProjects.map((project, idx) => (
+              <MotionReveal key={project.slug} delay={(idx + 1) * 0.05} className="h-full">
+                <article className="group case-study-frame flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-hairline bg-elevated p-5 sm:p-6">
+                  <div className="space-y-5">
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      aria-label={`${dict.work.readCaseStudy}: ${project.name}`}
+                      className="block overflow-hidden rounded-xl border border-hairline bg-surface p-2"
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-canvas">
+                        <Image
+                          src={project.preview.image}
+                          alt={project.preview.alt[locale]}
+                          fill
+                          sizes="(min-width: 1024px) 44vw, 92vw"
+                          className="media-zoom object-cover object-top"
+                        />
+                      </div>
+                    </Link>
+
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
+                        <span className="rounded-full bg-surface px-2.5 py-0.5 font-medium text-ink-secondary tabular-nums-strict">
+                          {project.year}
+                        </span>
+                        <span>{project.category[locale]}</span>
+                      </div>
+
+                      <h3 className="text-section-heading text-ink">
+                        <Link
+                          href={`/projects/${project.slug}`}
+                          className="interactive-link hover:text-accent"
+                        >
+                          {project.name}
+                        </Link>
+                      </h3>
+
+                      <p className="text-body-scale text-ink-secondary">
+                        {project.tagline[locale]}
+                      </p>
+
+                      <p className="text-meta-scale text-ink-muted">
+                        {project.summary[locale]}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 border-t border-hairline/70 pt-5">
+                    {renderMetrics(project)}
+
+                    <ul
+                      aria-label={dict.work.stackLabel}
+                      className="flex flex-wrap gap-1.5"
+                    >
+                      {project.stack.map((tech) => (
+                        <li
+                          key={tech}
+                          className="rounded-full border border-hairline bg-canvas/80 px-2.5 py-1 text-[12px] font-medium text-ink-secondary"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {renderActionRow(project)}
+                  </div>
+                </article>
+              </MotionReveal>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

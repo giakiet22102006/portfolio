@@ -15,7 +15,7 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label={dict.nav.switchLangLabel}
-      className="inline-flex h-9 items-center rounded-[6px] border border-hairline bg-surface/60 p-[2px]"
+      className="inline-flex h-9 items-center rounded-lg border border-hairline bg-surface/60 p-[2px]"
     >
       {OPTIONS.map((option) => {
         const isActive = locale === option.code;
@@ -25,7 +25,7 @@ export function LanguageToggle() {
             type="button"
             onClick={() => setLocale(option.code)}
             aria-pressed={isActive}
-            className={`interactive-link h-full rounded-[4px] px-2.5 font-mono text-[13px] font-medium ${
+            className={`interactive-link h-full rounded-md px-2.5 text-[13px] font-medium ${
               isActive
                 ? "bg-elevated text-ink shadow-[0_1px_1px_rgba(0,0,0,0.06)]"
                 : "text-ink-muted hover:text-ink"

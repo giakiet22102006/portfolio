@@ -47,7 +47,7 @@ export function CaseStudyView({
           </div>
           <div>
             <dt className="text-meta-scale text-ink-muted">{dict.caseStudy.yearLabel}</dt>
-            <dd className="mt-1 font-mono text-meta-scale font-medium text-ink tabular-nums-strict">
+            <dd className="mt-1 text-meta-scale font-medium text-ink tabular-nums-strict">
               {project.year}
             </dd>
           </div>
@@ -65,7 +65,7 @@ export function CaseStudyView({
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="interactive-link inline-flex h-11 items-center gap-2 rounded-[6px] bg-accent px-5 text-meta-scale font-medium text-accent-ink hover:bg-accent-hover"
+              className="interactive-link inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-meta-scale font-medium text-accent-ink hover:bg-accent-hover"
             >
               <span>{dict.caseStudy.visitLive}</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -80,7 +80,7 @@ export function CaseStudyView({
               className={
                 project.links.live
                   ? "interactive-link inline-flex items-center gap-1.5 text-meta-scale font-medium text-ink-secondary underline decoration-hairline-strong underline-offset-4 hover:text-ink hover:decoration-ink"
-                  : "interactive-link inline-flex h-11 items-center gap-2 rounded-[6px] bg-accent px-5 text-meta-scale font-medium text-accent-ink hover:bg-accent-hover"
+                  : "interactive-link inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-5 text-meta-scale font-medium text-accent-ink hover:bg-accent-hover"
               }
             >
               <span>{dict.caseStudy.inspectRepo}</span>
@@ -91,8 +91,8 @@ export function CaseStudyView({
       </header>
 
       {/* Full-width architectural project preview frame */}
-      <figure className="mt-12 overflow-hidden rounded-[10px] border border-hairline bg-surface p-3 sm:p-5">
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-canvas">
+      <figure className="mt-12 overflow-hidden rounded-2xl border border-hairline bg-surface p-3 sm:p-5">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-canvas">
           <Image
             src={project.preview.image}
             alt={project.preview.alt[locale]}
@@ -206,7 +206,7 @@ export function CaseStudyView({
           }`}
         >
           {githubStats ? (
-            <div className="rounded-[10px] border border-hairline bg-surface p-6">
+            <div className="rounded-2xl border border-hairline bg-surface p-6">
               <div className="flex items-center gap-6 text-body-scale font-semibold text-ink tabular-nums-strict">
                 <span className="inline-flex items-center gap-2">
                   <Star className="h-4 w-4 text-accent" strokeWidth={1.5} aria-hidden="true" />
@@ -236,7 +236,7 @@ export function CaseStudyView({
               return (
                 <div
                   key={metric.label.en}
-                  className="rounded-[10px] border border-hairline bg-surface p-6"
+                  className="rounded-2xl border border-hairline bg-surface p-6"
                 >
                   <p className="text-meta-scale text-ink-muted">{metric.label[locale]}</p>
                   <p className="mt-1 text-section-heading font-semibold text-ink tabular-nums-strict">

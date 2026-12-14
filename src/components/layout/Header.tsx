@@ -39,7 +39,7 @@ export function Header() {
             className="interactive-link flex shrink-0 items-baseline gap-2.5 whitespace-nowrap text-[18px] font-bold tracking-[-0.02em] text-ink hover:text-accent"
           >
             <span className="font-display">{profile.fullName}</span>
-            <span className="hidden font-mono text-[13px] font-normal text-ink-muted xl:inline">
+            <span className="hidden text-[13px] font-normal text-ink-muted xl:inline">
               {profile.handle}
             </span>
           </Link>

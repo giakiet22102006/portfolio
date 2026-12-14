@@ -5,7 +5,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
   {
     slug: "travelvn",
     name: "TravelVN (VN.TRAVEL)",
-    year: "2025",
+    year: "11/2026",
     category: {
       vi: "Nền tảng đặt tour du lịch trong nước và quốc tế",
       en: "Domestic and international tour booking platform",
@@ -133,7 +133,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
   {
     slug: "vn-itjobs",
     name: "VN.ITJobs",
-    year: "2025",
+    year: "10/2026",
     category: {
       vi: "Nền tảng tuyển dụng IT và việc làm Developer Việt Nam",
       en: "Full-stack Vietnam IT recruitment platform",
@@ -257,7 +257,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
   {
     slug: "antigravity-custom-theme-skill",
     name: "Antigravity Custom Theme Skill",
-    year: "2026",
+    year: "11/2026",
     category: {
       vi: "Dự án mã nguồn mở, CDP Theme Engine & AI Agent Skill",
       en: "Open-source CDP Theme Engine & AI Agent Skill",

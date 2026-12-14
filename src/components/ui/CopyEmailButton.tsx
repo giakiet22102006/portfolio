@@ -75,7 +75,7 @@ export function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className="interactive-link inline-flex h-11 items-center justify-center gap-2 rounded-[6px] bg-accent px-5 text-meta-scale font-medium text-accent-ink hover:bg-accent-hover"
+      className="interactive-link inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-meta-scale font-medium text-accent-ink shadow-xs hover:bg-accent-hover active:scale-[0.98] motion-reduce:active:scale-100"
     >
       {copied ? (
         <Check className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

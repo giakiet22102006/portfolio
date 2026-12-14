@@ -99,7 +99,7 @@ export function ThemeSwatchWidget() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActivePreset(option.id)}
-                className={`interactive-link inline-flex items-center gap-2 rounded-[6px] border px-2.5 py-1.5 text-[13px] font-medium ${
+                className={`interactive-link inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium ${
                   isSelected
                     ? "border-hairline-strong bg-surface text-ink"
                     : "border-hairline bg-canvas/60 text-ink-muted hover:border-hairline-strong hover:text-ink"
@@ -119,7 +119,7 @@ export function ThemeSwatchWidget() {
 
       {/* Isolated mini theme canvas (scoped inline styles never mutate global theme) */}
       <div
-        className="overflow-hidden rounded-[8px] border p-3.5 transition-[border-color,color] duration-200"
+        className="overflow-hidden rounded-xl border p-3.5 transition-[border-color,color] duration-200"
         style={{
           background: preset.background,
           borderColor: preset.border,
@@ -142,7 +142,7 @@ export function ThemeSwatchWidget() {
             />
           </div>
           <span
-            className="font-mono text-[13px]"
+            className="text-[12.5px] font-medium"
             style={{ color: preset.muted }}
           >
             {copy.badge}
@@ -150,18 +150,18 @@ export function ThemeSwatchWidget() {
         </div>
 
         <div
-          className="space-y-2.5 rounded-[6px] border p-3 transition-[background-color,border-color] duration-200"
+          className="space-y-2.5 rounded-lg border p-3 transition-[background-color,border-color] duration-200"
           style={{
             backgroundColor: preset.panel,
             borderColor: preset.border,
           }}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[13px] font-medium">
+            <span className="text-[13px] font-semibold">
               {activeLabel}
             </span>
             <span
-              className="rounded-[4px] px-2 py-0.5 font-mono text-[13px] font-medium"
+              className="rounded-md px-2 py-0.5 text-[12px] font-semibold"
               style={{
                 backgroundColor: preset.accent,
                 color: preset.accentInk,

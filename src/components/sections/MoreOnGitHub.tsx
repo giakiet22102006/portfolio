@@ -22,9 +22,9 @@ export function MoreOnGitHub({ repos }: MoreOnGitHubProps) {
     <section
       id="more-github"
       aria-labelledby="more-github-heading"
-      className="mx-auto max-w-[1160px] px-6 pb-20 pt-2 sm:px-10 lg:pb-24 lg:pt-4"
+      className="mx-auto max-w-[1160px] px-6 pb-16 pt-4 sm:px-10 lg:pb-24"
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 border-t border-hairline pb-8 pt-12 lg:pt-14">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
         <div className="max-w-[58ch] space-y-2">
           <h2 id="more-github-heading" className="text-section-heading text-ink">
             {dict.moreGithub.heading}
@@ -46,27 +46,24 @@ export function MoreOnGitHub({ repos }: MoreOnGitHubProps) {
       </div>
 
       <MotionReveal>
-        <ul className="grid grid-cols-1 border-t border-hairline md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {repos.map((repo) => (
-            <li
-              key={repo.name}
-              className="border-b border-hairline md:odd:border-r md:odd:pr-8 md:even:pl-8"
-            >
+            <li key={repo.name}>
               <a
                 href={repo.htmlUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${dict.moreGithub.openRepoLabel}: ${repo.name}`}
-                className="group flex h-full flex-col justify-between gap-4 py-6"
+                className="group case-study-frame flex h-full flex-col justify-between gap-4 rounded-2xl border border-hairline bg-elevated p-5 sm:p-6"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
-                      <h3 className="interactive-link min-w-0 break-words font-mono text-body-scale font-medium text-ink group-hover:text-accent">
+                      <h3 className="interactive-link min-w-0 break-words font-display text-body-scale font-bold text-ink group-hover:text-accent">
                         {repo.name}
                       </h3>
                       {repo.isFork ? (
-                        <span className="shrink-0 rounded-[4px] border border-hairline bg-surface px-2 py-0.5 font-mono text-[13px] leading-tight text-ink-muted">
+                        <span className="shrink-0 rounded-full border border-hairline bg-surface px-2.5 py-0.5 text-[12px] font-medium leading-tight text-ink-muted">
                           {dict.moreGithub.forkBadge}
                         </span>
                       ) : null}
@@ -79,16 +76,16 @@ export function MoreOnGitHub({ repos }: MoreOnGitHubProps) {
                     />
                   </div>
 
-                  <p className="line-clamp-2 text-body-scale text-ink-secondary">
+                  <p className="line-clamp-2 text-meta-scale text-ink-secondary">
                     {repo.description ?? dict.moreGithub.noDescription}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-meta-scale text-ink-muted">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[13px] text-ink-muted">
                   {repo.language ? (
-                    <span className="inline-flex items-center gap-2 font-mono text-ink-secondary">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-surface px-2.5 py-0.5 font-medium text-ink-secondary">
                       <span
-                        className="h-2 w-2 rounded-full bg-hairline-strong"
+                        className="h-2 w-2 rounded-full bg-accent/70"
                         aria-hidden="true"
                       />
                       <span>{repo.language}</span>

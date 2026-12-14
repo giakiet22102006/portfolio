@@ -15,7 +15,7 @@ export function CraftSection() {
     <section
       id="craft"
       aria-labelledby="craft-heading"
-      className="relative overflow-x-clip border-y border-hairline bg-surface/35 py-20 lg:py-24"
+      className="relative overflow-x-clip bg-surface/40 py-20 lg:py-24"
     >
       <div
         aria-hidden="true"
@@ -77,7 +77,7 @@ export function CraftSection() {
                     {frontendGroup.items.map((item) => (
                       <li
                         key={item}
-                        className="rounded-[6px] border border-hairline bg-surface/80 px-3 py-1.5 font-mono text-[13px] text-ink-secondary"
+                        className="rounded-full border border-hairline bg-canvas/80 px-3 py-1 text-[13px] font-medium text-ink-secondary"
                       >
                         {item}
                       </li>
@@ -117,11 +117,11 @@ export function CraftSection() {
                         </p>
                       </div>
 
-                      <ul className="space-y-2 border-t border-hairline pt-4">
+                      <ul className="flex flex-wrap gap-2 border-t border-hairline pt-4">
                         {group.items.map((item) => (
                           <li
                             key={item}
-                            className="font-mono text-[13px] text-ink-secondary"
+                            className="rounded-full border border-hairline bg-canvas/80 px-2.5 py-1 text-[13px] font-medium text-ink-secondary"
                           >
                             {item}
                           </li>

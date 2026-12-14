@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-bricolage-grotesque), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-be-vietnam-pro), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -90,11 +90,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Editorial typography tokens */
+/* Editorial typography tokens tuned for Vietnamese diacritics */
 .text-hero {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.7vw, 3.85rem);
-  line-height: 1.12;
+  font-size: clamp(2.15rem, 4.3vw, 3.45rem);
+  line-height: 1.14;
   letter-spacing: -0.025em;
   font-weight: 700;
   text-wrap: balance;
@@ -105,7 +105,7 @@ body {
 .text-section-heading {
   font-family: var(--font-display);
   font-size: var(--text-heading);
-  line-height: 1.18;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   font-weight: 700;
   overflow-wrap: break-word;
@@ -184,7 +184,7 @@ body {
 /* Asymmetric Bento surface with zero-rerender mouse-tracked 1px spotlight border */
 .bento-card {
   position: relative;
-  border-radius: 12px;
+  border-radius: 16px;
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-elevated);
   box-shadow: var(--card-shadow-rest);
