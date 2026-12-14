@@ -126,6 +126,7 @@ export function FeaturedCaseStudies({
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
                       <Link
                         href={`/projects/${project.slug}`}
+                        aria-label={`${dict.work.readCaseStudy}: ${project.name}`}
                         className="interactive-link inline-flex items-center gap-1.5 text-meta-scale font-medium text-accent hover:text-accent-hover"
                       >
                         <span>{dict.work.readCaseStudy}</span>
@@ -137,6 +138,7 @@ export function FeaturedCaseStudies({
                           href={project.links.live}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${dict.work.liveSite}: ${project.name}`}
                           className="interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
                         >
                           <span>{dict.work.liveSite}</span>
@@ -149,6 +151,7 @@ export function FeaturedCaseStudies({
                           href={project.links.repo}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${dict.work.sourceCode}: ${project.name}`}
                           className="interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
                         >
                           <span>{dict.work.sourceCode}</span>

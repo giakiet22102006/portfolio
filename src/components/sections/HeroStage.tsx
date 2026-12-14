@@ -64,9 +64,9 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
               <dd className="mt-1 font-mono text-meta-scale font-medium text-ink tabular-nums-strict">
                 {dict.hero.verificationValue}
               </dd>
-              <p className="mt-0.5 text-meta-scale text-ink-muted">
+              <dd className="mt-0.5 text-meta-scale text-ink-muted">
                 {dict.hero.verificationNote}
-              </p>
+              </dd>
             </div>
             <div>
               <dt className="text-meta-scale text-ink-muted">{profile.role[locale]}</dt>

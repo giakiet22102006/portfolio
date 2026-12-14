@@ -84,5 +84,7 @@ describe("Portfolio data integrity", () => {
     expect(travelvn?.metrics.some((m) => m.value.includes("259+"))).toBe(true);
     expect(vi.hero.verificationValue).toBe("1,000+ Automated Tests");
     expect(en.hero.verificationValue).toBe("1,000+ Automated Tests");
+    expect(vi.meta.description.length).toBeLessThanOrEqual(155);
+    expect(en.meta.description.length).toBeLessThanOrEqual(155);
   });
 });
