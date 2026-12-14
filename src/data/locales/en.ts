@@ -40,6 +40,16 @@ export const en: Dictionary = {
     roleLabel: "Role",
     stackLabel: "Stack",
   },
+  moreGithub: {
+    heading: "More on GitHub",
+    intro:
+      "Additional public repositories synced automatically from GitHub, including hackathon builds, technical experiments, and utility tooling.",
+    viewAll: "View all on GitHub",
+    forkBadge: "Fork",
+    noDescription: "Public repository on GitHub.",
+    starsLabel: "stars",
+    openRepoLabel: "Open repository on GitHub",
+  },
   craft: {
     heading: "How I build web software",
     intro:

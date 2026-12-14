@@ -25,6 +25,16 @@ export interface GitHubRepoStats {
   source: "live" | "fallback";
 }
 
+export interface GitHubPublicRepo {
+  name: string;
+  htmlUrl: string;
+  description: string | null;
+  language: string | null;
+  stars: number;
+  isFork: boolean;
+  updatedAt: string;
+}
+
 export interface Dictionary {
   meta: {
     title: string;
@@ -61,6 +71,15 @@ export interface Dictionary {
     forksLabel: string;
     roleLabel: string;
     stackLabel: string;
+  };
+  moreGithub: {
+    heading: string;
+    intro: string;
+    viewAll: string;
+    forkBadge: string;
+    noDescription: string;
+    starsLabel: string;
+    openRepoLabel: string;
   };
   craft: {
     heading: string;

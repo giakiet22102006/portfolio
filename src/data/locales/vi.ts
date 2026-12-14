@@ -40,6 +40,16 @@ export const vi: Dictionary = {
     roleLabel: "Vai trò",
     stackLabel: "Công nghệ",
   },
+  moreGithub: {
+    heading: "Khám phá thêm trên GitHub",
+    intro:
+      "Các kho mã nguồn công khai khác được đồng bộ tự động từ GitHub, bao gồm bài thi hackathon, thử nghiệm kỹ thuật và công cụ phụ trợ.",
+    viewAll: "Xem tất cả trên GitHub",
+    forkBadge: "Fork",
+    noDescription: "Kho mã nguồn công khai trên GitHub.",
+    starsLabel: "stars",
+    openRepoLabel: "Mở kho mã nguồn trên GitHub",
+  },
   craft: {
     heading: "Cách tôi xây dựng phần mềm",
     intro:
