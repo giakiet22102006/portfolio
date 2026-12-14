@@ -36,43 +36,43 @@ export function Header() {
         <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-4 px-6 sm:px-10">
           <Link
             href="/"
-            className="interactive-link flex items-baseline gap-2.5 text-[18px] font-semibold tracking-[-0.02em] text-ink hover:text-accent"
+            className="interactive-link flex shrink-0 items-baseline gap-2.5 whitespace-nowrap text-[18px] font-semibold tracking-[-0.02em] text-ink hover:text-accent"
           >
             <span>{profile.fullName}</span>
-            <span className="hidden font-mono text-[13px] font-normal text-ink-muted md:inline">
+            <span className="hidden font-mono text-[13px] font-normal text-ink-muted xl:inline">
               {profile.handle}
             </span>
           </Link>
 
           <div className="flex items-center gap-4 sm:gap-6">
-            <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
               <Link
                 href="/#work"
-                className="interactive-link text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                className="interactive-link shrink-0 whitespace-nowrap text-meta-scale font-medium text-ink-secondary hover:text-ink"
               >
                 {dict.nav.work}
               </Link>
               <Link
                 href="/#craft"
-                className="interactive-link text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                className="interactive-link shrink-0 whitespace-nowrap text-meta-scale font-medium text-ink-secondary hover:text-ink"
               >
                 {dict.nav.craft}
               </Link>
               <Link
                 href="/#journey"
-                className="interactive-link text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                className="interactive-link shrink-0 whitespace-nowrap text-meta-scale font-medium text-ink-secondary hover:text-ink"
               >
                 {dict.nav.journey}
               </Link>
               <Link
                 href="/#contact"
-                className="interactive-link text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                className="interactive-link shrink-0 whitespace-nowrap text-meta-scale font-medium text-ink-secondary hover:text-ink"
               >
                 {dict.nav.contact}
               </Link>
             </nav>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <CommandPalette />
               <LanguageToggle />
               <ThemeToggle />

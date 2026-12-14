@@ -28,6 +28,7 @@ import {
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+import { normalizeSearchText } from "@/lib/search";
 import { useThemeMode } from "@/lib/theme";
 
 type CommandAction =
@@ -260,13 +261,14 @@ function CommandPaletteDialog({ onClose }: CommandPaletteDialogProps) {
   }, [copiedFeedback, dict, locale, theme]);
 
   const filteredCommands = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
+    const normalized = normalizeSearchText(query);
     if (!normalized) {
       return commands;
     }
     return commands.filter((item) => {
-      const haystack =
-        `${item.label} ${item.subtitle ?? ""} ${item.keywords}`.toLowerCase();
+      const haystack = normalizeSearchText(
+        `${item.label} ${item.subtitle ?? ""} ${item.keywords}`
+      );
       return haystack.includes(normalized);
     });
   }, [commands, query]);
