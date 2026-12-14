@@ -84,6 +84,56 @@ export interface Dictionary {
   craft: {
     heading: string;
     intro: string;
+    frontendPrinciples: {
+      performanceLabel: string;
+      performanceDetail: string;
+      accessibilityLabel: string;
+      accessibilityDetail: string;
+      motionLabel: string;
+      motionDetail: string;
+    };
+    benchmark: {
+      title: string;
+      subtitle: string;
+      collscanLabel: string;
+      ixscanLabel: string;
+      stageLabel: string;
+      latencyLabel: string;
+      docsLabel: string;
+      collscanStage: string;
+      ixscanStage: string;
+      collscanLatency: string;
+      ixscanLatency: string;
+      collscanDocs: string;
+      ixscanDocs: string;
+      caption: string;
+    };
+    themePreview: {
+      title: string;
+      subtitle: string;
+      badge: string;
+      statusLine: string;
+      presetMidnight: string;
+      presetCosmic: string;
+      presetEditorial: string;
+    };
+  };
+  commandPalette: {
+    triggerLabel: string;
+    placeholder: string;
+    emptyState: string;
+    groupCaseStudies: string;
+    groupNavigation: string;
+    groupActions: string;
+    actionCopyEmail: string;
+    actionCopiedEmail: string;
+    actionOpenGithub: string;
+    actionSwitchLang: string;
+    actionToggleThemeToDark: string;
+    actionToggleThemeToLight: string;
+    hintNavigate: string;
+    hintSelect: string;
+    hintClose: string;
   };
   journey: {
     heading: string;
@@ -113,6 +163,7 @@ export interface Dictionary {
     roleLabel: string;
     yearLabel: string;
     stackLabel: string;
+    readingProgressLabel: string;
   };
   footer: {
     builtWith: string;

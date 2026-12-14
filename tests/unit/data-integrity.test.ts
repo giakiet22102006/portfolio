@@ -73,9 +73,11 @@ describe("Portfolio data integrity", () => {
   it("exposes verified engineering metrics and real WebP previews for flagship web apps", () => {
     const travelvn = getProjectBySlug("travelvn");
     const vnitjobs = getProjectBySlug("vn-itjobs");
+    const antigravity = getProjectBySlug("antigravity-custom-theme-skill");
 
     expect(travelvn?.preview.image).toBe("/images/projects/travelvn.webp");
     expect(vnitjobs?.preview.image).toBe("/images/projects/vnitjobs.webp");
+    expect(antigravity?.preview.image).toBe("/images/projects/antigravity-theme.webp");
     expect(travelvn?.links.repo).toBe("https://github.com/giakiet22102006/TravelVN");
     expect(vnitjobs?.links.repo).toBe("https://github.com/giakiet22102006/tuyen-dung-IT");
     expect(vnitjobs?.stack).toContain("MongoDB");

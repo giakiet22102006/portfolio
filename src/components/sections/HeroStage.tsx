@@ -18,8 +18,13 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="mx-auto max-w-[1160px] px-6 pb-16 pt-8 sm:px-10 sm:pt-10 lg:pb-24 lg:pt-12"
+      className="relative overflow-x-clip"
     >
+      <div
+        aria-hidden="true"
+        className="bg-architectural-grid pointer-events-none absolute inset-0 -z-10"
+      />
+      <div className="mx-auto max-w-[1160px] px-6 pb-16 pt-8 sm:px-10 sm:pt-10 lg:pb-24 lg:pt-12">
       {/* Monumental full-width editorial headline (exempt from 3-size body scale) */}
       <h1 id="hero-heading" className="text-hero max-w-[24ch] text-ink">
         {dict.hero.headline}
@@ -147,6 +152,7 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
             <span className="font-mono">{profile.handle}</span>
           </figcaption>
         </figure>
+      </div>
       </div>
     </section>
   );

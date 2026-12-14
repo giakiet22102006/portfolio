@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitFork, Star } from "lucide-react";
+import { ReadingProgressBar } from "@/components/case-study/ReadingProgressBar";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import type { GitHubRepoStats, ProjectCaseStudy } from "@/types/portfolio";
 
@@ -20,7 +21,9 @@ export function CaseStudyView({
   const { locale, dict } = useLocale();
 
   return (
-    <article className="mx-auto max-w-[1160px] px-6 pb-24 pt-10 sm:px-10 lg:pt-14">
+    <>
+      <ReadingProgressBar />
+      <article className="mx-auto max-w-[1160px] px-6 pb-24 pt-10 sm:px-10 lg:pt-14">
       <Link
         href="/#work"
         className="interactive-link inline-flex items-center gap-2 text-meta-scale font-medium text-ink-secondary hover:text-ink"
@@ -262,6 +265,7 @@ export function CaseStudyView({
           <ArrowRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         </Link>
       </nav>
-    </article>
+      </article>
+    </>
   );
 }

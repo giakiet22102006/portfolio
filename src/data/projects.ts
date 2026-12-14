@@ -357,10 +357,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       repo: "https://github.com/giakiet22102006/antigravity-custom-theme-skill",
     },
     preview: {
-      image: "/images/projects/antigravity-theme.svg",
+      image: "/images/projects/antigravity-theme.webp",
       alt: {
-        vi: "Minh họa dự án mã nguồn mở Antigravity Custom Theme Skill",
-        en: "Preview of the Antigravity Custom Theme Skill open-source repository",
+        vi: "Ảnh chụp thực tế preset WLOP Cosmic của Antigravity Custom Theme Skill với lớp kính 60fps không dùng live blur",
+        en: "Live capture of the Antigravity Custom Theme Skill WLOP Cosmic preset with 60fps pre-baked glass rendering",
       },
       aspect: "16/10",
     },

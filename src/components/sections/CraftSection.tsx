@@ -1,51 +1,140 @@
 "use client";
 
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { QueryBenchmarkWidget } from "@/components/sections/widgets/QueryBenchmarkWidget";
+import { ThemeSwatchWidget } from "@/components/sections/widgets/ThemeSwatchWidget";
 import { MotionReveal } from "@/components/ui/MotionReveal";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { skillGroups } from "@/data/profile";
 
 export function CraftSection() {
   const { locale, dict } = useLocale();
+  const [frontendGroup, fullstackGroup, deliveryGroup] = skillGroups;
 
   return (
     <section
       id="craft"
       aria-labelledby="craft-heading"
-      className="mx-auto max-w-[1160px] px-6 py-20 sm:px-10 lg:py-24"
+      className="relative overflow-x-clip border-y border-hairline bg-surface/35 py-20 lg:py-24"
     >
-      <div className="max-w-[60ch] space-y-3 pb-10">
-        <h2 id="craft-heading" className="text-section-heading text-ink">
-          {dict.craft.heading}
-        </h2>
-        <p className="text-body-scale text-ink-secondary">{dict.craft.intro}</p>
-      </div>
+      <div
+        aria-hidden="true"
+        className="bg-architectural-grid pointer-events-none absolute inset-0 -z-10"
+      />
 
-      <MotionReveal>
-        <div className="grid grid-cols-1 border-t border-hairline md:grid-cols-3">
-          {skillGroups.map((group, index) => (
-            <div
-              key={group.id}
-              className={`space-y-5 py-8 md:py-10 ${
-                index > 0 ? "border-t border-hairline md:border-l md:border-t-0 md:pl-8" : ""
-              } ${index < skillGroups.length - 1 ? "md:pr-8" : ""}`}
-            >
-              <h3 className="text-body-scale font-semibold text-ink">
-                {group.title[locale]}
-              </h3>
-              <p className="text-body-scale text-ink-secondary">
-                {group.summary[locale]}
-              </p>
-              <ul className="space-y-2 border-t border-hairline pt-4 text-meta-scale text-ink-muted">
-                {group.items.map((item) => (
-                  <li key={item} className="font-mono text-[13px] text-ink-secondary">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
+        <div className="max-w-[60ch] space-y-3 pb-10">
+          <h2 id="craft-heading" className="text-section-heading text-ink">
+            {dict.craft.heading}
+          </h2>
+          <p className="text-body-scale text-ink-secondary">{dict.craft.intro}</p>
         </div>
-      </MotionReveal>
+
+        {/* Asymmetric 12-column Bento Grid (7/5 + 5/7) */}
+        <MotionReveal>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {/* Tile 1 (7 cols): Frontend Architecture & Craft */}
+            {frontendGroup ? (
+              <SpotlightCard className="lg:col-span-7">
+                <div className="flex h-full flex-col justify-between gap-6">
+                  <div className="space-y-3">
+                    <h3 className="text-section-heading text-ink">
+                      {frontendGroup.title[locale]}
+                    </h3>
+                    <p className="text-body-scale max-w-[54ch] text-ink-secondary">
+                      {frontendGroup.summary[locale]}
+                    </p>
+                  </div>
+
+                  <dl className="grid grid-cols-1 gap-4 border-t border-hairline pt-5 sm:grid-cols-3">
+                    <div className="space-y-1">
+                      <dt className="text-meta-scale font-medium text-ink">
+                        {dict.craft.frontendPrinciples.performanceLabel}
+                      </dt>
+                      <dd className="text-meta-scale text-ink-muted">
+                        {dict.craft.frontendPrinciples.performanceDetail}
+                      </dd>
+                    </div>
+                    <div className="space-y-1">
+                      <dt className="text-meta-scale font-medium text-ink">
+                        {dict.craft.frontendPrinciples.accessibilityLabel}
+                      </dt>
+                      <dd className="text-meta-scale text-ink-muted">
+                        {dict.craft.frontendPrinciples.accessibilityDetail}
+                      </dd>
+                    </div>
+                    <div className="space-y-1">
+                      <dt className="text-meta-scale font-medium text-ink">
+                        {dict.craft.frontendPrinciples.motionLabel}
+                      </dt>
+                      <dd className="text-meta-scale text-ink-muted">
+                        {dict.craft.frontendPrinciples.motionDetail}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <ul className="flex flex-wrap gap-2 border-t border-hairline pt-5">
+                    {frontendGroup.items.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-[6px] border border-hairline bg-surface/80 px-3 py-1.5 font-mono text-[13px] text-ink-secondary"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </SpotlightCard>
+            ) : null}
+
+            {/* Tile 2 (5 cols): Interactive MongoDB Query Benchmark */}
+            <SpotlightCard className="lg:col-span-5">
+              <QueryBenchmarkWidget />
+            </SpotlightCard>
+
+            {/* Tile 3 (5 cols): Interactive Antigravity Theme Swatch Preview */}
+            <SpotlightCard className="lg:col-span-5">
+              <ThemeSwatchWidget />
+            </SpotlightCard>
+
+            {/* Tile 4 (7 cols): Full-Stack Data Layer + Testing & Delivery */}
+            <SpotlightCard className="lg:col-span-7">
+              <div className="grid h-full grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                {[fullstackGroup, deliveryGroup].map((group, idx) =>
+                  group ? (
+                    <div
+                      key={group.id}
+                      className={`flex flex-col justify-between gap-5 ${
+                        idx === 0 ? "pb-6 sm:pb-0 sm:pr-6" : "pt-6 sm:pl-6 sm:pt-0"
+                      }`}
+                    >
+                      <div className="space-y-2.5">
+                        <h3 className="text-body-scale font-semibold text-ink">
+                          {group.title[locale]}
+                        </h3>
+                        <p className="text-meta-scale text-ink-secondary">
+                          {group.summary[locale]}
+                        </p>
+                      </div>
+
+                      <ul className="space-y-2 border-t border-hairline pt-4">
+                        {group.items.map((item) => (
+                          <li
+                            key={item}
+                            className="font-mono text-[13px] text-ink-secondary"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null
+                )}
+              </div>
+            </SpotlightCard>
+          </div>
+        </MotionReveal>
+      </div>
     </section>
   );
 }

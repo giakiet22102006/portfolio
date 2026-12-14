@@ -73,5 +73,53 @@ test.describe("Portfolio E2E verification", () => {
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth
     );
     expect(overflowOnCaseStudy).toBe(false);
+
+    const progressBar = page.getByRole("progressbar");
+    await expect(progressBar).toBeVisible();
+  });
+
+  test("operates Bento mini-widgets and Ctrl+K Command Palette cleanly", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    // 1. Toggle VN.ITJobs Query Benchmark widget between Compound IXSCAN and COLLSCAN
+    const collscanButton = page.getByRole("button", { name: "COLLSCAN", exact: true });
+    await collscanButton.click();
+    await expect(collscanButton).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText("10,000 / 10,000")).toBeVisible();
+
+    const ixscanButton = page.getByRole("button", {
+      name: "Compound IXSCAN",
+      exact: true,
+    });
+    await ixscanButton.click();
+    await expect(ixscanButton).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByText("24 / 10,000")).toBeVisible();
+
+    // 2. Switch Antigravity Theme Swatch Preview locally without altering global light theme
+    const midnightButton = page.getByRole("button", {
+      name: "Midnight Obsidian",
+      exact: true,
+    });
+    await midnightButton.click();
+    await expect(midnightButton).toHaveAttribute("aria-pressed", "true");
+    expect(
+      await page.evaluate(() => document.documentElement.dataset.theme)
+    ).toBe("light");
+
+    // 3. Open Command Palette via Ctrl+K, search, and close via Escape
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+
+    const searchInput = dialog.getByRole("combobox");
+    await searchInput.fill("VN.ITJobs");
+    await expect(
+      dialog.getByRole("option", { name: /VN\.ITJobs/i })
+    ).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
   });
 });

@@ -41,7 +41,7 @@ export function FeaturedCaseStudies({
                 {/* Wide editorial visual showcase frame */}
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="block self-start overflow-hidden rounded-[10px] border border-hairline bg-surface p-3 transition-[border-color] duration-200 hover:border-hairline-strong sm:p-4"
+                  className="case-study-frame block self-start overflow-hidden rounded-[10px] border border-hairline bg-surface p-3 sm:p-4"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-canvas">
                     <Image
@@ -127,10 +127,14 @@ export function FeaturedCaseStudies({
                       <Link
                         href={`/projects/${project.slug}`}
                         aria-label={`${dict.work.readCaseStudy}: ${project.name}`}
-                        className="interactive-link inline-flex items-center gap-1.5 text-meta-scale font-medium text-accent hover:text-accent-hover"
+                        className="group/cta interactive-link inline-flex items-center gap-1.5 text-meta-scale font-medium text-accent hover:text-accent-hover"
                       >
                         <span>{dict.work.readCaseStudy}</span>
-                        <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                        <ArrowRight
+                          className="arrow-slide h-4 w-4"
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
                       </Link>
 
                       {project.links.live ? (
@@ -139,10 +143,14 @@ export function FeaturedCaseStudies({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${dict.work.liveSite}: ${project.name}`}
-                          className="interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                          className="group/ext interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
                         >
                           <span>{dict.work.liveSite}</span>
-                          <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                          <ArrowUpRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5 motion-reduce:transform-none"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
                         </a>
                       ) : null}
 
@@ -152,10 +160,14 @@ export function FeaturedCaseStudies({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${dict.work.sourceCode}: ${project.name}`}
-                          className="interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                          className="group/ext interactive-link inline-flex items-center gap-1 text-meta-scale font-medium text-ink-secondary hover:text-ink"
                         >
                           <span>{dict.work.sourceCode}</span>
-                          <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                          <ArrowUpRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover/ext:-translate-y-0.5 group-hover/ext:translate-x-0.5 motion-reduce:transform-none"
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
                         </a>
                       ) : null}
                     </div>

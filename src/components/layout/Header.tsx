@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { CommandPalette } from "@/components/ui/CommandPalette";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { profile } from "@/data/profile";
@@ -72,6 +73,7 @@ export function Header() {
             </nav>
 
             <div className="flex items-center gap-2">
+              <CommandPalette />
               <LanguageToggle />
               <ThemeToggle />
             </div>
