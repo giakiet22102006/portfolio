@@ -49,6 +49,8 @@ export interface Dictionary {
     switchLangLabel: string;
     switchThemeToDark: string;
     switchThemeToLight: string;
+    openMenu: string;
+    closeMenu: string;
   };
   hero: {
     headline: string;
@@ -60,6 +62,8 @@ export interface Dictionary {
     secondaryLink: string;
     availability: string;
     locationLabel: string;
+    educationLabel: string;
+    educationValue: string;
     verificationLabel: string;
     verificationValue: string;
     verificationNote: string;

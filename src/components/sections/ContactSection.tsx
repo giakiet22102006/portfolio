@@ -16,7 +16,7 @@ export function ContactSection() {
       className="mx-auto max-w-[1160px] px-6 pb-20 pt-4 sm:px-10 lg:pb-24"
     >
       <MotionReveal>
-        <div className="rounded-3xl border border-hairline bg-surface/65 p-7 sm:p-10 lg:p-12">
+        <div className="rounded-3xl border border-hairline bg-surface/65 p-5 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-4 lg:col-span-7">
               <h2 id="contact-heading" className="text-section-heading max-w-[26ch] text-ink">
@@ -30,9 +30,9 @@ export function ContactSection() {
               </p>
             </div>
 
-            <div className="flex flex-col justify-between gap-6 rounded-2xl border border-hairline bg-elevated p-6 shadow-xs sm:p-7 lg:col-span-5">
+            <div className="flex flex-col justify-between gap-6 rounded-2xl border border-hairline bg-elevated p-5 shadow-xs sm:p-7 lg:col-span-5">
               <div className="space-y-1.5">
-                <p className="text-body-scale font-semibold text-ink break-all">
+                <p className="whitespace-nowrap text-[clamp(0.84rem,3.85vw,1rem)] font-semibold leading-snug text-ink">
                   {profile.email}
                 </p>
                 <p className="text-meta-scale text-ink-muted">

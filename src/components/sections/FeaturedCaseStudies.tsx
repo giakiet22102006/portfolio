@@ -47,16 +47,18 @@ export function FeaturedCaseStudies({
     }
 
     return (
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-stretch gap-2 sm:items-center sm:gap-2.5">
         {verifiedMetrics.map((metric) => (
           <span
             key={metric.label.en}
-            className="inline-flex items-baseline gap-1.5 rounded-full border border-hairline bg-surface/80 px-3 py-1 text-[13px]"
+            className="inline-flex max-w-full flex-col items-start gap-0.5 rounded-xl border border-hairline bg-surface/80 px-3 py-1.5 text-[13px] leading-snug sm:flex-row sm:items-baseline sm:gap-1.5 sm:rounded-full sm:py-1"
           >
             <span className="font-semibold text-ink tabular-nums-strict">
               {metric.value}
             </span>
-            <span className="text-ink-muted">{metric.label[locale]}</span>
+            <span className="text-[12.5px] text-ink-muted sm:text-[13px]">
+              {metric.label[locale]}
+            </span>
           </span>
         ))}
       </div>

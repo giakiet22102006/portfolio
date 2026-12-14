@@ -67,10 +67,10 @@ export function QueryBenchmarkWidget() {
       {/* GPU-composited scaleX latency bar + structured query plan readout */}
       <div className="space-y-4 rounded-xl border border-hairline bg-surface/75 p-4">
         <div className="space-y-2">
-          <div className="flex items-baseline justify-between gap-2 text-meta-scale">
-            <span className="text-ink-muted">{copy.latencyLabel}</span>
+          <div className="flex min-h-[22px] items-baseline justify-between gap-2 text-meta-scale">
+            <span className="shrink-0 text-ink-muted">{copy.latencyLabel}</span>
             <span
-              className={`font-semibold tabular-nums-strict ${
+              className={`whitespace-nowrap text-right font-semibold tabular-nums-strict ${
                 isIndexed ? "text-accent" : "text-ink"
               }`}
             >
@@ -92,15 +92,15 @@ export function QueryBenchmarkWidget() {
         </div>
 
         <dl className="space-y-2 border-t border-hairline pt-3 text-meta-scale">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <dt className="text-ink-muted">{copy.stageLabel}</dt>
-            <dd className="text-[13px] font-medium text-ink">
+          <div className="flex min-h-[42px] flex-col gap-0.5 xl:min-h-[22px] xl:flex-row xl:items-baseline xl:justify-between xl:gap-2">
+            <dt className="shrink-0 text-ink-muted">{copy.stageLabel}</dt>
+            <dd className="whitespace-nowrap text-[13px] font-medium text-ink xl:text-right">
               {isIndexed ? copy.ixscanStage : copy.collscanStage}
             </dd>
           </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <dt className="text-ink-muted">{copy.docsLabel}</dt>
-            <dd className="text-[13px] font-medium text-ink tabular-nums-strict">
+          <div className="flex min-h-[22px] items-baseline justify-between gap-2">
+            <dt className="shrink-0 text-ink-muted">{copy.docsLabel}</dt>
+            <dd className="whitespace-nowrap text-right text-[13px] font-medium text-ink tabular-nums-strict">
               {isIndexed ? copy.ixscanDocs : copy.collscanDocs}
             </dd>
           </div>

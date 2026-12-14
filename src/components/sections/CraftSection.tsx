@@ -99,16 +99,17 @@ export function CraftSection() {
 
             {/* Tile 4 (7 cols): Full-Stack Data Layer + Testing & Delivery */}
             <SpotlightCard className="lg:col-span-7">
-              <div className="grid h-full grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+              {/* CSS subgrid locks the horizontal baseline of both tag groups across columns */}
+              <div className="grid h-full grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:grid-rows-[auto_1fr] sm:divide-x sm:divide-y-0">
                 {[fullstackGroup, deliveryGroup].map((group, idx) =>
                   group ? (
                     <div
                       key={group.id}
-                      className={`flex flex-col justify-between gap-5 ${
+                      className={`grid grid-rows-[auto_1fr] gap-5 sm:row-span-2 sm:grid-rows-subgrid ${
                         idx === 0 ? "pb-6 sm:pb-0 sm:pr-6" : "pt-6 sm:pl-6 sm:pt-0"
                       }`}
                     >
-                      <div className="space-y-2.5">
+                      <div className="space-y-2.5 self-start">
                         <h3 className="text-body-scale font-semibold text-ink">
                           {group.title[locale]}
                         </h3>
@@ -117,7 +118,7 @@ export function CraftSection() {
                         </p>
                       </div>
 
-                      <ul className="flex flex-wrap gap-2 border-t border-hairline pt-4">
+                      <ul className="flex flex-wrap content-start gap-2 border-t border-hairline pt-4">
                         {group.items.map((item) => (
                           <li
                             key={item}

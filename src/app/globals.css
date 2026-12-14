@@ -32,7 +32,7 @@
   --accent: #b8350e;
   --accent-hover: #992b0a;
   --accent-ink: #ffffff;
-  --grid-dot: rgba(20, 20, 19, 0.085);
+  --grid-dot: rgba(20, 20, 19, 0.16);
   --spotlight-border: rgba(184, 53, 14, 0.44);
   --spotlight-glow: rgba(184, 53, 14, 0.045);
   --card-shadow-rest: 0 1px 2px rgba(20, 20, 19, 0.04);
@@ -59,7 +59,7 @@
   --accent: #f06435;
   --accent-hover: #ff7a4d;
   --accent-ink: #0e0f11;
-  --grid-dot: rgba(242, 240, 236, 0.075);
+  --grid-dot: rgba(242, 240, 236, 0.14);
   --spotlight-border: rgba(240, 100, 53, 0.54);
   --spotlight-glow: rgba(240, 100, 53, 0.065);
   --card-shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -175,10 +175,10 @@ body {
 
 /* Subtle architectural drafting dot-grid backdrop */
 .bg-architectural-grid {
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-image: radial-gradient(var(--grid-dot) 1.1px, transparent 1.1px);
   background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 88% 78% at 50% 35%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 35%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 82% at 50% 38%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 82% at 50% 38%, #000 50%, transparent 100%);
 }
 
 /* Asymmetric Bento surface with zero-rerender mouse-tracked 1px spotlight border */

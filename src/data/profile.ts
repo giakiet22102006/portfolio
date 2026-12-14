@@ -71,11 +71,11 @@ export const skillGroups: SkillGroup[] = SkillGroupSchema.array().parse([
     },
     items: [
       "Node.js",
-      "PostgreSQL & Prisma ORM",
-      "MongoDB (IXSCAN Indexing)",
-      "REST API & Route Handlers",
-      "Zod Validation",
-      "RBAC & Security Hardening",
+      "PostgreSQL · Prisma",
+      "MongoDB · IXSCAN",
+      "REST API",
+      "Zod",
+      "RBAC Security",
     ],
   },
   {
@@ -89,12 +89,12 @@ export const skillGroups: SkillGroup[] = SkillGroupSchema.array().parse([
       en: "Wiring unit, end-to-end tests, lint guardrails, and security header checks into CI so every release ships with evidence.",
     },
     items: [
-      "Jest & Vitest (1,006+ cases)",
+      "Jest & Vitest",
       "Playwright E2E",
       "GitHub Actions CI",
-      "Vercel Deployment",
-      "Security Headers (CSP/HSTS)",
-      "Git & Open-Source Workflow",
+      "Vercel",
+      "CSP / HSTS",
+      "Git & OSS",
     ],
   },
 ]);
