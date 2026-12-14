@@ -93,12 +93,13 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
     vi.restoreAllMocks();
   });
 
-  it("filters out profile repo, archived repos, 3 featured case studies, and undescribed forks while retaining described forks", () => {
+  it("filters out profile repo, self portfolio repo, archived repos, 3 featured case studies, and undescribed forks while retaining described forks", () => {
     const raw = [
       makeRawRepo({ name: "giakiet22102006", html_url: "https://github.com/giakiet22102006/giakiet22102006" }),
       makeRawRepo({ name: "TravelVN", html_url: "https://github.com/giakiet22102006/TravelVN" }),
       makeRawRepo({ name: "tuyen-dung-it", html_url: "https://github.com/giakiet22102006/tuyen-dung-IT" }),
       makeRawRepo({ name: "antigravity-custom-theme-skill", html_url: "https://github.com/giakiet22102006/antigravity-custom-theme-skill" }),
+      makeRawRepo({ name: "portfolio", html_url: "https://github.com/giakiet22102006/portfolio" }),
       makeRawRepo({ name: "old-lab", archived: true, html_url: "https://github.com/giakiet22102006/old-lab" }),
       makeRawRepo({ name: "empty-fork", fork: true, description: "   ", html_url: "https://github.com/giakiet22102006/empty-fork" }),
       makeRawRepo({
@@ -110,12 +111,12 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
         html_url: "https://github.com/giakiet22102006/bithawk-victim",
       }),
       makeRawRepo({
-        name: "portfolio",
+        name: "dev-toolkit",
         fork: false,
         language: "TypeScript",
         stargazers_count: 3,
         description: null,
-        html_url: "https://github.com/giakiet22102006/portfolio",
+        html_url: "https://github.com/giakiet22102006/dev-toolkit",
       }),
       makeRawRepo({
         name: "unsafe-url-repo",
@@ -139,8 +140,8 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
         updatedAt: "2026-12-13T16:00:00Z",
       },
       {
-        name: "portfolio",
-        htmlUrl: "https://github.com/giakiet22102006/portfolio",
+        name: "dev-toolkit",
+        htmlUrl: "https://github.com/giakiet22102006/dev-toolkit",
         description: null,
         language: "TypeScript",
         stars: 3,

@@ -20,6 +20,7 @@ const DEFAULT_EXCLUDED_REPOS = [
   "TravelVN",
   "tuyen-dung-IT",
   "antigravity-custom-theme-skill",
+  "portfolio",
 ] as const;
 
 function buildGitHubHeaders(): Record<string, string> {
