@@ -95,8 +95,9 @@ describe("Portfolio data integrity", () => {
     expect(vnitjobs?.stack).not.toContain("Next.js");
     expect(vnitjobs?.metrics.some((m) => m.value.includes("754"))).toBe(true);
     expect(vnitjobs?.metrics.some((m) => m.value.includes("1–5 ms"))).toBe(true);
-    expect(travelvn?.metrics.some((m) => m.value.includes("270+"))).toBe(true);
+    expect(travelvn?.metrics.some((m) => m.value.includes("280+"))).toBe(true);
     expect(chemverse?.metrics.some((m) => m.value.includes("102+"))).toBe(true);
+    expect(antigravity?.githubRepo?.fallbackStars).toBe(76);
     expect(vi.hero.verificationValue).toBe("1,100+ Automated Tests");
     expect(en.hero.verificationValue).toBe("1,100+ Automated Tests");
     expect(vi.meta.description.length).toBeLessThanOrEqual(155);

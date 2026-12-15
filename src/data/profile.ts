@@ -113,8 +113,8 @@ export const milestones: Milestone[] = MilestoneSchema.array().parse([
     },
     organization: "antigravity-custom-theme-skill",
     description: {
-      vi: "Phát hành công cụ tùy biến giao diện đạt 75 stars và 9 forks trên GitHub, duy trì tài liệu cài đặt rõ ràng và tiếp nhận phản hồi trực tiếp từ cộng đồng lập trình viên.",
-      en: "Published a theme customization skill reaching 75 stars and 9 forks on GitHub, maintaining clear documentation and iterating directly on community feedback.",
+      vi: "Phát hành công cụ tùy biến giao diện v2.0 đạt 76 stars và 9 forks trên GitHub, duy trì tài liệu cài đặt rõ ràng và tiếp nhận phản hồi trực tiếp từ cộng đồng lập trình viên.",
+      en: "Published a theme customization engine (v2.0) reaching 76 stars and 9 forks on GitHub, maintaining clear documentation and iterating directly on community feedback.",
     },
   },
   {

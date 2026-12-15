@@ -19,8 +19,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Tour booking platform featuring multi-filter itinerary search, last-minute deals, wishlist and checkout flows, VietQR payment, and an AI travel assistant.",
     },
     summary: {
-      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao với nhận diện 3B, Member Splash 60fps và AI streaming (@google/genai) đến lược đồ PostgreSQL/Prisma, bảo chứng bởi 141 Vitest unit tests, 129 kịch bản 5-Tier API E2E, 4 Playwright specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
-      en: "Built end-to-end from a high-trust travel storefront with adaptive 3B branding, 60fps Member Splash, and @google/genai SSE streaming to a relational PostgreSQL and Prisma data layer, backed by 141 Vitest unit tests, 129 5-Tier API E2E cases, 4 Playwright specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
+      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao với nhận diện 3B, Member Splash 60fps và AI streaming (@google/genai) đến lược đồ PostgreSQL/Prisma chuẩn hóa SSOT, bảo chứng bởi 154 Vitest unit tests (10 suites), 129 kịch bản 5-Tier API E2E, 4 Playwright specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
+      en: "Built end-to-end from a high-trust travel storefront with adaptive 3B branding, 60fps Member Splash, and @google/genai SSE streaming to a modular SSOT PostgreSQL/Prisma data layer, backed by 154 Vitest unit tests (10 suites), 129 5-Tier API E2E cases, 4 Playwright specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
     },
     problem: {
       vi: "Các trang đặt tour du lịch thường bị nặng giao diện, khó theo dõi số chỗ còn lại của tour giờ chót và thiếu đồng bộ giữa trạng thái giỏ hàng, mã ưu đãi với dữ liệu đơn đặt chỗ.",
@@ -44,8 +44,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Integrated wishlist persistence, booking lookup, VietQR transfer checkout, a streamlined 4-item Mega-Menu with a 60fps Coastal Teal Member Splash Screen, and SSE AI itinerary streaming via the @google/genai Interactions API.",
       },
       {
-        vi: "Xây dựng bộ kiểm thử đa tầng gồm 141 Vitest unit tests, 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile Chrome), kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi.",
-        en: "Built a multi-layer automated suite with 141 Vitest unit tests, 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile Chrome), alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries.",
+        vi: "Xây dựng bộ kiểm thử đa tầng gồm 154 Vitest unit tests (10 suites), 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile Chrome), kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi và modular hóa sạch lớp Backend/Admin/Client theo SSOT.",
+        en: "Built a multi-layer automated suite with 154 Vitest unit tests (10 suites), 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile Chrome), alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries and modular SSOT architecture across Backend, Admin, and Client layers.",
       },
     ],
     architectureDecisions: [
@@ -85,10 +85,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động",
           en: "Automated test suite",
         },
-        value: "270+ cases + 4 E2E",
+        value: "280+ cases + 4 E2E",
         context: {
-          vi: "Gồm 141 Vitest unit tests, 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile) chạy kiểm chứng toàn luồng đặt tour.",
-          en: "141 Vitest unit tests, 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile) verifying end-to-end booking flows.",
+          vi: "Gồm 154 Vitest unit tests (10 suites), 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile) chạy kiểm chứng toàn luồng đặt tour.",
+          en: "154 Vitest unit tests (10 suites), 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile) verifying end-to-end booking flows.",
         },
         verified: true,
       },
@@ -168,8 +168,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Built candidate/recruiter RBAC auth, PDF CV AI matching, and .ics calendar sync, verified by 754 Jest test cases across 67 suites (including RBAC and red-team security) plus 4 Playwright E2E specs (5 Desktop & Mobile runs).",
       },
       {
-        vi: "Nâng cấp trải nghiệm Installable PWA (offline fallback, CSS View Transitions, thanh tiến trình GPU, màn hình splash standalone và tối ưu iOS PWA) song song với vận hành Docker trên tên miền vnitjobs.me (DNS, HTTPS) và cổng /docs.",
-        en: "Shipped an Installable PWA (offline fallback, CSS View Transitions, GPU progress bar, standalone brand splash, and iOS PWA polish) alongside Dockerized live operations on vnitjobs.me (DNS, TLS) and a /docs portal.",
+        vi: "Nâng cấp trải nghiệm Installable PWA (offline fallback, CSS View Transitions cô lập cho chế độ standalone, thanh tiến trình GPU, màn hình splash) cùng kiến trúc facade/SSOT sạch, cổng ESLint CI 0 cảnh báo (--max-warnings 0) và vận hành Docker trên tên miền vnitjobs.me.",
+        en: "Shipped an Installable PWA (offline fallback, standalone-scoped CSS View Transitions, GPU progress bar, brand splash) alongside clean facade/SSOT modularization, a zero-warning ESLint CI gate (--max-warnings 0), and Dockerized live operations on vnitjobs.me.",
       },
     ],
     architectureDecisions: [
@@ -395,44 +395,48 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Creator and sole maintainer",
     },
     tagline: {
-      vi: "Engine tùy biến giao diện 60fps không dùng live blur qua Chrome DevTools Protocol (CDP) và AI Agent Skill mã nguồn mở, đạt 75 stars và 9 forks trên GitHub.",
-      en: "Zero-live-blur 60fps glassmorphic theme engine over Chrome DevTools Protocol (CDP) and drop-in AI Agent Skill, reaching 75 stars and 9 forks on GitHub.",
+      vi: "Engine tùy biến giao diện v2.0 đạt 60fps không dùng live blur qua Chrome DevTools Protocol (CDP), hỗ trợ 5 preset Dark/Light, video wallpaper cục bộ, Ambient FX, Anime Chibi Companions và Studio song ngữ EN/VI (76 stars, 9 forks).",
+      en: "Zero-live-blur 60fps CDP theme engine v2.0 and AI Agent Skill featuring 5 Dark/Light presets, local video wallpapers, opt-in Ambient FX, Anime Chibi Companions, and a bilingual EN/VI Studio (76 stars, 9 forks).",
     },
     summary: {
-      vi: "Kết hợp daemon WebSocket thuần trên Node 22+, kỹ thuật pre-baked offscreen canvas giúp cuộn mượt 60fps trong Electron và bộ cài 1-click đa nền tảng Windows, macOS, Linux.",
-      en: "Combines a zero-dependency Node 22+ native WebSocket daemon, pre-baked offscreen canvas rendering for 60fps Electron scrolling, and 1-click cross-platform installers.",
+      vi: "Kiến trúc v2.0 chia 7 module runtime biên dịch bằng bundler thuần Node.js >= 22 không phụ thuộc ngoài, tích hợp daemon WebSocket + loopback HTTP 206 media server, CLI chẩn đoán 5 lớp doctor.js và bộ cài 1-click cho Windows, macOS, Linux.",
+      en: "v2.0 modularizes the runtime into 7 engine modules compiled by a zero-dependency Node.js >= 22 bundler, paired with a native WebSocket CDP daemon, loopback HTTP 206 media server, 5-layer doctor.js CLI, and 1-click cross-platform installers.",
     },
     problem: {
-      vi: "Dùng CSS backdrop-filter: blur() trực tiếp trong môi trường Electron gây tụt khung hình mạnh khi cuộn trang, đồng thời lớp nền tùy chỉnh thường đè hỏng khung trình duyệt nhúng dạng split-view.",
-      en: "Applying live CSS backdrop-filter: blur() inside Electron causes severe scroll frame drops, while naive custom theme overlays break embedded split-view Chromium panes.",
+      vi: "Dùng CSS backdrop-filter: blur() trực tiếp trong môi trường Electron gây tụt khung hình mạnh khi cuộn trang, lớp nền tùy chỉnh thường đè hỏng khung trình duyệt nhúng dạng split-view, và các công cụ tùy biến nặng phụ thuộc rất khó bảo trì khi app cập nhật.",
+      en: "Applying live CSS backdrop-filter: blur() inside Electron causes severe scroll frame drops, naive custom theme overlays break embedded split-view Chromium panes, and heavy dependency-laden patchers break silently across app updates.",
     },
     solution: {
-      vi: "Thiết kế kiến trúc Zero Live Blur kết xuất sẵn lớp kính trên offscreen canvas (syncPrebakedGlass), tự động phát hiện khung split-browser để đục lỗ bằng evenodd clip-path, và điều phối runtime qua daemon CDP dùng native WebSocket của Node 22+.",
-      en: "Engineered a Zero Live Blur pipeline using pre-baked offscreen canvas textures (syncPrebakedGlass), split-browser detection via evenodd clip-path cutouts, and a Node 22+ native WebSocket CDP daemon.",
+      vi: "Thiết kế kiến trúc Zero Live Blur kết xuất sẵn lớp kính trên offscreen canvas (syncPrebakedGlass), đục lỗ split-browser bằng evenodd clip-path, tách 7 module engine (i18n, palette WCAG >= 4.5:1, studio <dialog>, fx_ambient, companion, char_builder, core) chạy qua daemon Node >= 22 thuần và loopback HTTP 206.",
+      en: "Engineered a Zero Live Blur pipeline via pre-baked offscreen canvas textures (syncPrebakedGlass), evenodd clip-path split-browser cutouts, and 7 modular engines (i18n, WCAG >= 4.5:1 palette solver, native <dialog> Studio, opt-in FX, Anime Chibi companions, SVG builder, core) served by a pure Node >= 22 CDP + HTTP 206 daemon.",
     },
     engineeringFocus: [
       {
-        vi: "Tối ưu hiệu năng GPU: thay thế toàn bộ live backdrop-filter blur bằng offscreen canvas đã làm mờ sẵn cùng lớp scrim gradient để giữ ổn định 60fps khi cuộn.",
-        en: "GPU performance tuning: replaced live backdrop-filter blur with pre-baked offscreen canvas textures and gradient scrims to sustain 60fps scrolling.",
+        vi: "Tối ưu hiệu năng GPU 60fps: thay toàn bộ live backdrop-filter blur bằng offscreen canvas làm mờ sẵn cùng scrim gradient, và xử lý split-view trình duyệt bằng cơ chế phát hiện vùng nhúng (data-has-browser-hole) cắt evenodd clip-path.",
+        en: "60fps GPU pipeline: replaced live backdrop-filter blur with pre-baked offscreen canvas textures and gradient scrims, plus split-browser detection (data-has-browser-hole) using evenodd clip-path cutouts.",
       },
       {
-        vi: "Xử lý tương thích split-view trình duyệt bằng cơ chế phát hiện vùng nhúng (data-has-browser-hole) và cắt cửa sổ hiển thị bằng evenodd clip-path.",
-        en: "Solved split-browser compatibility by detecting embedded browser bounds (data-has-browser-hole) and carving an evenodd clip-path cutout.",
+        vi: "Kiến trúc v2.0 gọn sạch không phụ thuộc ngoài: chia 7 module engine/*.js biên dịch thành IIFE duy nhất bằng scripts/build_payload.mjs (Node >= 22 thuần), hỗ trợ 5 preset Dark/Light, Auto-Match Colors (WCAG >= 4.5:1), Studio <dialog> 3 tab song ngữ EN/VI và xuất/nhập .agytheme.json.",
+        en: "Zero-dependency v2.0 architecture: split into 7 engine/*.js modules compiled to a single IIFE by pure Node >= 22 (scripts/build_payload.mjs), shipping 5 Dark/Light presets, WCAG >= 4.5:1 Auto-Match Colors, a bilingual EN/VI 3-tab <dialog> Studio, and .agytheme.json import/export.",
       },
       {
-        vi: "Đóng gói song song cả CDP daemon chạy nền đa hệ điều hành (Windows PowerShell/Batch, macOS LaunchAgent, Linux systemd) lẫn chuẩn AI Agent Skill dễ cài đặt.",
-        en: "Shipped dual packaging as a cross-platform background daemon (Windows PowerShell/Batch, macOS LaunchAgent, Linux systemd) and a plug-and-play AI Agent Skill.",
+        vi: "Hỗ trợ video wallpaper cục bộ (.mp4/.webm/animated .webp) qua loopback tokenized HTTP 206 media server (127.0.0.1:0), Opt-in 30fps Ambient Motion FX (mặc định tắt = 0% overhead, tôn trọng prefers-reduced-motion) và 3 gói Anime Chibi Companion 2D + Cel-Shaded SVG Builder.",
+        en: "Added local video wallpapers (.mp4/.webm/animated .webp) via a tokenized loopback HTTP 206 media server (127.0.0.1:0), opt-in 30fps Ambient Motion FX (default OFF = 0% overhead, reduced-motion aware), and 3 2D Anime Chibi Companion packs plus a Cel-Shaded SVG Builder.",
+      },
+      {
+        vi: "Đóng gói song song CDP daemon đa hệ điều hành (Windows menu EN/VI & PowerShell, macOS LaunchAgent, Linux systemd), CLI chẩn đoán sức khỏe 5 lớp (scripts/doctor.js) và chuẩn AI Agent Skill (SKILL.md).",
+        en: "Shipped dual packaging as a cross-platform background daemon (bilingual Windows menu & PowerShell, macOS LaunchAgent, Linux systemd), a 5-layer health diagnostic CLI (scripts/doctor.js), and a drop-in AI Agent Skill (SKILL.md).",
       },
     ],
     architectureDecisions: [
       {
         title: {
-          vi: "Pre-baked Offscreen Canvas thay vì CSS backdrop-filter: blur() trực tiếp",
-          en: "Pre-baked offscreen canvas over live CSS backdrop-filter blur",
+          vi: "Pre-baked Offscreen Canvas và Opt-in FX (mặc định OFF) thay vì CSS backdrop-filter: blur() trực tiếp",
+          en: "Pre-baked offscreen canvas and opt-in FX (default OFF) over live CSS backdrop-filter blur",
         },
         rationale: {
-          vi: "Tránh việc GPU phải tính lại bộ lọc Gaussian blur trên từng frame khi người dùng cuộn danh sách dài hoặc mở nhiều panel Electron.",
-          en: "Eliminates per-frame GPU Gaussian blur recomputation during long scrolls and multi-pane Electron compositing.",
+          vi: "Tránh việc GPU phải tính lại bộ lọc Gaussian blur trên từng frame khi cuộn danh sách dài, đồng thời giữ 0% CPU/GPU idle overhead khi người dùng không bật Ambient Motion FX hoặc Companion.",
+          en: "Eliminates per-frame GPU Gaussian blur recomputation during long scrolls while guaranteeing 0% idle CPU/GPU overhead when Ambient Motion FX and Companions stay off.",
         },
         tradeoff: {
           vi: "Cần tái kết xuất canvas mỗi khi người dùng đổi hình nền, kích thước cửa sổ hoặc chế độ sáng/tối thay vì tự động theo CSS thuần.",
@@ -441,30 +445,30 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       },
       {
         title: {
-          vi: "Dùng native WebSocket của Node >= 22 và script biên dịch payload gọn nhẹ",
-          en: "Node >= 22 native WebSocket daemon with compiled payload over heavy npm runtime",
+          vi: "Bundler thuần Node >= 22, native WebSocket CDP và loopback HTTP 206 thay vì gói phụ thuộc nặng",
+          en: "Pure Node >= 22 bundler, native WebSocket CDP, and loopback HTTP 206 over heavy npm/Python runtimes",
         },
         rationale: {
-          vi: "Loại bỏ hàng trăm gói phụ thuộc ngoài, giúp người dùng cài đặt 1-click trên Windows/macOS/Linux và dễ dàng kiểm tra mã nguồn mở trước khi chạy.",
-          en: "Avoids heavy third-party dependency trees, enabling 1-click installation across Windows/macOS/Linux and fast security inspection.",
+          vi: "Loại bỏ hoàn toàn bước npm install và phụ thuộc Python bắt buộc ở v2.0, cho phép cài đặt 1-click trên Windows/macOS/Linux, stream video cục bộ an toàn bằng token và tự chẩn đoán 5 tầng qua scripts/doctor.js.",
+          en: "Eliminates npm install and mandatory Python dependencies in v2.0, enabling 1-click cross-platform setup, tokenized local video streaming, and 5-layer self-diagnostics via scripts/doctor.js.",
         },
         tradeoff: {
-          vi: "Yêu cầu môi trường có Node >= 22 và phải tự xử lý logic reconnect/verify CDP (scripts/verify_cdp.js) thay vì dùng thư viện bọc sẵn.",
-          en: "Requires Node >= 22 and explicit CDP reconnection and verification handling (scripts/verify_cdp.js).",
+          vi: "Yêu cầu môi trường Node >= 22 và tự duy trì bộ bundler, CDP reconnect cùng công cụ kiểm tra (doctor.js, verify_cdp.js) thay vì dùng thư viện bọc sẵn.",
+          en: "Requires Node >= 22 and explicit ownership of the zero-dep bundler, CDP reconnection logic, and diagnostic tooling (doctor.js, verify_cdp.js).",
         },
       },
     ],
-    stack: ["JavaScript", "Chrome DevTools Protocol", "Node.js WebSocket", "Canvas API", "CSS clip-path", "Python"],
+    stack: ["JavaScript", "Node.js >= 22", "Chrome DevTools Protocol", "Canvas API", "HTTP 206 Streaming", "CSS clip-path"],
     metrics: [
       {
         label: {
           vi: "GitHub Stars",
           en: "GitHub Stars",
         },
-        value: "75+",
+        value: "76+",
         context: {
-          vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (giấy phép MIT).",
-          en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (MIT License).",
+          vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (bản v2.0.0, giấy phép MIT).",
+          en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (v2.0.0 release, MIT License).",
         },
         verified: true,
       },
@@ -495,7 +499,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     githubRepo: {
       owner: "giakiet22102006",
       repo: "antigravity-custom-theme-skill",
-      fallbackStars: 75,
+      fallbackStars: 76,
       fallbackForks: 9,
     },
   },
