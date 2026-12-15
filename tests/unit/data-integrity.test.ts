@@ -32,15 +32,17 @@ describe("Portfolio data integrity", () => {
     expect(() => ProjectCaseStudySchema.array().parse(projects)).not.toThrow();
   });
 
-  it("exposes all 3 featured case studies with unique slugs", () => {
+  it("exposes all 4 featured case studies with unique slugs", () => {
     const slugs = projects.map((project) => project.slug);
     expect(slugs).toEqual([
       "travelvn",
       "vn-itjobs",
+      "chemverse-vn",
       "antigravity-custom-theme-skill",
     ]);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(getProjectBySlug("travelvn")?.name).toBe("TravelVN (VN.TRAVEL)");
+    expect(getProjectBySlug("chemverse-vn")?.name).toBe("ChemVerse VN");
     expect(getProjectBySlug("missing-slug")).toBeUndefined();
   });
 
@@ -74,24 +76,29 @@ describe("Portfolio data integrity", () => {
   it("exposes verified engineering metrics and real WebP previews for flagship web apps", () => {
     const travelvn = getProjectBySlug("travelvn");
     const vnitjobs = getProjectBySlug("vn-itjobs");
+    const chemverse = getProjectBySlug("chemverse-vn");
     const antigravity = getProjectBySlug("antigravity-custom-theme-skill");
 
     expect(travelvn?.year).toBe("11/2026");
     expect(vnitjobs?.year).toBe("10/2026");
+    expect(chemverse?.year).toBe("12/2026");
     expect(antigravity?.year).toBe("11/2026");
     expect(travelvn?.preview.image).toBe("/images/projects/travelvn.webp");
     expect(vnitjobs?.preview.image).toBe("/images/projects/vnitjobs.webp");
+    expect(chemverse?.preview.image).toBe("/images/projects/chemverse.webp");
     expect(antigravity?.preview.image).toBe("/images/projects/antigravity-theme.webp");
     expect(travelvn?.links.repo).toBe("https://github.com/giakiet22102006/TravelVN");
     expect(vnitjobs?.links.repo).toBe("https://github.com/giakiet22102006/tuyen-dung-IT");
+    expect(chemverse?.links.repo).toBe("https://github.com/giakiet22102006/ChemVerseVN");
     expect(vnitjobs?.stack).toContain("Express");
     expect(vnitjobs?.stack).toContain("MongoDB");
     expect(vnitjobs?.stack).not.toContain("Next.js");
     expect(vnitjobs?.metrics.some((m) => m.value.includes("754"))).toBe(true);
     expect(vnitjobs?.metrics.some((m) => m.value.includes("1–5 ms"))).toBe(true);
     expect(travelvn?.metrics.some((m) => m.value.includes("270+"))).toBe(true);
-    expect(vi.hero.verificationValue).toBe("1,000+ Automated Tests");
-    expect(en.hero.verificationValue).toBe("1,000+ Automated Tests");
+    expect(chemverse?.metrics.some((m) => m.value.includes("102+"))).toBe(true);
+    expect(vi.hero.verificationValue).toBe("1,100+ Automated Tests");
+    expect(en.hero.verificationValue).toBe("1,100+ Automated Tests");
     expect(vi.meta.description.length).toBeLessThanOrEqual(155);
     expect(en.meta.description.length).toBeLessThanOrEqual(155);
     expect(profile.links.linkedin).toBe("https://www.linkedin.com/in/giakietdev");

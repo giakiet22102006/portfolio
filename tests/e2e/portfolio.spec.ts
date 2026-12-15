@@ -76,6 +76,9 @@ test.describe("Portfolio E2E verification", () => {
 
     const progressBar = page.getByRole("progressbar");
     await expect(progressBar).toBeVisible();
+
+    await page.goto("/projects/chemverse-vn");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("ChemVerse VN");
   });
 
   test("operates Bento mini-widgets and Ctrl+K Command Palette cleanly", async ({

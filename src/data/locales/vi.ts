@@ -32,13 +32,13 @@ export const vi: Dictionary = {
     educationLabel: "Học vấn",
     educationValue: "K24 CNTT · HCMUTE",
     verificationLabel: "Kiểm thử tự động",
-    verificationValue: "1,000+ Automated Tests",
-    verificationNote: "1,024+ test cases trên VN.ITJobs và TravelVN",
+    verificationValue: "1,100+ Automated Tests",
+    verificationNote: "1,126+ test cases trên VN.ITJobs, TravelVN và ChemVerse VN",
   },
   work: {
     heading: "Dự án tiêu biểu",
     intro:
-      "Ba sản phẩm thực tế thể hiện cách tôi tiếp cận bài toán từ thiết kế giao diện, tối ưu cơ sở dữ liệu, kiểm thử tự động đến vận hành ngoài môi trường thật.",
+      "Bốn sản phẩm thực tế thể hiện cách tôi tiếp cận bài toán từ thiết kế giao diện, đồ họa 3D/hiệu năng, tối ưu cơ sở dữ liệu, kiểm thử tự động đến vận hành ngoài môi trường thật.",
     readCaseStudy: "Đọc phân tích kỹ thuật",
     liveSite: "Mở trang thực tế",
     sourceCode: "Xem mã nguồn",

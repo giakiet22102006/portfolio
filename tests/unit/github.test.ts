@@ -93,11 +93,12 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
     vi.restoreAllMocks();
   });
 
-  it("filters out profile repo, self portfolio repo, archived repos, 3 featured case studies, and undescribed forks while retaining described forks", () => {
+  it("filters out profile repo, self portfolio repo, archived repos, 4 featured case studies, and undescribed forks while retaining described forks", () => {
     const raw = [
       makeRawRepo({ name: "giakiet22102006", html_url: "https://github.com/giakiet22102006/giakiet22102006" }),
       makeRawRepo({ name: "TravelVN", html_url: "https://github.com/giakiet22102006/TravelVN" }),
       makeRawRepo({ name: "tuyen-dung-it", html_url: "https://github.com/giakiet22102006/tuyen-dung-IT" }),
+      makeRawRepo({ name: "ChemVerseVN", html_url: "https://github.com/giakiet22102006/ChemVerseVN" }),
       makeRawRepo({ name: "antigravity-custom-theme-skill", html_url: "https://github.com/giakiet22102006/antigravity-custom-theme-skill" }),
       makeRawRepo({ name: "portfolio", html_url: "https://github.com/giakiet22102006/portfolio" }),
       makeRawRepo({ name: "old-lab", archived: true, html_url: "https://github.com/giakiet22102006/old-lab" }),

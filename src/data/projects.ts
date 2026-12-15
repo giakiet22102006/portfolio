@@ -255,6 +255,134 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     },
   },
   {
+    slug: "chemverse-vn",
+    name: "ChemVerse VN",
+    year: "12/2026",
+    category: {
+      vi: "Phòng thí nghiệm Hóa học 3D, GDPT 2018 và luyện thi THPT 2025",
+      en: "3D Chemistry Lab, GDPT 2018 & THPT 2025 EdTech Platform",
+    },
+    role: {
+      vi: "Full-Stack & Frontend Engineer",
+      en: "Full-Stack & Frontend Engineer",
+    },
+    tagline: {
+      vi: "Hệ thống EdTech 3 cổng (Học sinh, Giáo viên, Quản trị) với phòng phân tử WebGL 3D, chấm thi THPT 2025 chuẩn Bộ GD&ĐT, khóa phiên 1 thiết bị, giám thị trực tiếp và MCP Server.",
+      en: "Three-portal EdTech platform combining interactive Three.js 3D molecular labs, THPT 2025 exam grading, single-device session locking, live proctoring, Socratic AI, and an MCP server.",
+    },
+    summary: {
+      vi: "Vận hành với 41 trang, 58 API routes và 16 Prisma models trên PostgreSQL 16, tích hợp Edge Nonce CSP 128-bit, Upstash Redis REST, Vercel Blob và 102+ automated tests.",
+      en: "Engineered across 41 pages, 58 API routes, and 16 Prisma models on PostgreSQL 16, featuring 128-bit Edge Nonce CSP, Upstash Redis REST, Vercel Blob storage, and 102+ automated tests.",
+    },
+    problem: {
+      vi: "Học sinh THPT khó hình dung cấu trúc phân tử không gian 3D và luyện đúng cấu trúc đề thi THPT 2025 mới (3 phần chấm lũy tiến), trong khi lớp thi trực tuyến thường thiếu cơ chế chống chia sẻ tài khoản và giám sát gian lận theo thời gian thực.",
+      en: "High-school chemistry students struggle to visualize 3D molecular geometry and practice the 2025 national exam structure, while online classrooms lack real-time single-device enforcement and anti-cheat proctoring.",
+    },
+    solution: {
+      vi: "Xây dựng nền tảng Next.js 15 + Three.js + KaTeX (mhchem) gồm 58 mô hình phân tử 3D VSEPR, bảng tuần hoàn 118 nguyên tố chuẩn IUPAC, động cơ cân bằng oxi hóa khử bằng số hữu tỉ, khóa phiên 1 thiết bị qua SSE + Upstash Redis và giao diện AI Agent (MCP, OpenAPI 3.1, CLI).",
+      en: "Built a Next.js 15, Three.js, and KaTeX (mhchem) platform featuring 58 VSEPR 3D molecules, a 118-element IUPAC periodic table, exact rational-fraction redox balancing, SSE + Upstash Redis single-device locking, and MCP/OpenAPI 3.1/CLI agent tooling.",
+    },
+    engineeringFocus: [
+      {
+        vi: "Phát triển phòng thí nghiệm phân tử 3D bằng Three.js (58 hợp chất, chế độ Ball-and-Stick / Space-Filling), bảng tuần hoàn 118 nguyên tố chuẩn IUPAC và bộ cân bằng oxi hóa khử dùng phân số chính xác để triệt tiêu sai số dấu phẩy động IEEE-754.",
+        en: "Built a Three.js 3D molecular studio (58 compounds, Ball-and-Stick / Space-Filling), a 118-element IUPAC periodic table, and an exact rational-fraction Gaussian redox balancer eliminating IEEE-754 floating-point drift.",
+      },
+      {
+        vi: "Thiết kế 3 cổng RBAC cô lập (41 trang, 58 APIs, 16 Prisma models), động cơ chấm thi THPT 2025 đủ 3 phần kèm bộ phát hiện bẫy từ khóa và Giám thị trực tiếp đẩy ảnh chụp lên Vercel Blob REST (chặn 200 KB trước khi cấp phát buffer).",
+        en: "Architected 3 isolated RBAC portals (41 pages, 58 APIs, 16 Prisma models), a 3-part THPT 2025 exam grading engine with trap detection, and Live Proctoring offloading snapshots via Vercel Blob REST with a strict 200 KB cap.",
+      },
+      {
+        vi: "Gia cố bảo mật Edge: WebCrypto HS256 JWT, Nonce CSP 128-bit sinh mới mỗi request, Khóa phiên 1 thiết bị với luồng SSE Kick-out + Upstash Redis REST và giám sát lỗi Sentry HTTP Envelope không cần SDK nặng.",
+        en: "Hardened Edge security with WebCrypto HS256 JWTs, per-request 128-bit Nonce CSP, Single-Device Session Locking via SSE Kick-out and Upstash Redis REST, plus zero-SDK Sentry HTTP Envelope observability.",
+      },
+      {
+        vi: "Mở sẵn tri thức Hóa học cho AI Agent qua Streamable HTTP MCP Server (/.well-known/mcp), đặc tả OpenAPI 3.1, CLI npx chemverse-vn, Docker standalone và 102+ automated tests (25+ suites) trên GitHub Actions CI.",
+        en: "Exposed machine-readable chemistry tooling via a Streamable HTTP MCP Server (/.well-known/mcp), OpenAPI 3.1 spec, npx chemverse-vn CLI, Docker standalone builds, and 102+ automated tests across 25+ CI suites.",
+      },
+    ],
+    architectureDecisions: [
+      {
+        title: {
+          vi: "Khóa phiên 1 thiết bị (Edge WebCrypto + DB activeSessionId + SSE/Redis Kick-out) thay vì JWT phi trạng thái thuần",
+          en: "Single-Device Session Lock (Edge WebCrypto + DB activeSessionId + SSE/Redis Kick-out) over stateless-only JWT",
+        },
+        rationale: {
+          vi: "Phòng thi trực tuyến cần thu hồi phiên cũ tức thì trên nhiều instance serverless khi phát hiện đăng nhập đồng thời, kết hợp link khóa khẩn cấp tài khoản 1 chạm.",
+          en: "Online exam rooms require immediate cross-instance revocation when concurrent logins occur, paired with 1-click emergency account lockouts.",
+        },
+        tradeoff: {
+          vi: "Tăng thêm một lượt kiểm tra trạng thái phiên/Redis và duy trì luồng SSE, nhưng đảm bảo tính liêm chính thi cử và chặn chia sẻ tài khoản trả phí.",
+          en: "Adds a lightweight session/Redis check and SSE stream lifecycle management in exchange for strict exam integrity and zero session sharing.",
+        },
+      },
+      {
+        title: {
+          vi: "Dùng Cloud Primitives không SDK nặng (fetch thuần + AbortSignal.timeout) cho Redis, Vercel Blob và Sentry",
+          en: "Zero-SDK cloud primitives (native fetch + AbortSignal.timeout) for Redis, Vercel Blob, and Sentry",
+        },
+        rationale: {
+          vi: "Giữ bundle Edge/Serverless cực nhẹ, kiểm soát chặt timeout, tự fail-open khi Redis gián đoạn và lọc đệ quy thông tin nhạy cảm trước khi gửi Sentry Envelope.",
+          en: "Keeps Edge and serverless bundles lean with deterministic timeout budgets, bounded in-memory fail-open rate limiting, and recursive PII scrubbing before Sentry submission.",
+        },
+        tradeoff: {
+          vi: "Phải tự viết kiểm thử giao thức REST/Envelope thay vì phụ thuộc vào thư viện vendor, đổi lại tránh phình bundle và kiểm soát hoàn toàn hành vi lỗi.",
+          en: "Requires maintaining protocol unit tests directly instead of relying on vendor SDKs, trading convenience for full control over bundle size and failure modes.",
+        },
+      },
+    ],
+    stack: ["Next.js 15", "Three.js", "TypeScript", "Prisma", "PostgreSQL", "Upstash Redis", "MCP", "Docker"],
+    metrics: [
+      {
+        label: {
+          vi: "Kiểm thử tự động",
+          en: "Automated tests",
+        },
+        value: "102+ tests",
+        context: {
+          vi: "Hơn 102 test case trên 25+ bộ kiểm thử mock hoàn toàn DB chạy trong GitHub Actions CI cùng typecheck, lint và next build.",
+          en: "102+ automated test cases across 25+ database-mocked suites verified in GitHub Actions CI alongside typecheck, lint, and next build.",
+        },
+        verified: true,
+      },
+      {
+        label: {
+          vi: "Quy mô hệ thống",
+          en: "Full-stack scope",
+        },
+        value: "41 pages · 58 APIs",
+        context: {
+          vi: "Kiến trúc 3 cổng RBAC, 16 Prisma models trên PostgreSQL 16, phòng phân tử 3D WebGL và chuẩn MCP/OpenAPI 3.1.",
+          en: "Three RBAC portals, 16 Prisma models on PostgreSQL 16, interactive WebGL 3D labs, and MCP/OpenAPI 3.1 agent endpoints.",
+        },
+        verified: true,
+      },
+      {
+        label: {
+          vi: "Trạng thái vận hành",
+          en: "Production deployment",
+        },
+        value: "Live",
+        context: {
+          vi: "Đang vận hành trực tiếp trên Vercel tại chem-verse-vn.vercel.app kèm endpoint /.well-known/mcp.",
+          en: "Running live on Vercel at chem-verse-vn.vercel.app with a live /.well-known/mcp endpoint.",
+        },
+        verified: true,
+      },
+    ],
+    links: {
+      live: "https://chem-verse-vn.vercel.app",
+      repo: "https://github.com/giakiet22102006/ChemVerseVN",
+    },
+    preview: {
+      image: "/images/projects/chemverse.webp",
+      alt: {
+        vi: "Ảnh chụp thực tế giao diện phòng thí nghiệm Hóa học 3D ChemVerse VN",
+        en: "Live desktop interface capture of the ChemVerse VN 3D chemistry platform",
+      },
+      aspect: "16/10",
+    },
+  },
+  {
     slug: "antigravity-custom-theme-skill",
     name: "Antigravity Custom Theme Skill",
     year: "11/2026",

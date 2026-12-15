@@ -19,6 +19,7 @@ const DEFAULT_MORE_REPOS_LIMIT = 6;
 const DEFAULT_EXCLUDED_REPOS = [
   "TravelVN",
   "tuyen-dung-IT",
+  "ChemVerseVN",
   "antigravity-custom-theme-skill",
   "portfolio",
 ] as const;

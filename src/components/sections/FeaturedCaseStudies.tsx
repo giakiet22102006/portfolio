@@ -17,7 +17,16 @@ export function FeaturedCaseStudies({
   githubStatsBySlug,
 }: FeaturedCaseStudiesProps) {
   const { locale, dict } = useLocale();
-  const [flagship, ...secondaryProjects] = projects;
+  const [flagship, ...restProjects] = projects;
+  // Balanced 1-2-1 Bento when we have 4 projects (or any odd count of secondary items >= 3):
+  // Top Flagship Horizontal + Even 2-Column Middle Grid + Closing Horizontal Card.
+  const hasClosingFeatured = restProjects.length >= 3 && restProjects.length % 2 === 1;
+  const middleProjects = hasClosingFeatured
+    ? restProjects.slice(0, -1)
+    : restProjects;
+  const closingFeatured = hasClosingFeatured
+    ? restProjects[restProjects.length - 1]
+    : undefined;
 
   const renderMetrics = (project: ProjectCaseStudy) => {
     const liveStats = githubStatsBySlug[project.slug];
@@ -112,6 +121,90 @@ export function FeaturedCaseStudies({
     </div>
   );
 
+  const renderHorizontalCard = (
+    project: ProjectCaseStudy,
+    options: { reversed?: boolean; delay?: number } = {}
+  ) => {
+    const { reversed = false, delay = 0 } = options;
+    return (
+      <MotionReveal delay={delay}>
+        <article className="group case-study-frame overflow-hidden rounded-2xl border border-hairline bg-elevated p-5 sm:p-6 lg:p-7">
+          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+            <Link
+              href={`/projects/${project.slug}`}
+              aria-label={`${dict.work.readCaseStudy}: ${project.name}`}
+              className={`block overflow-hidden rounded-xl border border-hairline bg-surface p-2 lg:col-span-7 ${
+                reversed ? "lg:order-2" : ""
+              }`}
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-canvas">
+                <Image
+                  src={project.preview.image}
+                  alt={project.preview.alt[locale]}
+                  fill
+                  sizes="(min-width: 1024px) 54vw, 92vw"
+                  className="media-zoom object-cover object-top"
+                />
+              </div>
+            </Link>
+
+            <div
+              className={`flex min-w-0 flex-col justify-between gap-6 lg:col-span-5 ${
+                reversed ? "lg:order-1" : ""
+              }`}
+            >
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
+                  <span className="rounded-full bg-surface px-2.5 py-0.5 font-medium text-ink-secondary tabular-nums-strict">
+                    {project.year}
+                  </span>
+                  <span>{project.category[locale]}</span>
+                </div>
+
+                <h3 className="text-section-heading text-ink">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="interactive-link hover:text-accent"
+                  >
+                    {project.name}
+                  </Link>
+                </h3>
+
+                <p className="text-body-scale text-ink-secondary">
+                  {project.tagline[locale]}
+                </p>
+
+                <p className="text-meta-scale text-ink-muted">
+                  {project.summary[locale]}
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {renderMetrics(project)}
+
+                <ul
+                  aria-label={dict.work.stackLabel}
+                  className="flex flex-wrap gap-1.5"
+                >
+                  {project.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-full border border-hairline bg-canvas/80 px-2.5 py-1 text-[12px] font-medium text-ink-secondary"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+
+                {renderActionRow(project)}
+              </div>
+            </div>
+          </div>
+        </article>
+      </MotionReveal>
+    );
+  };
+
   return (
     <section
       id="work"
@@ -125,83 +218,13 @@ export function FeaturedCaseStudies({
         <p className="text-body-scale text-ink-secondary">{dict.work.intro}</p>
       </div>
 
-      {/* Asymmetric Soft Bento Showcase: 1 Flagship Horizontal Card + 2 Balanced Cards Below */}
+      {/* Asymmetric Soft Bento Showcase: 1-2-1 Balanced Grid (Zero Orphan Cards) */}
       <div className="space-y-6">
-        {flagship ? (
-          <MotionReveal>
-            <article className="group case-study-frame overflow-hidden rounded-2xl border border-hairline bg-elevated p-5 sm:p-6 lg:p-7">
-              <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
-                <Link
-                  href={`/projects/${flagship.slug}`}
-                  aria-label={`${dict.work.readCaseStudy}: ${flagship.name}`}
-                  className="block overflow-hidden rounded-xl border border-hairline bg-surface p-2 lg:col-span-7"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-canvas">
-                    <Image
-                      src={flagship.preview.image}
-                      alt={flagship.preview.alt[locale]}
-                      fill
-                      sizes="(min-width: 1024px) 54vw, 92vw"
-                      className="media-zoom object-cover object-top"
-                    />
-                  </div>
-                </Link>
+        {flagship ? renderHorizontalCard(flagship) : null}
 
-                <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-5">
-                  <div className="space-y-3.5">
-                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-ink-muted">
-                      <span className="rounded-full bg-surface px-2.5 py-0.5 font-medium text-ink-secondary tabular-nums-strict">
-                        {flagship.year}
-                      </span>
-                      <span>{flagship.category[locale]}</span>
-                    </div>
-
-                    <h3 className="text-section-heading text-ink">
-                      <Link
-                        href={`/projects/${flagship.slug}`}
-                        className="interactive-link hover:text-accent"
-                      >
-                        {flagship.name}
-                      </Link>
-                    </h3>
-
-                    <p className="text-body-scale text-ink-secondary">
-                      {flagship.tagline[locale]}
-                    </p>
-
-                    <p className="text-meta-scale text-ink-muted">
-                      {flagship.summary[locale]}
-                    </p>
-                  </div>
-
-                  <div className="space-y-4">
-                    {renderMetrics(flagship)}
-
-                    <ul
-                      aria-label={dict.work.stackLabel}
-                      className="flex flex-wrap gap-1.5"
-                    >
-                      {flagship.stack.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-full border border-hairline bg-canvas/80 px-2.5 py-1 text-[12px] font-medium text-ink-secondary"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-
-                    {renderActionRow(flagship)}
-                  </div>
-                </div>
-              </div>
-            </article>
-          </MotionReveal>
-        ) : null}
-
-        {secondaryProjects.length > 0 ? (
+        {middleProjects.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {secondaryProjects.map((project, idx) => (
+            {middleProjects.map((project, idx) => (
               <MotionReveal key={project.slug} delay={(idx + 1) * 0.05} className="h-full">
                 <article className="group case-study-frame flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-hairline bg-elevated p-5 sm:p-6">
                   <div className="space-y-5">
@@ -272,6 +295,10 @@ export function FeaturedCaseStudies({
             ))}
           </div>
         ) : null}
+
+        {closingFeatured
+          ? renderHorizontalCard(closingFeatured, { reversed: true, delay: 0.12 })
+          : null}
       </div>
     </section>
   );

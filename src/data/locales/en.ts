@@ -32,13 +32,13 @@ export const en: Dictionary = {
     educationLabel: "Education",
     educationValue: "K24 CS · HCMUTE",
     verificationLabel: "Verified test coverage",
-    verificationValue: "1,000+ Automated Tests",
-    verificationNote: "1,024+ test cases across VN.ITJobs and TravelVN",
+    verificationValue: "1,100+ Automated Tests",
+    verificationNote: "1,126+ test cases across VN.ITJobs, TravelVN, and ChemVerse VN",
   },
   work: {
     heading: "Selected work",
     intro:
-      "Three real projects showing how I approach interface craft, indexed database engineering, automated testing, and production delivery.",
+      "Four real projects showing how I approach interface craft, 3D/GPU performance, indexed database engineering, automated testing, and production delivery.",
     readCaseStudy: "Read technical case study",
     liveSite: "Open live app",
     sourceCode: "Inspect source",
