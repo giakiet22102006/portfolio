@@ -84,10 +84,12 @@ describe("Portfolio data integrity", () => {
     expect(antigravity?.preview.image).toBe("/images/projects/antigravity-theme.webp");
     expect(travelvn?.links.repo).toBe("https://github.com/giakiet22102006/TravelVN");
     expect(vnitjobs?.links.repo).toBe("https://github.com/giakiet22102006/tuyen-dung-IT");
+    expect(vnitjobs?.stack).toContain("Express");
     expect(vnitjobs?.stack).toContain("MongoDB");
-    expect(vnitjobs?.metrics.some((m) => m.value.includes("747"))).toBe(true);
+    expect(vnitjobs?.stack).not.toContain("Next.js");
+    expect(vnitjobs?.metrics.some((m) => m.value.includes("754"))).toBe(true);
     expect(vnitjobs?.metrics.some((m) => m.value.includes("1–5 ms"))).toBe(true);
-    expect(travelvn?.metrics.some((m) => m.value.includes("259+"))).toBe(true);
+    expect(travelvn?.metrics.some((m) => m.value.includes("270+"))).toBe(true);
     expect(vi.hero.verificationValue).toBe("1,000+ Automated Tests");
     expect(en.hero.verificationValue).toBe("1,000+ Automated Tests");
     expect(vi.meta.description.length).toBeLessThanOrEqual(155);

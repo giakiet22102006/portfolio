@@ -33,7 +33,7 @@ export const en: Dictionary = {
     educationValue: "K24 CS · HCMUTE",
     verificationLabel: "Verified test coverage",
     verificationValue: "1,000+ Automated Tests",
-    verificationNote: "1,006+ test cases across VN.ITJobs and TravelVN",
+    verificationNote: "1,024+ test cases across VN.ITJobs and TravelVN",
   },
   work: {
     heading: "Selected work",

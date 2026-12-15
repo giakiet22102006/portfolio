@@ -19,8 +19,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Tour booking platform featuring multi-filter itinerary search, last-minute deals, wishlist and checkout flows, VietQR payment, and an AI travel assistant.",
     },
     summary: {
-      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao đến lược đồ PostgreSQL/Prisma, bảo chứng bởi 130 Vitest unit tests, 129 kịch bản 5-Tier API E2E, 4 Playwright specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
-      en: "Built end-to-end from a high-trust travel storefront to a relational PostgreSQL and Prisma data layer, backed by 130 Vitest unit tests, 129 5-Tier API E2E cases, 4 Playwright specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
+      vi: "Xây dựng trọn vẹn từ giao diện khám phá tour độ tin cậy cao với nhận diện 3B, Member Splash 60fps và AI streaming (@google/genai) đến lược đồ PostgreSQL/Prisma, bảo chứng bởi 141 Vitest unit tests, 129 kịch bản 5-Tier API E2E, 4 Playwright specs và benchmark EXPLAIN (ANALYZE, BUFFERS).",
+      en: "Built end-to-end from a high-trust travel storefront with adaptive 3B branding, 60fps Member Splash, and @google/genai SSE streaming to a relational PostgreSQL and Prisma data layer, backed by 141 Vitest unit tests, 129 5-Tier API E2E cases, 4 Playwright specs, and EXPLAIN (ANALYZE, BUFFERS) benchmarks.",
     },
     problem: {
       vi: "Các trang đặt tour du lịch thường bị nặng giao diện, khó theo dõi số chỗ còn lại của tour giờ chót và thiếu đồng bộ giữa trạng thái giỏ hàng, mã ưu đãi với dữ liệu đơn đặt chỗ.",
@@ -40,12 +40,12 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Enforced end-to-end type safety from Prisma relational models (tours, departures, bookings) through server handlers to React UI.",
       },
       {
-        vi: "Tích hợp danh sách yêu thích, tra cứu đơn hàng, thanh toán VietQR và trợ lý tư vấn hành trình AI ngay trong cùng một trải nghiệm mượt mà.",
-        en: "Integrated wishlist persistence, booking lookup, VietQR transfer checkout, and an embedded AI itinerary assistant within one cohesive UI.",
+        vi: "Tích hợp danh sách yêu thích, tra cứu đơn hàng, thanh toán VietQR, thanh điều hướng Mega-Menu 4 mục gọn nhẹ, Member Splash Screen 60fps (Coastal Teal) và trợ lý tư vấn hành trình AI streaming qua @google/genai Interactions API.",
+        en: "Integrated wishlist persistence, booking lookup, VietQR transfer checkout, a streamlined 4-item Mega-Menu with a 60fps Coastal Teal Member Splash Screen, and SSE AI itinerary streaming via the @google/genai Interactions API.",
       },
       {
-        vi: "Xây dựng bộ kiểm thử đa tầng gồm 130 Vitest unit tests, 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs, kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi.",
-        en: "Built a multi-layer automated suite with 130 Vitest unit tests, 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs, alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries.",
+        vi: "Xây dựng bộ kiểm thử đa tầng gồm 141 Vitest unit tests, 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile Chrome), kết hợp đo PostgreSQL EXPLAIN (ANALYZE, BUFFERS) cho 6 truy vấn OTA cốt lõi.",
+        en: "Built a multi-layer automated suite with 141 Vitest unit tests, 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile Chrome), alongside PostgreSQL EXPLAIN (ANALYZE, BUFFERS) benchmarks for 6 core OTA queries.",
       },
     ],
     architectureDecisions: [
@@ -85,10 +85,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động",
           en: "Automated test suite",
         },
-        value: "259+ cases + 4 E2E",
+        value: "270+ cases + 4 E2E",
         context: {
-          vi: "Gồm 130 Vitest unit tests, 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs chạy kiểm chứng toàn luồng đặt tour.",
-          en: "130 Vitest unit tests, 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs verifying end-to-end booking flows.",
+          vi: "Gồm 141 Vitest unit tests, 129 kịch bản 5-Tier API E2E và 4 Playwright browser E2E specs (Desktop & Mobile) chạy kiểm chứng toàn luồng đặt tour.",
+          en: "141 Vitest unit tests, 129 5-Tier API E2E cases, and 4 Playwright browser E2E specs (Desktop & Mobile) verifying end-to-end booking flows.",
         },
         verified: true,
       },
@@ -147,16 +147,16 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "IT recruitment platform combining PDF CV-to-JD AI matching, multi-criteria filtering, market salary lookup, and .ics interview calendar sync.",
     },
     summary: {
-      vi: "Vận hành trên tên miền riêng vnitjobs.me, đạt độ trễ truy vấn MongoDB 1–5 ms trên 10,000 tin tuyển dụng (IXSCAN, 0 COLLSCAN) và kiểm chứng bằng 747 Jest test cases (66 suites) cùng 4 Playwright E2E specs.",
-      en: "Operated live on vnitjobs.me, achieving 1–5 ms MongoDB query latency across 10,000 listings (IXSCAN, 0 COLLSCAN) and verified by 747 Jest test cases (66 suites) plus 4 Playwright E2E specs.",
+      vi: "Vận hành trên tên miền riêng vnitjobs.me dưới dạng ứng dụng Express/Pug SSR kiêm Installable PWA, đạt độ trễ truy vấn MongoDB 1–5 ms trên 10,000 tin tuyển dụng (IXSCAN, 0 COLLSCAN) và kiểm chứng bằng 754 Jest test cases (67 suites) cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
+      en: "Operated live on vnitjobs.me as an Express/Pug SSR platform and Installable PWA, achieving 1–5 ms MongoDB query latency across 10,000 listings (IXSCAN, 0 COLLSCAN) and verified by 754 Jest test cases (67 suites) plus 4 Playwright E2E specs (5 Desktop & Mobile runs).",
     },
     problem: {
       vi: "Ứng viên IT mất nhiều thời gian rà từng tin tuyển dụng theo kỹ năng, mức lương và địa điểm, trong khi hệ thống tuyển dụng phải bảo vệ chặt đường biên RBAC và tránh quét toàn bảng (COLLSCAN) khi tập dữ liệu tăng lớn.",
       en: "Software engineers waste hours sifting through listings by stack, salary, and city, while recruitment platforms must enforce strict RBAC boundaries and avoid full collection scans (COLLSCAN) as listings scale.",
     },
     solution: {
-      vi: "Xây dựng ứng dụng full-stack trên MongoDB tối ưu chỉ mục ghép (IXSCAN, 0 COLLSCAN) hỗ trợ lọc việc làm theo thành phố, chuyên môn và kỹ năng nổi bật, kết hợp AI Matching phân tích CV PDF, gửi cảnh báo việc làm và xuất lịch phỏng vấn .ics.",
-      en: "Built a MongoDB-backed full-stack platform tuned with compound indexes (IXSCAN, 0 COLLSCAN) supporting city, specialty, and stack filtering alongside PDF CV AI matching, job alerts, and downloadable .ics interview invites.",
+      vi: "Xây dựng ứng dụng Express + Pug SSR + Tailwind CSS v4 trên MongoDB tối ưu chỉ mục ghép (IXSCAN, 0 COLLSCAN) hỗ trợ lọc việc làm đa chiều, tích hợp AI Matching phân tích CV PDF, xuất lịch phỏng vấn .ics, nhận diện logo vector A1 và trải nghiệm Installable PWA (offline fallback, CSS View Transitions, standalone splash).",
+      en: "Built an Express, Pug SSR, and Tailwind CSS v4 platform on MongoDB tuned with compound indexes (IXSCAN, 0 COLLSCAN) supporting multi-criteria job filtering, PDF CV AI matching, downloadable .ics interview invites, A1 vector brand identity, and an Installable PWA (offline fallback, CSS View Transitions, standalone splash).",
     },
     engineeringFocus: [
       {
@@ -164,12 +164,12 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Engineered compound MongoDB indexes so multi-criteria filtering (city, keyword, engineering track, tech stack) sustains 1–5 ms latency across 10,000 benchmarked postings using IXSCAN with 0 COLLSCAN.",
       },
       {
-        vi: "Xây dựng luồng xác thực phân quyền RBAC giữa ứng viên/nhà tuyển dụng, đối chiếu CV PDF và đồng bộ lịch phỏng vấn .ics, kiểm chứng bởi 747 Jest test cases (66 suites, gồm RBAC và red-team security) cùng 4 Playwright E2E specs.",
-        en: "Built candidate/recruiter RBAC auth, PDF CV AI matching, and .ics calendar sync, verified by 747 Jest test cases across 66 suites (including RBAC and red-team security) plus 4 Playwright E2E specs.",
+        vi: "Xây dựng luồng xác thực phân quyền RBAC giữa ứng viên/nhà tuyển dụng, đối chiếu CV PDF và đồng bộ lịch phỏng vấn .ics, kiểm chứng bởi 754 Jest test cases (67 suites, gồm RBAC và red-team security) cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
+        en: "Built candidate/recruiter RBAC auth, PDF CV AI matching, and .ics calendar sync, verified by 754 Jest test cases across 67 suites (including RBAC and red-team security) plus 4 Playwright E2E specs (5 Desktop & Mobile runs).",
       },
       {
-        vi: "Tự cấu hình vận hành thực tế trên tên miền vnitjobs.me (DNS, HTTPS) kèm cổng tài liệu kỹ thuật /docs cho hệ thống.",
-        en: "Managed live custom-domain operations on vnitjobs.me (DNS, TLS) alongside a dedicated /docs technical portal.",
+        vi: "Nâng cấp trải nghiệm Installable PWA (offline fallback, CSS View Transitions, thanh tiến trình GPU, màn hình splash standalone và tối ưu iOS PWA) song song với vận hành Docker trên tên miền vnitjobs.me (DNS, HTTPS) và cổng /docs.",
+        en: "Shipped an Installable PWA (offline fallback, CSS View Transitions, GPU progress bar, standalone brand splash, and iOS PWA polish) alongside Dockerized live operations on vnitjobs.me (DNS, TLS) and a /docs portal.",
       },
     ],
     architectureDecisions: [
@@ -189,12 +189,12 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       },
       {
         title: {
-          vi: "Đường biên RBAC phía server kết hợp 66 Jest suites gồm cả kịch bản red-team security",
-          en: "Server-enforced RBAC boundary backed by 66 Jest suites including red-team security",
+          vi: "Đường biên RBAC phía server kết hợp 67 Jest suites gồm cả kịch bản red-team security",
+          en: "Server-enforced RBAC boundary backed by 67 Jest suites including red-team security",
         },
         rationale: {
-          vi: "Giữ các trang danh sách việc làm và công ty tải nhanh, thân thiện SEO, đồng thời chặn truy cập chéo vai trò ở tầng server và khóa chặt bằng 747 Jest test cases cùng 4 Playwright E2E specs.",
-          en: "Keeps public listings fast and indexable while enforcing strict role isolation on mutations, continuously verified by 747 Jest test cases (including red-team security) and 4 Playwright E2E specs.",
+          vi: "Giữ các trang danh sách việc làm và công ty tải nhanh, thân thiện SEO nhờ Express/Pug SSR, đồng thời chặn truy cập chéo vai trò ở tầng server và khóa chặt bằng 754 Jest test cases cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
+          en: "Keeps public listings fast and indexable via Express/Pug SSR while enforcing strict role isolation on mutations, continuously verified by 754 Jest test cases (including red-team security) and 4 Playwright E2E specs (5 Desktop & Mobile runs).",
         },
         tradeoff: {
           vi: "Tăng kỷ luật cập nhật bộ test mỗi khi thay đổi quyền hạn hoặc cấu trúc API, đổi lại loại bỏ rủi ro rò rỉ dữ liệu âm thầm giữa ứng viên và nhà tuyển dụng.",
@@ -202,17 +202,17 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         },
       },
     ],
-    stack: ["Next.js", "React", "TypeScript", "Node.js", "MongoDB", "Jest", "Playwright", "AI Matching"],
+    stack: ["Node.js", "Express", "Pug SSR", "Tailwind CSS", "MongoDB", "PWA", "Docker", "Jest", "Playwright"],
     metrics: [
       {
         label: {
           vi: "Kiểm thử tự động & bảo mật",
           en: "Automated & security tests",
         },
-        value: "747 Jest + 4 E2E",
+        value: "754 Jest + 5 E2E",
         context: {
-          vi: "747 Jest test cases trên 66 suites (gồm RBAC và red-team security) cùng 4 Playwright E2E specs.",
-          en: "747 Jest test cases across 66 suites (covering RBAC and red-team security) plus 4 Playwright E2E specs.",
+          vi: "754 Jest test cases trên 67 suites (gồm RBAC và red-team security) cùng 4 Playwright E2E specs (5 lượt chạy Desktop & Mobile).",
+          en: "754 Jest test cases across 67 suites (covering RBAC and red-team security) plus 4 Playwright E2E specs (5 Desktop & Mobile runs).",
         },
         verified: true,
       },
@@ -267,8 +267,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Creator and sole maintainer",
     },
     tagline: {
-      vi: "Engine tùy biến giao diện 60fps không dùng live blur qua Chrome DevTools Protocol (CDP) và AI Agent Skill mã nguồn mở, đạt 74 stars và 9 forks trên GitHub.",
-      en: "Zero-live-blur 60fps glassmorphic theme engine over Chrome DevTools Protocol (CDP) and drop-in AI Agent Skill, reaching 74 stars and 9 forks on GitHub.",
+      vi: "Engine tùy biến giao diện 60fps không dùng live blur qua Chrome DevTools Protocol (CDP) và AI Agent Skill mã nguồn mở, đạt 75 stars và 9 forks trên GitHub.",
+      en: "Zero-live-blur 60fps glassmorphic theme engine over Chrome DevTools Protocol (CDP) and drop-in AI Agent Skill, reaching 75 stars and 9 forks on GitHub.",
     },
     summary: {
       vi: "Kết hợp daemon WebSocket thuần trên Node 22+, kỹ thuật pre-baked offscreen canvas giúp cuộn mượt 60fps trong Electron và bộ cài 1-click đa nền tảng Windows, macOS, Linux.",
@@ -333,7 +333,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "GitHub Stars",
           en: "GitHub Stars",
         },
-        value: "74+",
+        value: "75+",
         context: {
           vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (giấy phép MIT).",
           en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (MIT License).",
@@ -367,7 +367,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     githubRepo: {
       owner: "giakiet22102006",
       repo: "antigravity-custom-theme-skill",
-      fallbackStars: 74,
+      fallbackStars: 75,
       fallbackForks: 9,
     },
   },
