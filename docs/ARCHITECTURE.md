@@ -11,7 +11,7 @@ flowchart LR
     Visitor["Recruiter / Developer Browser"] -->|"HTTPS"| Edge["Vercel Edge CDN + Security Headers (next.config.ts)"]
     Edge -->|"HIT Static HTML + RSC"| Pages["Pre-rendered Routes (/, /projects/[slug])"]
     Edge -->|"Background ISR (24h TTL)"| GitHubClient["src/lib/github.ts (Node 24 Runtime)"]
-    GitHubClient -->|"HTTPS Timeout 5s"| GitHubAPI["GitHub REST API (repos/giakiet22102006/...)"]
+    GitHubClient -->|"HTTPS Timeout 5s"| GitHubAPI["GitHub REST API (repos/giakietdev/...)"]
     GitHubAPI -.->|"403 / 429 / Timeout -> Fallback (74 / 9)"| Pages
     Pages -->|"Minimal Client Islands"| Islands["LocaleProvider, ThemeToggle, CopyEmailButton, MotionReveal"]
     Visitor -->|"GET /api/health"| Health["src/app/api/health/route.ts -> 200 OK JSON"]

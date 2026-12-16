@@ -8,7 +8,7 @@ import type { Milestone, Profile, SkillGroup } from "@/types/portfolio";
 export const profile: Profile = ProfileSchema.parse({
   fullName: "Nguyễn Gia Kiệt",
   shortName: "Gia Kiệt",
-  handle: "@giakiet22102006",
+  handle: "@giakietdev",
   email: "giakiet2210.work@gmail.com",
   location: {
     vi: "TP. Hồ Chí Minh, Việt Nam",
@@ -34,7 +34,7 @@ export const profile: Profile = ProfileSchema.parse({
     },
   },
   links: {
-    github: "https://github.com/giakiet22102006",
+    github: "https://github.com/giakietdev",
     linkedin: "https://www.linkedin.com/in/giakietdev",
     emailMailto: "mailto:giakiet2210.work@gmail.com",
   },

@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "Nguyen Gia Kiet | Frontend & Full-Stack Web Engineer",
     description:
-      "Engineering portfolio of Nguyen Gia Kiet (@giakiet22102006), HCMUTE K24 IT student building full-stack web apps from UI craft to database.",
+      "Engineering portfolio of Nguyen Gia Kiet (@giakietdev), HCMUTE K24 IT student building full-stack web apps from UI craft to database.",
   },
   nav: {
     skipToContent: "Skip to main content",
@@ -127,7 +127,7 @@ export const en: Dictionary = {
     copyEmail: "Copy email address",
     copiedEmail: "Email copied",
     openMail: "Open mail client",
-    githubProfile: "View GitHub (@giakiet22102006)",
+    githubProfile: "View GitHub (@giakietdev)",
     linkedinProfile: "LinkedIn profile",
     responseNote: "Typically responds within 24 hours on weekdays.",
   },

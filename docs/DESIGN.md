@@ -6,7 +6,7 @@
 
 ## 1. 5-Line Direction & Atmosphere
 
-- **Product:** Bilingual (VI/EN) personal engineering hub and case-study portfolio for Nguyễn Gia Kiệt (`@giakiet22102006`), Frontend & Full-Stack Web Engineer targeting VN tech internships/fresher roles and global GitHub visitors.
+- **Product:** Bilingual (VI/EN) personal engineering hub and case-study portfolio for Nguyễn Gia Kiệt (`@giakietdev`), Frontend & Full-Stack Web Engineer targeting VN tech internships/fresher roles and global GitHub visitors.
 - **Character:** Calm, architectural, exact, human.
 - **World:** Archival cotton drafting paper on a drafting table (Light Editorial) flipping to anodized dark-slate studio aluminum at night (Dark Engineering).
 - **Moments:** (1) Full-width architectural Hero integrating bold Vietnamese-native typography with an editorial real-portrait frame; (2) Generous wide-format Case Study showcases featuring real desktop/mobile captures of TravelVN, VN.ITJobs, and Antigravity Custom Theme Skill.
@@ -42,7 +42,7 @@
 
 - **Strictly 2 Font Families** (loaded via `next/font/google` with `vietnamese` + `latin` subsets, `display: "swap"`):
   1. **Primary Display & UI Sans:** `Be Vietnam Pro` (`--font-sans`, weights `400`, `500`, `600`, `700`) — engineered natively for Vietnamese diacritics so stacked marks (`ệ`, `ữ`, `ộ`, `ắ`) remain razor-sharp at display and body sizes.
-  2. **Technical Mono:** `JetBrains Mono` (`--font-mono`, weights `400`, `500`) — reserved strictly for GitHub handle (`@giakiet22102006`), route paths, keycaps, and tabular technical timestamps.
+  2. **Technical Mono:** `JetBrains Mono` (`--font-mono`, weights `400`, `500`) — reserved strictly for GitHub handle (`@giakietdev`), route paths, keycaps, and tabular technical timestamps.
 - **Scale & Hierarchy:**
   - **Exempt Hero `<h1>`:** `clamp(2.5rem, 6vw, 4.75rem)`, weight `600`, line-height `1.04`, letter-spacing `-0.035em`, `overflow-wrap: break-word; min-width: 0`.
   - **Exempt Navbar Wordmark:** `1.125rem` (`18px`), weight `600`, letter-spacing `-0.02em` (noticeably stronger than `14px` nav links).

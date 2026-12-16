@@ -205,7 +205,7 @@ function CommandPaletteDialog({ onClose }: CommandPaletteDialogProps) {
         group: "actions",
         label: dict.commandPalette.actionOpenGithub,
         subtitle: profile.handle,
-        keywords: "github repo source code giakiet22102006",
+        keywords: "github repo source code giakietdev",
         icon: (
           <GitBranch
             className="h-4 w-4 shrink-0"

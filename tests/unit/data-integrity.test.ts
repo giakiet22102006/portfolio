@@ -87,9 +87,9 @@ describe("Portfolio data integrity", () => {
     expect(vnitjobs?.preview.image).toBe("/images/projects/vnitjobs.webp");
     expect(chemverse?.preview.image).toBe("/images/projects/chemverse.webp");
     expect(antigravity?.preview.image).toBe("/images/projects/antigravity-theme.webp");
-    expect(travelvn?.links.repo).toBe("https://github.com/giakiet22102006/TravelVN");
-    expect(vnitjobs?.links.repo).toBe("https://github.com/giakiet22102006/tuyen-dung-IT");
-    expect(chemverse?.links.repo).toBe("https://github.com/giakiet22102006/ChemVerseVN");
+    expect(travelvn?.links.repo).toBe("https://github.com/giakietdev/TravelVN");
+    expect(vnitjobs?.links.repo).toBe("https://github.com/giakietdev/tuyen-dung-IT");
+    expect(chemverse?.links.repo).toBe("https://github.com/giakietdev/ChemVerseVN");
     expect(vnitjobs?.stack).toContain("Express");
     expect(vnitjobs?.stack).toContain("MongoDB");
     expect(vnitjobs?.stack).not.toContain("Next.js");

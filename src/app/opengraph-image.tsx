@@ -37,7 +37,7 @@ export default function OpenGraphImage() {
           <span style={{ fontWeight: 600, color: "#141413" }}>
             Nguyen Gia Kiet
           </span>
-          <span>@giakiet22102006</span>
+          <span>@giakietdev</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>

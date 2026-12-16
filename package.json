@@ -2,7 +2,7 @@
   "name": "giakiet-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal Hub & Engineering Portfolio for Nguyễn Gia Kiệt (@giakiet22102006) — Frontend & Full-Stack Web Engineer.",
+  "description": "Personal Hub & Engineering Portfolio for Nguyễn Gia Kiệt (@giakietdev) — Frontend & Full-Stack Web Engineer.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,6 +1,6 @@
 # Nguyễn Gia Kiệt — Engineering Portfolio
 
-Personal Hub & Engineering Portfolio of **Nguyễn Gia Kiệt (`@giakiet22102006`)**, IT undergraduate (K24, HCMUTE) focused on **Frontend & Full-Stack Web Engineering**.
+Personal Hub & Engineering Portfolio of **Nguyễn Gia Kiệt (`@giakietdev`)**, IT undergraduate (K24, HCMUTE) focused on **Frontend & Full-Stack Web Engineering**.
 
 **Live Site:** [giakietdev.id.vn](https://giakietdev.id.vn)
 

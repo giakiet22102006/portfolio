@@ -4,7 +4,7 @@ export const vi: Dictionary = {
   meta: {
     title: "Nguyễn Gia Kiệt | Kỹ sư Frontend & Full-Stack Web",
     description:
-      "Hồ sơ kỹ thuật của Nguyễn Gia Kiệt (@giakiet22102006), sinh viên K24 CNTT HCMUTE xây dựng sản phẩm web từ giao diện đến cơ sở dữ liệu.",
+      "Hồ sơ kỹ thuật của Nguyễn Gia Kiệt (@giakietdev), sinh viên K24 CNTT HCMUTE xây dựng sản phẩm web từ giao diện đến cơ sở dữ liệu.",
   },
   nav: {
     skipToContent: "Chuyển đến nội dung chính",
@@ -127,7 +127,7 @@ export const vi: Dictionary = {
     copyEmail: "Sao chép email",
     copiedEmail: "Đã sao chép email",
     openMail: "Mở ứng dụng gửi thư",
-    githubProfile: "Xem GitHub (@giakiet22102006)",
+    githubProfile: "Xem GitHub (@giakietdev)",
     linkedinProfile: "Hồ sơ LinkedIn",
     responseNote: "Phản hồi trong vòng 24 giờ vào các ngày trong tuần.",
   },

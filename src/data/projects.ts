@@ -119,7 +119,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     ],
     links: {
       live: "https://travel-vn-kappa.vercel.app",
-      repo: "https://github.com/giakiet22102006/TravelVN",
+      repo: "https://github.com/giakietdev/TravelVN",
     },
     preview: {
       image: "/images/projects/travelvn.webp",
@@ -243,7 +243,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     ],
     links: {
       live: "https://vnitjobs.me",
-      repo: "https://github.com/giakiet22102006/tuyen-dung-IT",
+      repo: "https://github.com/giakietdev/tuyen-dung-IT",
     },
     preview: {
       image: "/images/projects/vnitjobs.webp",
@@ -371,7 +371,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     ],
     links: {
       live: "https://chem-verse-vn.vercel.app",
-      repo: "https://github.com/giakiet22102006/ChemVerseVN",
+      repo: "https://github.com/giakietdev/ChemVerseVN",
     },
     preview: {
       image: "/images/projects/chemverse.webp",
@@ -486,7 +486,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       },
     ],
     links: {
-      repo: "https://github.com/giakiet22102006/antigravity-custom-theme-skill",
+      repo: "https://github.com/giakietdev/antigravity-custom-theme-skill",
     },
     preview: {
       image: "/images/projects/antigravity-theme.webp",
@@ -497,7 +497,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       aspect: "16/10",
     },
     githubRepo: {
-      owner: "giakiet22102006",
+      owner: "giakietdev",
       repo: "antigravity-custom-theme-skill",
       fallbackStars: 76,
       fallbackForks: 9,

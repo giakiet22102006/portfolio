@@ -8,7 +8,7 @@ import {
 function makeRawRepo(overrides: Record<string, unknown> = {}) {
   return {
     name: "sample-repo",
-    html_url: "https://github.com/giakiet22102006/sample-repo",
+    html_url: "https://github.com/giakietdev/sample-repo",
     description: "A sample engineering repository",
     language: "TypeScript",
     stargazers_count: 5,
@@ -36,7 +36,7 @@ describe("fetchGitHubRepoStats", () => {
     }) as unknown as typeof fetch;
 
     const result = await fetchGitHubRepoStats({
-      owner: "giakiet22102006",
+      owner: "giakietdev",
       repo: "antigravity-custom-theme-skill",
       fallbackStars: 74,
       fallbackForks: 9,
@@ -53,7 +53,7 @@ describe("fetchGitHubRepoStats", () => {
     }) as unknown as typeof fetch;
 
     const result = await fetchGitHubRepoStats({
-      owner: "giakiet22102006",
+      owner: "giakietdev",
       repo: "antigravity-custom-theme-skill",
       fallbackStars: 74,
       fallbackForks: 9,
@@ -69,7 +69,7 @@ describe("fetchGitHubRepoStats", () => {
       .mockRejectedValue(new Error("The operation was aborted")) as unknown as typeof fetch;
 
     const result = await fetchGitHubRepoStats({
-      owner: "giakiet22102006",
+      owner: "giakietdev",
       repo: "antigravity-custom-theme-skill",
       fallbackStars: 74,
       fallbackForks: 9,
@@ -95,21 +95,21 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
 
   it("filters out profile repo, self portfolio repo, archived repos, 4 featured case studies, and undescribed forks while retaining described forks", () => {
     const raw = [
-      makeRawRepo({ name: "giakiet22102006", html_url: "https://github.com/giakiet22102006/giakiet22102006" }),
-      makeRawRepo({ name: "TravelVN", html_url: "https://github.com/giakiet22102006/TravelVN" }),
-      makeRawRepo({ name: "tuyen-dung-it", html_url: "https://github.com/giakiet22102006/tuyen-dung-IT" }),
-      makeRawRepo({ name: "ChemVerseVN", html_url: "https://github.com/giakiet22102006/ChemVerseVN" }),
-      makeRawRepo({ name: "antigravity-custom-theme-skill", html_url: "https://github.com/giakiet22102006/antigravity-custom-theme-skill" }),
-      makeRawRepo({ name: "portfolio", html_url: "https://github.com/giakiet22102006/portfolio" }),
-      makeRawRepo({ name: "old-lab", archived: true, html_url: "https://github.com/giakiet22102006/old-lab" }),
-      makeRawRepo({ name: "empty-fork", fork: true, description: "   ", html_url: "https://github.com/giakiet22102006/empty-fork" }),
+      makeRawRepo({ name: "giakietdev", html_url: "https://github.com/giakietdev/giakietdev" }),
+      makeRawRepo({ name: "TravelVN", html_url: "https://github.com/giakietdev/TravelVN" }),
+      makeRawRepo({ name: "tuyen-dung-it", html_url: "https://github.com/giakietdev/tuyen-dung-IT" }),
+      makeRawRepo({ name: "ChemVerseVN", html_url: "https://github.com/giakietdev/ChemVerseVN" }),
+      makeRawRepo({ name: "antigravity-custom-theme-skill", html_url: "https://github.com/giakietdev/antigravity-custom-theme-skill" }),
+      makeRawRepo({ name: "portfolio", html_url: "https://github.com/giakietdev/portfolio" }),
+      makeRawRepo({ name: "old-lab", archived: true, html_url: "https://github.com/giakietdev/old-lab" }),
+      makeRawRepo({ name: "empty-fork", fork: true, description: "   ", html_url: "https://github.com/giakietdev/empty-fork" }),
       makeRawRepo({
         name: "bithawk-victim",
         fork: true,
         language: "Python",
         stargazers_count: 0,
         description: "HCMUTE Hackathon 2026 fork - BitHawk AI Security Shield",
-        html_url: "https://github.com/giakiet22102006/bithawk-victim",
+        html_url: "https://github.com/giakietdev/bithawk-victim",
       }),
       makeRawRepo({
         name: "dev-toolkit",
@@ -117,7 +117,7 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
         language: "TypeScript",
         stargazers_count: 3,
         description: null,
-        html_url: "https://github.com/giakiet22102006/dev-toolkit",
+        html_url: "https://github.com/giakietdev/dev-toolkit",
       }),
       makeRawRepo({
         name: "unsafe-url-repo",
@@ -126,14 +126,14 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
     ];
 
     const filtered = filterMoreGitHubRepos(raw, {
-      owner: "giakiet22102006",
+      owner: "giakietdev",
       limit: 6,
     });
 
     expect(filtered).toEqual([
       {
         name: "bithawk-victim",
-        htmlUrl: "https://github.com/giakiet22102006/bithawk-victim",
+        htmlUrl: "https://github.com/giakietdev/bithawk-victim",
         description: "HCMUTE Hackathon 2026 fork - BitHawk AI Security Shield",
         language: "Python",
         stars: 0,
@@ -142,7 +142,7 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
       },
       {
         name: "dev-toolkit",
-        htmlUrl: "https://github.com/giakiet22102006/dev-toolkit",
+        htmlUrl: "https://github.com/giakietdev/dev-toolkit",
         description: null,
         language: "TypeScript",
         stars: 3,
@@ -153,7 +153,7 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
 
     // Regression guard: passing explicit excludedRepos from HomePage must still exclude self "portfolio"
     const filteredWithCallerExclusions = filterMoreGitHubRepos(raw, {
-      owner: "giakiet22102006",
+      owner: "giakietdev",
       excludedRepos: ["TravelVN", "tuyen-dung-IT", "antigravity-custom-theme-skill", "dev-toolkit"],
       limit: 6,
     });
@@ -166,12 +166,12 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
     const raw = Array.from({ length: 10 }, (_, idx) =>
       makeRawRepo({
         name: `tool-${idx + 1}`,
-        html_url: `https://github.com/giakiet22102006/tool-${idx + 1}`,
+        html_url: `https://github.com/giakietdev/tool-${idx + 1}`,
       })
     );
 
     const filtered = filterMoreGitHubRepos(raw, {
-      owner: "giakiet22102006",
+      owner: "giakietdev",
       limit: 6,
     });
 
@@ -191,17 +191,17 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
     const mockFetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => [
-        makeRawRepo({ name: "TravelVN", html_url: "https://github.com/giakiet22102006/TravelVN" }),
-        makeRawRepo({ name: "cli-helper", html_url: "https://github.com/giakiet22102006/cli-helper" }),
-        makeRawRepo({ name: "ui-kit", html_url: "https://github.com/giakiet22102006/ui-kit" }),
+        makeRawRepo({ name: "TravelVN", html_url: "https://github.com/giakietdev/TravelVN" }),
+        makeRawRepo({ name: "cli-helper", html_url: "https://github.com/giakietdev/cli-helper" }),
+        makeRawRepo({ name: "ui-kit", html_url: "https://github.com/giakietdev/ui-kit" }),
       ],
     });
     globalThis.fetch = mockFetch as unknown as typeof fetch;
 
-    const result = await fetchMoreGitHubRepos({ owner: "giakiet22102006" });
+    const result = await fetchMoreGitHubRepos({ owner: "giakietdev" });
 
     expect(mockFetch).toHaveBeenCalledWith(
-      "https://api.github.com/users/giakiet22102006/repos?sort=updated&per_page=12",
+      "https://api.github.com/users/giakietdev/repos?sort=updated&per_page=12",
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: "Bearer ghp_test_token",
@@ -219,17 +219,17 @@ describe("filterMoreGitHubRepos & fetchMoreGitHubRepos", () => {
       ok: false,
       status: 403,
     }) as unknown as typeof fetch;
-    expect(await fetchMoreGitHubRepos({ owner: "giakiet22102006" })).toEqual([]);
+    expect(await fetchMoreGitHubRepos({ owner: "giakietdev" })).toEqual([]);
 
     globalThis.fetch = vi
       .fn()
       .mockRejectedValue(new Error("timeout")) as unknown as typeof fetch;
-    expect(await fetchMoreGitHubRepos({ owner: "giakiet22102006" })).toEqual([]);
+    expect(await fetchMoreGitHubRepos({ owner: "giakietdev" })).toEqual([]);
 
     globalThis.fetch = vi.fn().mockResolvedValue({
       ok: true,
       json: async () => ({ message: "unexpected object" }),
     }) as unknown as typeof fetch;
-    expect(await fetchMoreGitHubRepos({ owner: "giakiet22102006" })).toEqual([]);
+    expect(await fetchMoreGitHubRepos({ owner: "giakietdev" })).toEqual([]);
   });
 });
