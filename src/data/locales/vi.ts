@@ -33,7 +33,7 @@ export const vi: Dictionary = {
     educationValue: "K24 CNTT · HCMUTE",
     verificationLabel: "Kiểm thử tự động",
     verificationValue: "1,100+ Automated Tests",
-    verificationNote: "1,139+ test cases trên VN.ITJobs, TravelVN và ChemVerse VN",
+    verificationNote: "1,157+ test cases trên VN.ITJobs, TravelVN và ChemVerse VN",
   },
   work: {
     heading: "Dự án tiêu biểu",

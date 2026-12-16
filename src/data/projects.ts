@@ -271,8 +271,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Three-portal EdTech platform combining interactive Three.js 3D molecular labs, THPT 2025 exam grading, single-device session locking, live proctoring, Socratic AI, and an MCP server.",
     },
     summary: {
-      vi: "Vận hành với 41 trang, 58 API routes và 16 Prisma models trên PostgreSQL 16, tích hợp Edge Nonce CSP 128-bit, Upstash Redis REST, Vercel Blob và 102+ automated tests.",
-      en: "Engineered across 41 pages, 58 API routes, and 16 Prisma models on PostgreSQL 16, featuring 128-bit Edge Nonce CSP, Upstash Redis REST, Vercel Blob storage, and 102+ automated tests.",
+      vi: "Vận hành với 41 trang, 58 API routes và 16 Prisma models trên PostgreSQL 16, tích hợp Edge Nonce CSP 128-bit, Upstash Redis REST, Vercel Blob và 120 automated tests.",
+      en: "Engineered across 41 pages, 58 API routes, and 16 Prisma models on PostgreSQL 16, featuring 128-bit Edge Nonce CSP, Upstash Redis REST, Vercel Blob storage, and 120 automated tests.",
     },
     problem: {
       vi: "Học sinh THPT khó hình dung cấu trúc phân tử không gian 3D và luyện đúng cấu trúc đề thi THPT 2025 mới (3 phần chấm lũy tiến), trong khi lớp thi trực tuyến thường thiếu cơ chế chống chia sẻ tài khoản và giám sát gian lận theo thời gian thực.",
@@ -296,8 +296,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
         en: "Hardened Edge security with WebCrypto HS256 JWTs, per-request 128-bit Nonce CSP, Single-Device Session Locking via SSE Kick-out and Upstash Redis REST, plus zero-SDK Sentry HTTP Envelope observability.",
       },
       {
-        vi: "Mở sẵn tri thức Hóa học cho AI Agent qua Streamable HTTP MCP Server (/.well-known/mcp), đặc tả OpenAPI 3.1, CLI npx chemverse-vn, Docker standalone và 102+ automated tests (25+ suites) trên GitHub Actions CI.",
-        en: "Exposed machine-readable chemistry tooling via a Streamable HTTP MCP Server (/.well-known/mcp), OpenAPI 3.1 spec, npx chemverse-vn CLI, Docker standalone builds, and 102+ automated tests across 25+ CI suites.",
+        vi: "Mở sẵn tri thức Hóa học cho AI Agent qua Streamable HTTP MCP Server (/.well-known/mcp), đặc tả OpenAPI 3.1, CLI npx chemverse-vn, Docker standalone và 120 automated tests (32 suites) trên GitHub Actions CI.",
+        en: "Exposed machine-readable chemistry tooling via a Streamable HTTP MCP Server (/.well-known/mcp), OpenAPI 3.1 spec, npx chemverse-vn CLI, Docker standalone builds, and 120 automated tests across 32 CI suites.",
       },
     ],
     architectureDecisions: [
@@ -337,10 +337,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "Kiểm thử tự động",
           en: "Automated tests",
         },
-        value: "102+ tests",
+        value: "120 tests",
         context: {
-          vi: "Hơn 102 test case trên 25+ bộ kiểm thử mock hoàn toàn DB chạy trong GitHub Actions CI cùng typecheck, lint và next build.",
-          en: "102+ automated test cases across 25+ database-mocked suites verified in GitHub Actions CI alongside typecheck, lint, and next build.",
+          vi: "120 test case trên 32 bộ kiểm thử mock hoàn toàn DB chạy trong GitHub Actions CI cùng typecheck, lint và next build.",
+          en: "120 automated test cases across 32 database-mocked suites verified in GitHub Actions CI alongside typecheck, lint, and next build.",
         },
         verified: true,
       },
@@ -395,8 +395,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
       en: "Creator and sole maintainer",
     },
     tagline: {
-      vi: "Engine tùy biến giao diện v2.0 đạt 60fps không dùng live blur qua Chrome DevTools Protocol (CDP), hỗ trợ 5 preset Dark/Light, video wallpaper cục bộ, Ambient FX, Anime Chibi Companions và Studio song ngữ EN/VI (76 stars, 9 forks).",
-      en: "Zero-live-blur 60fps CDP theme engine v2.0 and AI Agent Skill featuring 5 Dark/Light presets, local video wallpapers, opt-in Ambient FX, Anime Chibi Companions, and a bilingual EN/VI Studio (76 stars, 9 forks).",
+      vi: "Engine tùy biến giao diện v2.0.1 đạt 60fps không dùng live blur qua Chrome DevTools Protocol (CDP), hỗ trợ 5 preset Dark/Light, video wallpaper cục bộ, Ambient FX, Anime Chibi Companions và Studio song ngữ EN/VI (77 stars, 8 forks).",
+      en: "Zero-live-blur 60fps CDP theme engine v2.0.1 and AI Agent Skill featuring 5 Dark/Light presets, local video wallpapers, opt-in Ambient FX, Anime Chibi Companions, and a bilingual EN/VI Studio (77 stars, 8 forks).",
     },
     summary: {
       vi: "Kiến trúc v2.0 chia 7 module runtime biên dịch bằng bundler thuần Node.js >= 22 không phụ thuộc ngoài, tích hợp daemon WebSocket + loopback HTTP 206 media server, CLI chẩn đoán 5 lớp doctor.js và bộ cài 1-click cho Windows, macOS, Linux.",
@@ -465,10 +465,10 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "GitHub Stars",
           en: "GitHub Stars",
         },
-        value: "76+",
+        value: "77+",
         context: {
-          vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (bản v2.0.0, giấy phép MIT).",
-          en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (v2.0.0 release, MIT License).",
+          vi: "Số liệu tự động đồng bộ từ GitHub API mỗi 24 giờ với mốc dự phòng đã xác minh (bản v2.0.1, giấy phép MIT).",
+          en: "Synced automatically from the GitHub API every 24 hours with a verified fallback (v2.0.1 release, MIT License).",
         },
         verified: true,
       },
@@ -477,7 +477,7 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
           vi: "GitHub Forks",
           en: "GitHub Forks",
         },
-        value: "9+",
+        value: "8+",
         context: {
           vi: "Được cộng đồng lập trình viên fork, tùy biến preset và triển khai đa nền tảng.",
           en: "Forked and customized directly by developers across Windows, macOS, and Linux.",
@@ -499,8 +499,8 @@ export const projects: ProjectCaseStudy[] = ProjectCaseStudySchema.array().parse
     githubRepo: {
       owner: "giakietdev",
       repo: "antigravity-custom-theme-skill",
-      fallbackStars: 76,
-      fallbackForks: 9,
+      fallbackStars: 77,
+      fallbackForks: 8,
     },
   },
 ]);
