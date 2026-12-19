@@ -30,10 +30,10 @@ flowchart LR
 | `src/app/projects/[slug]/page.tsx` | Trang phân tích kỹ thuật từng Case Study (`generateStaticParams` + `generateMetadata`) kèm `ReadingProgressBar` cố định dưới Header. |
 | `src/components/ui/BrandMark.tsx` | Pure inline SVG `28×28` mang ngôn ngữ CAD Blueprint + `>_` + Signal Vermilion dot, animate thuần CSS không tốn JS runtime. |
 | `src/components/motion/RouteProgressBar.tsx` | Thanh tiến độ chuyển trang `2px` (`z-60`, `top: 0`) điều khiển qua DOM `data-state="idle|loading|done"` + `usePathname()`, `0` React re-render. |
-| `src/components/motion/KineticMarquee.tsx` | Component marquee ngang dùng `translate3d(-50%, 0, 0)`, strip `tabIndex` trên bản clone `aria-hidden`, và nút `MarqueePauseButton` đạt chuẩn WCAG 2.2.2 (không dùng `aria-pressed`). |
+| `src/components/motion/KineticMarquee.tsx` | Component marquee ngang GPU dùng `translate3d(-50%, 0, 0)`, strip `tabIndex` trên bản clone `aria-hidden`, tự dừng khi `:hover` / `:focus-within` và xếp tĩnh khi `prefers-reduced-motion: reduce`. |
 | `src/components/icons/TechLogo.tsx` | Bộ 12 SVG icon kỹ thuật tự vẽ trên lưới `20×20` (Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, MongoDB, Prisma, Docker, Vitest, Playwright, GitHub Actions), 0 network request. |
 | `src/components/sections/HeroStage.tsx` | Hero 2 cột tích hợp xoay vòng 3 cụm song ngữ (reset đồng bộ về `[0]` khi đổi `locale`), nét gạch mực SVG, khung ảnh CAD rAF micro-parallax (`--px`/`--py`), và 2 floating pills desktop-only (`1,157+ Tests`, `1–5 ms IXSCAN`). |
-| `src/components/sections/PortfolioMarqueeBand.tsx` | Dải Dual-Row Kinetic Marquee nằm giữa Hero và Featured Case Studies (hàng 1 Tech Stack `38s`, hàng 2 Verified Proof ngược chiều `46s`, chung 1 nút Pause/Play). |
+| `src/components/sections/PortfolioMarqueeBand.tsx` | Dải Dual-Row Kinetic Marquee nằm giữa Hero và Featured Case Studies (hàng 1 Tech Stack `38s`, hàng 2 Verified Proof ngược chiều `46s`, tự dừng khi hover/focus). |
 | `src/components/sections/CraftSection.tsx` & `widgets/` | Bento 12 cột với `SpotlightCard`, `QueryBenchmarkWidget` (Emerald IXSCAN `1–5 ms` vs Vermilion COLLSCAN), và `ThemeSwatchWidget` (`Midnight Obsidian`, `WLOP Cosmic`, `Porcelain Daylight`). |
 | `src/components/ui/CommandPalette.tsx` | Bảng lệnh `Ctrl+K` / `⌘K` hỗ trợ tìm kiếm tiếng Việt bỏ dấu (Unicode NFD), điều hướng Case Studies, đổi VI/EN và Light/Dark. |
 | `src/data/schema.ts`, `profile.ts`, `projects.ts` | Single Source of Truth toàn bộ hồ sơ và 4 Case Studies (`TravelVN`, `VN.ITJobs`, `ChemVerse VN`, `Antigravity Custom Theme Skill v2.0.1`), kiểm định bằng Zod. |
@@ -59,7 +59,7 @@ flowchart LR
 ### Luồng 3: GPU Compositor Kinetic Engine (Zero Pointer Re-Renders)
 1. **Route Transition:** `RouteProgressBar` gắn listener capture-phase trên `document`, chỉ ghi `barRef.current.dataset.state` (`loading` → `done` → `idle`) và chạy `transform: scaleX()` trên compositor; `template.tsx` re-mount nhẹ `220ms` ở mỗi chuyển route.
 2. **Hero Rotating Headline & CAD Parallax:** Chỉ số cụm từ xoay vòng được neo cùng `locale` trong state nên khi bấm `VI ↔ EN`, React lập tức render phần tử `[0]` ở cùng frame (không flaky E2E). Khung ảnh CAD theo dõi `pointerType === "mouse"` trong `requestAnimationFrame` và ghi trực tiếp `--px` / `--py` lên DOM ref (`0` React re-render).
-3. **WCAG 2.2.2 Marquee & Reduced Motion:** Toàn bộ animation nằm trong `@media (prefers-reduced-motion: no-preference)`. Khi người dùng bật `prefers-reduced-motion: reduce`, bản clone ẩn (`display: none`), track wrap tĩnh, nút Pause ẩn (`motion-reduce:hidden`), và Hero giữ nguyên cụm `[0]`.
+3. **Kinetic Marquee & Reduced Motion:** Toàn bộ animation nằm trong `@media (prefers-reduced-motion: no-preference)` và tự tạm dừng khi `:hover` / `:focus-within`. Khi người dùng bật `prefers-reduced-motion: reduce`, bản clone ẩn (`display: none`), track wrap tĩnh, và Hero giữ nguyên cụm `[0]`.
 
 ---
 
