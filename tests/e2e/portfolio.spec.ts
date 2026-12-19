@@ -139,36 +139,47 @@ test.describe("Portfolio E2E verification", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("toggles Dual-Row Marquee pause control (WCAG 2.2.2) in VI and EN without aria-pressed", async ({
+  test("renders Dual-Row Kinetic Marquee tracks in VI and EN without pause button", async ({
     page,
   }) => {
     await page.goto("/");
 
-    const pauseBtn = page.getByRole("button", { name: "Tạm dừng", exact: true });
-    await expect(pauseBtn).toBeVisible();
-    await expect(pauseBtn).not.toHaveAttribute("aria-pressed");
+    const marquees = page.locator(".pf-marquee");
+    await expect(marquees).toHaveCount(2);
+    await expect(
+      page.getByRole("region", { name: "Dải công nghệ cốt lõi đang sử dụng" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "Dải chỉ số kỹ thuật đã kiểm chứng" })
+    ).toBeVisible();
 
-    await pauseBtn.click();
-    const resumeBtn = page.getByRole("button", { name: "Chạy tiếp", exact: true });
-    await expect(resumeBtn).toBeVisible();
-    await expect(resumeBtn).not.toHaveAttribute("aria-pressed");
-
-    const pausedStates = await page.locator(".pf-marquee").evaluateAll((nodes) =>
-      nodes.map((node) => node.getAttribute("data-paused"))
+    const directions = await marquees.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("data-reverse"))
     );
-    expect(pausedStates).toEqual(["true", "true"]);
+    expect(directions).toEqual(["false", "true"]);
 
-    await resumeBtn.click();
-    await expect(page.getByRole("button", { name: "Tạm dừng", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Tạm dừng", exact: true })
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Chạy tiếp", exact: true })
+    ).toHaveCount(0);
 
-    // Switch to EN and verify English labels + no aria-pressed
+    // Switch to EN and verify English marquee landmarks and absence of Pause/Resume button
     await page.getByRole("button", { name: "EN", exact: true }).click();
-    const enPauseBtn = page.getByRole("button", { name: "Pause", exact: true });
-    await expect(enPauseBtn).toBeVisible();
-    await expect(enPauseBtn).not.toHaveAttribute("aria-pressed");
-
-    await enPauseBtn.click();
-    await expect(page.getByRole("button", { name: "Resume", exact: true })).toBeVisible();
+    await expect(marquees).toHaveCount(2);
+    await expect(
+      page.getByRole("region", { name: "Core technologies used in production" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: "Verified engineering proof metrics" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Pause", exact: true })
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Resume", exact: true })
+    ).toHaveCount(0);
   });
 
   test("respects prefers-reduced-motion: reduce for marquee and hero accent rotation", async ({
@@ -177,13 +188,12 @@ test.describe("Portfolio E2E verification", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    // Pause control hides when reduced motion is active
-    await expect(page.getByRole("button", { name: "Tạm dừng", exact: true })).toBeHidden();
-
     // Marquee tracks run no CSS animation under reduced motion
-    const animationNames = await page
-      .locator(".pf-marquee-track")
-      .evaluateAll((tracks) => tracks.map((track) => getComputedStyle(track).animationName));
+    const tracks = page.locator(".pf-marquee-track");
+    await expect(tracks).toHaveCount(2);
+    const animationNames = await tracks.evaluateAll((nodes) =>
+      nodes.map((track) => getComputedStyle(track).animationName)
+    );
     expect(animationNames.every((name) => name === "none")).toBe(true);
 
     // Hero stays pinned to initial accent phrase [0]

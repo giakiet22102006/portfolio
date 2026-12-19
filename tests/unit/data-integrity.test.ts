@@ -120,8 +120,6 @@ describe("Portfolio data integrity", () => {
     expect(vi.marquee.proofItems).toHaveLength(7);
     expect(en.marquee.proofItems).toHaveLength(7);
     expect(vi.marquee.proofItems.length).toBe(en.marquee.proofItems.length);
-    expect(vi.marquee.pauseLabel).not.toBe(vi.marquee.resumeLabel);
-    expect(en.marquee.pauseLabel).not.toBe(en.marquee.resumeLabel);
 
     expect(vi.craft.themePreview.presetEditorial).toBe("Porcelain Daylight");
     expect(en.craft.themePreview.presetEditorial).toBe("Porcelain Daylight");

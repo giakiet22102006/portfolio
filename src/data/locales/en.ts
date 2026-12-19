@@ -46,8 +46,6 @@ export const en: Dictionary = {
     sectionLabel: "Core technology stack and verified engineering proof",
     skillsLabel: "Core technologies used in production",
     proofLabel: "Verified engineering proof metrics",
-    pauseLabel: "Pause",
-    resumeLabel: "Resume",
     proofItems: [
       "1,157+ Automated Tests",
       "0 COLLSCAN · 1–5 ms IXSCAN",

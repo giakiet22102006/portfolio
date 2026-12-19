@@ -1,11 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { TechLogo } from "@/components/icons/TechLogo";
-import {
-  KineticMarquee,
-  MarqueePauseButton,
-} from "@/components/motion/KineticMarquee";
+import { KineticMarquee } from "@/components/motion/KineticMarquee";
 import { useLocale } from "@/components/providers/LocaleProvider";
 
 const CORE_TECH_STACK = [
@@ -31,7 +27,6 @@ const PROOF_DOT_TONES = [
 
 export function PortfolioMarqueeBand() {
   const { dict } = useLocale();
-  const [paused, setPaused] = useState(false);
 
   const techItems = CORE_TECH_STACK.map((tech) => (
     <span
@@ -64,24 +59,15 @@ export function PortfolioMarqueeBand() {
       className="overflow-x-clip border-y border-hairline bg-surface/55 py-5"
     >
       <div className="mx-auto max-w-[1160px] space-y-2.5 px-6 sm:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-          <p className="text-[13px] font-medium text-ink-muted">
-            {dict.marquee.sectionLabel}
-          </p>
-          <MarqueePauseButton
-            paused={paused}
-            onToggle={() => setPaused((prev) => !prev)}
-            pauseLabel={dict.marquee.pauseLabel}
-            resumeLabel={dict.marquee.resumeLabel}
-          />
-        </div>
+        <p className="pb-1 text-[13px] font-medium text-ink-muted">
+          {dict.marquee.sectionLabel}
+        </p>
 
         <KineticMarquee
           label={dict.marquee.skillsLabel}
           items={techItems}
           reverse={false}
           durationSeconds={38}
-          paused={paused}
         />
 
         <KineticMarquee
@@ -89,7 +75,6 @@ export function PortfolioMarqueeBand() {
           items={proofItems}
           reverse={true}
           durationSeconds={46}
-          paused={paused}
         />
       </div>
     </section>

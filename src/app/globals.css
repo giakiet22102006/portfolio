@@ -563,8 +563,7 @@ body {
   }
 
   .pf-marquee:hover .pf-marquee-track,
-  .pf-marquee:focus-within .pf-marquee-track,
-  .pf-marquee[data-paused="true"] .pf-marquee-track {
+  .pf-marquee:focus-within .pf-marquee-track {
     animation-play-state: paused;
   }
 

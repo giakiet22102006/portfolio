@@ -75,8 +75,6 @@ export interface Dictionary {
     sectionLabel: string;
     skillsLabel: string;
     proofLabel: string;
-    pauseLabel: string;
-    resumeLabel: string;
     proofItems: string[];
   };
   work: {

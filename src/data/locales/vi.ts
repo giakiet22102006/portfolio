@@ -42,8 +42,6 @@ export const vi: Dictionary = {
     sectionLabel: "Công nghệ cốt lõi và bằng chứng kỹ thuật",
     skillsLabel: "Dải công nghệ cốt lõi đang sử dụng",
     proofLabel: "Dải chỉ số kỹ thuật đã kiểm chứng",
-    pauseLabel: "Tạm dừng",
-    resumeLabel: "Chạy tiếp",
     proofItems: [
       "1,157+ Kiểm thử tự động",
       "0 COLLSCAN · 1–5 ms IXSCAN",
