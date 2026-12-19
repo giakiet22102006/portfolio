@@ -10,7 +10,7 @@
 - **Character:** Crisp, architectural, energetic yet restrained, evidence-driven.
 - **World:** High-clarity daylight drafting studio (`#FAFAFA` porcelain-zinc canvas with dual-temperature ambient mesh) transitioning cleanly to deep Carbon-Slate (`#0B0E14`) at night.
 - **Moments:** (1) Kinetic CAD Blueprint Hero with rotating bilingual headline phrases, hand-drawn SVG underline, rAF pointer parallax, and floating telemetry pills; (2) Dual-Row Kinetic Marquee pairing inline Tech Stack SVGs with verified proof signals; (3) Balanced 1-2-1 Case Study Bento covering TravelVN, VN.ITJobs, ChemVerse VN, and Antigravity Custom Theme Skill; (4) Interactive Craft Bento with live MongoDB benchmark and isolated Theme Swatch preview.
-- **Signature:** Animated `28×28` CAD `<BrandMark />` SVG, hairline `1px` architectural rules, `2px` GPU route progress bar, and a calibrated **Tri-Tone Semantic Accent System** (Vermilion-Orange, Electric Sky, Signal Emerald).
+- **Signature:** Animated `28×28` CAD `<BrandMark />` SVG (`K` monogram + registration corners + Signal Vermilion dot, synced 1:1 with `src/app/icon.svg`), hairline `1px` architectural rules, `2px` GPU route progress bar, and a calibrated **Tri-Tone Semantic Accent System** (Vermilion-Orange, Electric Sky, Signal Emerald).
 
 ---
 
@@ -67,7 +67,7 @@
 
 ## 4. Component Stylings
 
-- **Header + `<BrandMark />`:** Sticky `64px` top bar housing the animated `28×28` CAD `<BrandMark />` SVG (registration corners + `>_` stroke draw + Vermilion signal dot), primary nav links, `CommandPalette` (`Ctrl+K` / `⌘K`), mobile drawer button, `LanguageToggle` (`VI | EN`), and `ThemeToggle`.
+- **Header + `<BrandMark />`:** Sticky `64px` top bar housing the animated `28×28` (`viewBox="0 0 64 64"`) `<BrandMark />` SVG (`K` monogram + CAD registration corners + Signal Vermilion dot, synced 1:1 with `src/app/icon.svg` including `prefers-color-scheme: dark`), primary nav links, `CommandPalette` (`Ctrl+K` / `⌘K`), mobile drawer button, `LanguageToggle` (`VI | EN`), and `ThemeToggle`.
 - **Hero Stage (`HeroStage.tsx`):** Dual-temperature `.hero-atmosphere-mesh` layered under `.bg-architectural-grid`, Emerald availability pill, rotating 3-phrase bilingual headline with gradient hand-drawn SVG underline, CAD blueprint `4:5` portrait frame with `requestAnimationFrame` mouse parallax (`--px`/`--py`) and 2 desktop-only floating telemetry pills (`1,157+ Tests`, `1–5 ms IXSCAN`), plus 3-card grounding strip with tri-tone semantic dots.
 - **Dual-Row Kinetic Marquee (`PortfolioMarqueeBand.tsx`):** Hairline-bordered band between Hero and Work. Row 1 scrolls 12 core stack pills with crisp inline `20×20` `<TechLogo />` SVGs (`38s`); Row 2 scrolls 7 bilingual verified proof metrics in reverse (`46s`). Automatically pauses on `:hover` / `:focus-within` and collapses to a static wrapped list under `prefers-reduced-motion: reduce`.
 - **Featured Case Studies (`FeaturedCaseStudies.tsx`):** Balanced 1-2-1 Bento layout for 4 verified case studies (`TravelVN`, `VN.ITJobs`, `ChemVerse VN`, `Antigravity Custom Theme Skill v2.0.1`) with real WebP captures and live GitHub stats (`77★ / 8 Forks` fallback).
@@ -81,6 +81,6 @@
 ## 5. Motion Craft & Accessibility Guardrails
 
 - **Physics-Based Easing:** `--ease-out-expo` (`cubic-bezier(0.22, 1, 0.36, 1)`) and `--ease-spring` (`linear(...)` spring curve with `cubic-bezier(0.34, 1.56, 0.64, 1)` fallback via `@supports`).
-- **Compositor-Only Keyframes:** All animations target `transform`, `opacity`, or tiny inline SVG `stroke-dashoffset` (`pf-brand-draw`, `pf-brand-pop`, `pf-word-swap`, `pf-scribble-draw`, `pf-marquee-x`, `pf-page-enter`).
+- **Compositor-Only Keyframes:** All animations target `transform`, `opacity`, or tiny inline SVG `stroke-dashoffset` (`pf-brand-monogram-in`, `pf-brand-pop`, `pf-word-swap`, `pf-scribble-draw`, `pf-marquee-x`, `pf-page-enter`).
 - **Opt-In Reduced Motion:** Every spatial or looping animation lives inside `@media (prefers-reduced-motion: no-preference)`. Under `prefers-reduced-motion: reduce`, marquees collapse into static wrapped lists without clones, Hero stays pinned on accent phrase `[0]`, pointer parallax resets to `0px`, and benign color transitions remain intact (no global `0.01ms !important` nuke).
 - **Forced Colors (`@media (forced-colors: active)`):** Atmospheric meshes and dot grids hide cleanly while borders and focus outlines adopt `CanvasText` / `Highlight`.

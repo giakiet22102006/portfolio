@@ -28,7 +28,7 @@ flowchart LR
 | `src/app/globals.css` | Design Tokens **Crisp Daylight Studio** (`:root`, `#FAFAFA` + `#C2410C`/`#0369A1`/`#047857`) và **Deep Carbon-Slate** (`[data-theme="dark"]`, `#0B0E14` + `#FB713C`/`#38BDF8`/`#34D399`), `.hero-atmosphere-mesh`, `--ease-spring: linear(...)`, keyframes GPU, và `@media (forced-colors: active)`. |
 | `src/app/page.tsx` | Server Component trang chủ (ISR 24h), tự động phát hiện ảnh chân dung thật qua `resolvePortraitSrc()`, fetch song song GitHub Stats + danh sách repo công khai và render 7 khối: `HeroStage`, `PortfolioMarqueeBand`, `FeaturedCaseStudies`, `MoreOnGitHub`, `CraftSection`, `JourneySection`, `ContactSection`. |
 | `src/app/projects/[slug]/page.tsx` | Trang phân tích kỹ thuật từng Case Study (`generateStaticParams` + `generateMetadata`) kèm `ReadingProgressBar` cố định dưới Header. |
-| `src/components/ui/BrandMark.tsx` | Pure inline SVG `28×28` mang ngôn ngữ CAD Blueprint + `>_` + Signal Vermilion dot, animate thuần CSS không tốn JS runtime. |
+| `src/components/ui/BrandMark.tsx` | Pure inline SVG `28×28` (`viewBox="0 0 64 64"`) mang chữ monogram `K` + CAD registration corners + chấm tròn Signal Vermilion, đồng bộ 1:1 hình học và bảng màu với `src/app/icon.svg`, animate thuần CSS GPU không tốn JS runtime. |
 | `src/components/motion/RouteProgressBar.tsx` | Thanh tiến độ chuyển trang `2px` (`z-60`, `top: 0`) điều khiển qua DOM `data-state="idle|loading|done"` + `usePathname()`, `0` React re-render. |
 | `src/components/motion/KineticMarquee.tsx` | Component marquee ngang GPU dùng `translate3d(-50%, 0, 0)`, strip `tabIndex` trên bản clone `aria-hidden`, tự dừng khi `:hover` / `:focus-within` và xếp tĩnh khi `prefers-reduced-motion: reduce`. |
 | `src/components/icons/TechLogo.tsx` | Bộ 12 SVG icon kỹ thuật tự vẽ trên lưới `20×20` (Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, MongoDB, Prisma, Docker, Vitest, Playwright, GitHub Actions), 0 network request. |
@@ -39,6 +39,7 @@ flowchart LR
 | `src/data/schema.ts`, `profile.ts`, `projects.ts` | Single Source of Truth toàn bộ hồ sơ và 4 Case Studies (`TravelVN`, `VN.ITJobs`, `ChemVerse VN`, `Antigravity Custom Theme Skill v2.0.1`), kiểm định bằng Zod. |
 | `src/data/locales/{vi,en}.ts` | Từ điển song ngữ VI/EN ép khớp 100% key bằng TypeScript `Dictionary` và Vitest (`data-integrity.test.ts`). |
 | `src/lib/github.ts` | Fetch thống kê repo GitHub và danh sách `MoreOnGitHub` với `AbortSignal.timeout(5000)`, ISR `revalidate: 86400`, và fallback xác minh (`77 / 8`) khi gặp rate-limit. |
+| `src/app/icon.svg` | SVG Favicon (`viewBox="0 0 64 64"`, `rx="14"`) đồng bộ 1:1 monogram `K` + CAD registration corners + chấm Signal Vermilion với `<BrandMark />`, nhúng `@media (prefers-color-scheme: dark)` chuyển `#09090B/#FAFAFA` ↔ `#181E2B/#F4F4F5`. |
 | `src/app/opengraph-image.tsx`, `robots.ts`, `sitemap.ts`, `api/health/route.ts` | Sinh ảnh OpenGraph 1200×630 theo bảng màu Crisp Daylight Studio (kèm `ChemVerse VN` và `77+ Stars`), `robots.txt`, `sitemap.xml`, và healthcheck `200 OK`. |
 | `next.config.ts` | Security Headers (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy) và cấu hình tối ưu ảnh AVIF/WebP. |
 
