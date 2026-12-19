@@ -1,73 +1,86 @@
-# Design System: Nguyễn Gia Kiệt — Personal Hub & Engineering Portfolio
+# Design System: Nguyễn Gia Kiệt | Crisp Daylight Studio & Kinetic Craft
 
-**Art Direction:** Hybrid of **Warm Architectural Light Editorial** (default) and **Precision Dark Engineering** (toggle), combining Aonnoy Sengupta's Light/Dark design-engineer contrast, Harry Atkins' disciplined 1px Swiss hairline grid, and Frank Bach's natural editorial case-study storytelling and human portrait warmth.
+**Art Direction:** Hybrid of **Crisp Daylight Studio** (default light canvas) and **Deep Carbon-Slate** (dark toggle), pairing clean Swiss architectural hairline discipline with purposeful GPU-composited kinetic motion and authentic engineering evidence.
 
 ---
 
 ## 1. 5-Line Direction & Atmosphere
 
-- **Product:** Bilingual (VI/EN) personal engineering hub and case-study portfolio for Nguyễn Gia Kiệt (`@giakietdev`), Frontend & Full-Stack Web Engineer targeting VN tech internships/fresher roles and global GitHub visitors.
-- **Character:** Calm, architectural, exact, human.
-- **World:** Archival cotton drafting paper on a drafting table (Light Editorial) flipping to anodized dark-slate studio aluminum at night (Dark Engineering).
-- **Moments:** (1) Full-width architectural Hero integrating bold Vietnamese-native typography with an editorial real-portrait frame; (2) Generous wide-format Case Study showcases featuring real desktop/mobile captures of TravelVN, VN.ITJobs, and Antigravity Custom Theme Skill.
-- **Signature:** Hairline `1px` architectural rules framing every structural band, a live single-line utility bar (`VI/EN` + `Light/Dark` switches with tactile keycap styling), and one deliberate **Signal Vermilion** accent used strictly for primary actions and active states.
+- **Product:** Bilingual (VI/EN) personal engineering hub and technical case-study portfolio for Nguyễn Gia Kiệt (`@giakietdev`), Frontend & Full-Stack Web Engineer targeting VN tech internships/fresher roles and global GitHub visitors.
+- **Character:** Crisp, architectural, energetic yet restrained, evidence-driven.
+- **World:** High-clarity daylight drafting studio (`#FAFAFA` porcelain-zinc canvas with dual-temperature ambient mesh) transitioning cleanly to deep Carbon-Slate (`#0B0E14`) at night.
+- **Moments:** (1) Kinetic CAD Blueprint Hero with rotating bilingual headline phrases, hand-drawn SVG underline, rAF pointer parallax, and floating telemetry pills; (2) Dual-Row Kinetic Marquee pairing inline Tech Stack SVGs with verified proof signals; (3) Balanced 1-2-1 Case Study Bento covering TravelVN, VN.ITJobs, ChemVerse VN, and Antigravity Custom Theme Skill; (4) Interactive Craft Bento with live MongoDB benchmark and isolated Theme Swatch preview.
+- **Signature:** Animated `28×28` CAD `<BrandMark />` SVG, hairline `1px` architectural rules, `2px` GPU route progress bar, and a calibrated **Tri-Tone Semantic Accent System** (Vermilion-Orange, Electric Sky, Signal Emerald).
 
 ---
 
 ## 2. Color Palette & Roles (WCAG AA >= 4.5:1 Verified)
 
-### Light Editorial (Default `:root`)
-- **Warm Drafting Paper (`#F5F3EF`)** — Primary page canvas (`--bg-canvas`). Soft architectural warmth without beige muddiness.
-- **Stone Vellum (`#EBE8E1`)** — Secondary surface (`--bg-surface`) for project showcase frames, subtle interactive hover bands, and portrait mattes.
-- **Elevated Paper (`#FFFFFF`)** — Crisp elevated surface (`--bg-elevated`) for sticky scrolled header backdrop and active segmented toggle pills.
-- **Archival Charcoal (`#141413`)** — Primary ink (`--ink-primary`) for headlines, wordmark, and primary body text (contrast > 16:1 on `#F5F3EF`).
-- **Graphite Slate (`#4A4844`)** — Secondary ink (`--ink-secondary`) for supporting paragraphs and narrative copy (contrast ~8.1:1).
-- **Weathered Ash (`#625F59`)** — Muted ink (`--ink-muted`) for timestamps, technical metadata, and subtle labels (contrast ~5.6:1, passes AA).
-- **Drafting Hairline (`rgba(20, 20, 19, 0.12)`)** — Quiet structural 1px borders (`--border-hairline`) and hover border (`rgba(20, 20, 19, 0.24)` via `--border-strong`).
-- **Signal Vermilion (`#B8350E`)** — Sole deliberate accent (`--accent`) for primary CTA fills, active text links, and focus highlights (contrast ~6.5:1 on `#F5F3EF`; white `#FFFFFF` ink on `#B8350E` = ~6.1:1). Hover: `#992B0A` (`--accent-hover`).
+### Crisp Daylight Studio (Default `:root`)
 
-### Dark Engineering (`[data-theme="dark"]`)
-- **Anodized Ink (`#0E0F11`)** — Primary page canvas (`--bg-canvas`). Neutral deep engineering charcoal with zero purple/blue neon tint.
-- **Machined Slate (`#16181C`)** — Secondary surface (`--bg-surface`) for showcase frames and recessed panels.
-- **Carbon Panel (`#1D2026`)** — Elevated surface (`--bg-elevated`) for scrolled header and active segmented controls.
-- **Warm Chalk (`#F2F0EC`)** — Primary ink (`--ink-primary`, contrast > 16:1 on `#0E0F11`).
-- **Brushed Pewter (`#B5B1AA`)** — Secondary ink (`--ink-secondary`, contrast ~9.4:1).
-- **Titanium Muted (`#8E8A83`)** — Muted ink (`--ink-muted`, contrast ~5.8:1, passes AA).
-- **Etched Hairline (`rgba(242, 240, 236, 0.12)`)** — Structural 1px borders (`--border-hairline`) and hover border (`rgba(242, 240, 236, 0.26)` via `--border-strong`).
-- **Signal Ember (`#F06435`)** — Sole accent (`--accent`) calibrated for dark surfaces (contrast ~6.1:1 on `#0E0F11`; dark `#0E0F11` ink on `#F06435` button = ~6.1:1). Hover: `#FF7A4D` (`--accent-hover`).
+| Token | Hex / Value | Role | Verified Contrast |
+| :--- | :--- | :--- | :--- |
+| `--bg-canvas` | `#FAFAFA` | Primary page canvas | Base |
+| `--bg-surface` | `#F4F4F5` | Recessed frames, marquee band, toggle tracks | Subtle step |
+| `--bg-elevated` | `#FFFFFF` | Cards, scrolled header, active pills | Elevated |
+| `--ink-primary` | `#09090B` | Headlines, wordmark, primary copy | `19.06:1` vs canvas |
+| `--ink-secondary` | `#3F3F46` | Supporting paragraphs, nav items | `10.01:1` vs canvas |
+| `--ink-muted` | `#52525B` | Metadata, timestamps, subtle labels | `7.41:1` canvas / `7.03:1` surface |
+| `--border-hairline` | `rgba(9, 9, 11, 0.10)` | Quiet structural `1px` dividers | Structural |
+| `--border-strong` | `rgba(9, 9, 11, 0.22)` | Hover & active frame borders | Structural |
+| `--accent` | `#C2410C` (hover `#9A3412`) | Primary CTA, rotating phrase, active links | `4.96:1` canvas / `5.18:1` white ink |
+| `--accent-sky` | `#0369A1` (soft `#E0F2FE`) | Architectural coordinates, education, forks | `5.68:1` canvas / `5.17:1` on soft |
+| `--accent-emerald` | `#047857` (soft `#ECFDF5`) | Availability pill, test coverage, IXSCAN bar | `5.25:1` canvas / `5.21:1` on soft |
+
+### Deep Carbon-Slate (`[data-theme="dark"]`)
+
+| Token | Hex / Value | Role | Verified Contrast |
+| :--- | :--- | :--- | :--- |
+| `--bg-canvas` | `#0B0E14` | Primary dark canvas | Base |
+| `--bg-surface` | `#121620` | Recessed frames and marquee band | Subtle step |
+| `--bg-elevated` | `#181E2B` | Elevated cards and active controls | Elevated |
+| `--ink-primary` | `#F4F4F5` | Primary dark-mode ink | `17.57:1` vs canvas |
+| `--ink-secondary` | `#B4BAC6` | Supporting narrative copy | `9.92:1` vs canvas |
+| `--ink-muted` | `#8D96A6` | Secondary metadata and captions | `6.48:1` canvas / `6.07:1` surface |
+| `--border-hairline` | `rgba(244, 244, 245, 0.10)` | Etched `1px` structural borders | Structural |
+| `--border-strong` | `rgba(244, 244, 245, 0.24)` | Hover & active frame borders | Structural |
+| `--accent` | `#FB713C` (hover `#FF8A5C`) | Primary CTA, accent highlights | `6.93:1` canvas / `6.93:1` dark ink |
+| `--accent-sky` | `#38BDF8` (soft `rgba(56,189,248,0.12)`) | Coordinates, secondary highlights | `9.02:1` vs canvas |
+| `--accent-emerald` | `#34D399` (soft `rgba(52,211,153,0.12)`) | Availability, IXSCAN speed bar | `10.05:1` vs canvas |
 
 ---
 
 ## 3. Typography Rules (Vietnamese-Native + 3-Size Body Discipline)
 
-- **Strictly 2 Font Families** (loaded via `next/font/google` with `vietnamese` + `latin` subsets, `display: "swap"`):
-  1. **Primary Display & UI Sans:** `Be Vietnam Pro` (`--font-sans`, weights `400`, `500`, `600`, `700`) — engineered natively for Vietnamese diacritics so stacked marks (`ệ`, `ữ`, `ộ`, `ắ`) remain razor-sharp at display and body sizes.
-  2. **Technical Mono:** `JetBrains Mono` (`--font-mono`, weights `400`, `500`) — reserved strictly for GitHub handle (`@giakietdev`), route paths, keycaps, and tabular technical timestamps.
+- **Strictly 2 Web Font Families** (loaded via `next/font/google` with `latin` + `vietnamese` subsets, `display: "swap"`; zero `JetBrains Mono` network font):
+  1. **Display & Headings (`--font-display`):** `Be Vietnam Pro` (`600`, `700`) for Hero `<h1>`, section `<h2>`, case study headings, and wordmark so stacked Vietnamese diacritics (`ệ`, `ữ`, `ộ`, `ắ`) render razor-sharp.
+  2. **Body & UI (`--font-sans`):** `Inter` (`400`, `500`, `600`, `700`) for prose, navigation, metrics, and buttons.
+  3. **Code Snippets (`--font-mono`):** Native OS monospace stack (`ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`) used sparingly for technical callouts (such as `syncPrebakedGlass()`).
 - **Scale & Hierarchy:**
-  - **Exempt Hero `<h1>`:** `clamp(2.5rem, 6vw, 4.75rem)`, weight `600`, line-height `1.04`, letter-spacing `-0.035em`, `overflow-wrap: break-word; min-width: 0`.
-  - **Exempt Navbar Wordmark:** `1.125rem` (`18px`), weight `600`, letter-spacing `-0.02em` (noticeably stronger than `14px` nav links).
-  - **Body Step 1 (`--text-heading`):** `1.75rem` (`28px`, responsive `clamp(1.5rem, 2.4vw, 1.875rem)`), weight `600`, line-height `1.2`, letter-spacing `-0.025em` — section `<h2>` titles.
-  - **Body Step 2 (`--text-body`):** `1rem` (`16px`), weight `400` (`500` for `<h3>` & subheadings), line-height `1.65`, measure `<= 65ch` — all prose paragraphs, bullet lists, and card titles (differentiated via weight & ink role, never random intermediate sizes).
-  - **Body Step 3 (`--text-sm`):** `0.875rem` (`14px`), weight `400`/`500`, line-height `1.5` — metadata, nav links, buttons, captions. Zero text `< 13px` above the fold.
-- **Rules:** Sentence case everywhere; `font-variant-numeric: tabular-nums` on all numbers/metrics/years; zero eyebrow kickers above headings; zero `<br><em>` italic word splits; zero fake `01`/`02` numbering.
+  - **Hero `<h1>` (`.text-hero`):** `clamp(2.15rem, 4.3vw, 3.45rem)`, weight `700`, line-height `1.25`, letter-spacing `-0.025em`, `text-wrap: balance`.
+  - **Section `<h2>` (`.text-section-heading`):** `clamp(1.5rem, 2.4vw, 1.875rem)`, weight `700`, line-height `1.26`, letter-spacing `-0.02em`.
+  - **Body (`.text-body-scale`):** `1rem` (`16px`), line-height `1.65`.
+  - **Meta / Controls (`.text-meta-scale`):** `0.875rem` (`14px`), line-height `1.5`.
+- **Copy Discipline:** Sentence case everywhere, `font-variant-numeric: tabular-nums` on numbers, zero em-dashes (`—`) or spaced en-dashes (` – `) in static copy (tight numeric ranges like `1–5 ms` permitted).
 
 ---
 
 ## 4. Component Stylings
 
-- **Header:** Single compact horizontal bar (`64px` height), borderless at `y = 0` so the canvas bleeds to the top edge, transitioning smoothly to a crisp elevated backdrop + `1px` bottom hairline once scrolled. Contains Brand Wordmark, 3 concise anchor links (`Dự án`, `Hành trình`, `Liên hệ` / `Work`, `Journey`, `Contact`), and connected segmented toggles for `VI | EN` and `Light | Dark`.
-- **Buttons & Controls:**
-  - **Primary CTA:** Gently rounded architectural rectangle (`6px` radius), filled with `--accent` (`--bg-canvas` or crisp `#FFFFFF` ink calibrated for >= 6:1 contrast), height `44px`, horizontal padding `20px`, at most **one** primary CTA per content band.
-  - **Segmented Toggles (VI/EN, Theme):** Connected pill-less architectural track (`6px` outer radius, `4px` inner active pill = `outer - padding`), `1px` hairline border, crisp `:focus-visible` ring (`2px solid var(--accent)`, `2px` offset).
-- **Case Study Frames (Zero Nested Card Cages):** Separated by generous whitespace (`64px–96px`) and `1px` top/bottom hairline rules. Wide editorial split (`minmax(0, 1.35fr)` real project screenshot frame on `--bg-surface` with `10px` outer / `6px` inner radius + `minmax(0, 1fr)` structured narrative: title, 2-sentence problem/outcome, plain typographic stack list, verified proof line, and direct link to Case Study detail + live site).
-- **Portrait Frame:** Natural `4:5` editorial frame with subtle `1px` hairline border and warm matte surface (`--bg-surface`), integrating Kiệt's real photo (`public/images/portrait.*`) with clean caption metadata and zero cheesy circular glowing borders.
-- **Icons:** Exclusively `lucide-react` (`16px–18px`, `strokeWidth={1.5}`, `currentColor`). Zero emojis as icons.
+- **Header + `<BrandMark />`:** Sticky `64px` top bar housing the animated `28×28` CAD `<BrandMark />` SVG (registration corners + `>_` stroke draw + Vermilion signal dot), primary nav links, `CommandPalette` (`Ctrl+K` / `⌘K`), mobile drawer button, `LanguageToggle` (`VI | EN`), and `ThemeToggle`.
+- **Hero Stage (`HeroStage.tsx`):** Dual-temperature `.hero-atmosphere-mesh` layered under `.bg-architectural-grid`, Emerald availability pill, rotating 3-phrase bilingual headline with gradient hand-drawn SVG underline, CAD blueprint `4:5` portrait frame with `requestAnimationFrame` mouse parallax (`--px`/`--py`) and 2 desktop-only floating telemetry pills (`1,157+ Tests`, `1–5 ms IXSCAN`), plus 3-card grounding strip with tri-tone semantic dots.
+- **Dual-Row Kinetic Marquee (`PortfolioMarqueeBand.tsx`):** Hairline-bordered band between Hero and Work. Row 1 scrolls 12 core stack pills with crisp inline `20×20` `<TechLogo />` SVGs (`38s`); Row 2 scrolls 7 bilingual verified proof metrics in reverse (`46s`). Includes a single WCAG 2.2.2 `Tạm dừng` / `Chạy tiếp` (`Pause` / `Resume`) button without `aria-pressed` (hidden under reduced motion).
+- **Featured Case Studies (`FeaturedCaseStudies.tsx`):** Balanced 1-2-1 Bento layout for 4 verified case studies (`TravelVN`, `VN.ITJobs`, `ChemVerse VN`, `Antigravity Custom Theme Skill v2.0.1`) with real WebP captures and live GitHub stats (`77★ / 8 Forks` fallback).
+- **Interactive Craft Bento (`CraftSection.tsx`):**
+  - `SpotlightCard`: mouse-tracked `1px` border highlight via `--mouse-x`/`--mouse-y` CSS variables (zero React re-renders).
+  - `QueryBenchmarkWidget`: live `COLLSCAN` (Vermilion warning bar) vs `Compound IXSCAN` (Emerald speed bar, `1–5 ms`) comparison with zero CLS.
+  - `ThemeSwatchWidget`: isolated 60fps mini-preview toggling `Midnight Obsidian`, `WLOP Cosmic`, and `Porcelain Daylight` (`#FAFAFA` + `#C2410C`).
 
 ---
 
-## 5. Layout Principles & Calibrated Motion
+## 5. Motion Craft & Accessibility Guardrails
 
-- **Grid & Container:** Centered architectural container (`max-width: 1160px`, horizontal padding `24px` mobile / `40px` desktop), `overflow-x: clip` on `html, body` (never `hidden`, never `100vw`), `4px` spacing grid across all margins, paddings, and gaps.
-- **Motion Craft:**
-  - Interactive transitions: `180ms cubic-bezier(0.22, 1, 0.36, 1)` targeting explicit properties only (`color`, `background-color`, `border-color`, `opacity`, `transform`) — **never** `transition: all`.
-  - Scroll reveals: Calm `14px` upward settle + opacity fade triggered once in viewport; headline always visible at rest (`opacity: 1` SSR fallback) and all animations collapse cleanly under `@media (prefers-reduced-motion: reduce)`.
+- **Physics-Based Easing:** `--ease-out-expo` (`cubic-bezier(0.22, 1, 0.36, 1)`) and `--ease-spring` (`linear(...)` spring curve with `cubic-bezier(0.34, 1.56, 0.64, 1)` fallback via `@supports`).
+- **Compositor-Only Keyframes:** All animations target `transform`, `opacity`, or tiny inline SVG `stroke-dashoffset` (`pf-brand-draw`, `pf-brand-pop`, `pf-word-swap`, `pf-scribble-draw`, `pf-marquee-x`, `pf-page-enter`).
+- **Opt-In Reduced Motion:** Every spatial or looping animation lives inside `@media (prefers-reduced-motion: no-preference)`. Under `prefers-reduced-motion: reduce`, marquees collapse into static wrapped lists without clones, Hero stays pinned on accent phrase `[0]`, pointer parallax resets to `0px`, and benign color transitions remain intact (no global `0.01ms !important` nuke).
+- **Forced Colors (`@media (forced-colors: active)`):** Atmospheric meshes and dot grids hide cleanly while borders and focus outlines adopt `CanvasText` / `Highlight`.
