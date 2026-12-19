@@ -1,14 +1,14 @@
 export interface BrandMarkProps {
   /** Rendered square pixel size (defaults to 28px for compact Header alignment). */
   size?: number;
-  /** Play one-shot SVG stroke draw + spring pop on mount (CSS-only, reduced-motion safe). */
+  /** Play one-shot GPU mount animation + spring dot pop (CSS-only, reduced-motion safe). */
   animated?: boolean;
   className?: string;
 }
 
 /**
- * Pure inline SVG engineer signature mark combining CAD corner registration
- * brackets with a `>_` prompt chevron and Signal Vermilion status node.
+ * Pure inline SVG engineer monogram (`K`) combining CAD registration corners
+ * with a Signal Vermilion status dot, synchronized 1:1 with `src/app/icon.svg`.
  * Adapts automatically between Light Studio and Dark Carbon-Slate via CSS variables.
  */
 export function BrandMark({
@@ -18,65 +18,52 @@ export function BrandMark({
 }: BrandMarkProps) {
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 64 64"
       width={size}
       height={size}
+      fill="none"
       aria-hidden="true"
       focusable="false"
       data-animate={animated ? "true" : "false"}
       className={`pf-brand shrink-0 ${className}`.trim()}
     >
       <rect
-        x="0.5"
-        y="0.5"
-        width="31"
-        height="31"
-        rx="8"
+        x="1"
+        y="1"
+        width="62"
+        height="62"
+        rx="14"
         fill="var(--brand-tile-bg)"
         stroke="var(--brand-tile-stroke)"
+        strokeWidth="2"
       />
       {/* Subtle CAD registration corners (top-left & bottom-right) */}
       <path
-        d="M4.5 9V5.5H8"
-        fill="none"
+        d="M10 18V10H18"
         stroke="var(--brand-bracket-ink)"
-        strokeWidth="1.25"
+        strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M27.5 23V26.5H24"
-        fill="none"
+        d="M54 46V54H46"
         stroke="var(--brand-bracket-ink)"
-        strokeWidth="1.25"
+        strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Prompt chevron ">" drawn via stroke-dashoffset once on mount */}
+      {/* Monogram "K" synchronized 1:1 with src/app/icon.svg */}
       <path
-        className="pf-brand-chevron"
-        d="M9.5 11.2 14.8 16l-5.3 4.8"
-        fill="none"
-        stroke="var(--brand-glyph-ink)"
-        strokeWidth="2.35"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Underscore cursor "_" */}
-      <rect
-        x="16.4"
-        y="19.6"
-        width="6.8"
-        height="2.4"
-        rx="1.2"
-        fill="var(--brand-signal)"
+        className="pf-brand-monogram"
+        d="M20 18H26.5V30.5L38 18H46L33.5 31.2L46.5 46H38.2L28.8 35.1L26.5 37.5V46H20V18Z"
+        fill="var(--brand-glyph-ink)"
       />
       {/* Signal Vermilion dot: springs in on mount, blinks max 2x on hover */}
       <circle
         className="pf-brand-signal"
-        cx="22.8"
-        cy="10.2"
-        r="2.35"
+        cx="51"
+        cy="13"
+        r="4"
         fill="var(--brand-signal)"
       />
     </svg>

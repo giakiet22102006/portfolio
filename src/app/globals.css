@@ -351,12 +351,14 @@ body {
 /* Kinetic CSS Engine: compositor-only keyframes (transform, opacity, SVG)  */
 /* ------------------------------------------------------------------------ */
 
-@keyframes pf-brand-draw {
+@keyframes pf-brand-monogram-in {
   from {
-    stroke-dashoffset: 24;
+    opacity: 0;
+    transform: scale(0.86);
   }
   to {
-    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -447,9 +449,7 @@ body {
 }
 
 /* Signature BrandMark static defaults */
-.pf-brand-chevron {
-  stroke-dasharray: 24;
-  stroke-dashoffset: 0;
+.pf-brand-monogram {
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -517,21 +517,21 @@ body {
       opacity 220ms linear 140ms;
   }
 
-  .pf-brand-chevron {
-    transition: transform 340ms var(--ease-spring);
+  .pf-brand-monogram {
+    transition: transform 320ms var(--ease-spring);
   }
 
-  .pf-brand[data-animate="true"] .pf-brand-chevron {
-    animation: pf-brand-draw 620ms var(--ease-out-expo) 80ms backwards;
+  .pf-brand[data-animate="true"] .pf-brand-monogram {
+    animation: pf-brand-monogram-in 420ms var(--ease-out-expo) 60ms backwards;
   }
 
   .pf-brand[data-animate="true"] .pf-brand-signal {
-    animation: pf-brand-pop 520ms var(--ease-spring) 380ms backwards;
+    animation: pf-brand-pop 520ms var(--ease-spring) 260ms backwards;
   }
 
-  :where(a, button):hover .pf-brand-chevron,
-  .pf-brand:hover .pf-brand-chevron {
-    transform: translate3d(1.5px, 0, 0);
+  :where(a, button):hover .pf-brand-monogram,
+  .pf-brand:hover .pf-brand-monogram {
+    transform: scale(1.06);
   }
 
   /* Max 2 blinks (~0.96s total), strictly under WCAG 2.3.1 (< 3 flashes/sec) */
