@@ -82,15 +82,17 @@ export function Header() {
             : "border-b border-transparent bg-canvas/80 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-10">
+        <div className="mx-auto flex h-full max-w-[1160px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-10">
           <Link
             href="/"
+            aria-label={profile.fullName}
             onClick={() => setMobileMenuOpen(false)}
-            className="group interactive-link flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[16px] font-bold tracking-[-0.02em] text-ink hover:text-accent sm:text-[17.5px]"
+            className="group interactive-link flex min-w-0 shrink-0 items-center gap-2 whitespace-nowrap text-[15.5px] font-bold tracking-[-0.02em] text-ink hover:text-accent sm:gap-2.5 sm:text-[17.5px]"
           >
             <BrandMark size={28} />
             <span className="flex items-baseline gap-2">
-              <span className="font-display">{profile.fullName}</span>
+              <span className="font-display sm:hidden">{profile.shortName}</span>
+              <span className="hidden font-display sm:inline">{profile.fullName}</span>
               <span className="hidden text-[13px] font-normal text-ink-muted xl:inline">
                 {profile.handle}
               </span>

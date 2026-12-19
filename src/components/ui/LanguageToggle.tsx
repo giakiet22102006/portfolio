@@ -25,7 +25,7 @@ export function LanguageToggle() {
             type="button"
             onClick={() => setLocale(option.code)}
             aria-pressed={isActive}
-            className={`spring-control h-full rounded-md px-2.5 text-[13px] font-medium ${
+            className={`spring-control h-full rounded-md px-2 text-[13px] font-medium sm:px-2.5 ${
               isActive
                 ? "bg-elevated text-ink shadow-[0_1px_2px_rgba(9,9,11,0.08)]"
                 : "text-ink-muted hover:text-ink"

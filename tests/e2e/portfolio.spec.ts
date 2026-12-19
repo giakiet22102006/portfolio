@@ -27,6 +27,19 @@ test.describe("Portfolio E2E verification", () => {
     );
     expect(hasHorizontalOverflow).toBe(false);
 
+    // Ensure every visible header button/link stays strictly inside the viewport (no right-edge clip on 390px mobile)
+    const headerControlsClipped = await page.evaluate(() => {
+      const header = document.querySelector("header");
+      if (!header) return true;
+      const maxRight = document.documentElement.clientWidth + 0.5;
+      const controls = Array.from(header.querySelectorAll("a, button"));
+      return controls.some((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && rect.right > maxRight;
+      });
+    });
+    expect(headerControlsClipped).toBe(false);
+
     expect(consoleErrors).toEqual([]);
   });
 
