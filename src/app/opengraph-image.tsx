@@ -17,8 +17,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F5F3EF",
-          color: "#141413",
+          backgroundColor: "#FAFAFA",
+          color: "#09090B",
           padding: "64px 72px",
           fontFamily: "sans-serif",
         }}
@@ -28,39 +28,40 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: "1px solid rgba(20,20,19,0.14)",
+            borderBottom: "1px solid rgba(9,9,11,0.12)",
             paddingBottom: "24px",
             fontSize: "24px",
-            color: "#4A4844",
+            color: "#3F3F46",
           }}
         >
-          <span style={{ fontWeight: 600, color: "#141413" }}>
+          <span style={{ fontWeight: 700, color: "#09090B" }}>
             Nguyen Gia Kiet
           </span>
-          <span>@giakietdev</span>
+          <span style={{ color: "#0369A1", fontWeight: 600 }}>@giakietdev</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           <div
             style={{
               fontSize: "64px",
-              fontWeight: 600,
+              fontWeight: 700,
               lineHeight: 1.08,
               letterSpacing: "-0.03em",
               maxWidth: "960px",
+              color: "#09090B",
             }}
           >
             Frontend & Full-Stack Web Engineer
           </div>
           <div
             style={{
-              fontSize: "28px",
-              color: "#4A4844",
-              maxWidth: "860px",
-              lineHeight: 1.4,
+              fontSize: "26px",
+              color: "#3F3F46",
+              maxWidth: "960px",
+              lineHeight: 1.45,
             }}
           >
-            TravelVN · VN.ITJobs · Antigravity Custom Theme Skill (74+ Stars)
+            TravelVN · VN.ITJobs · ChemVerse VN · Antigravity Theme Skill (77+ Stars)
           </div>
         </div>
 
@@ -69,14 +70,14 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(20,20,19,0.14)",
+            borderTop: "1px solid rgba(9,9,11,0.12)",
             paddingTop: "24px",
             fontSize: "22px",
-            color: "#625F59",
+            color: "#52525B",
           }}
         >
-          <span>HCMUTE K24 · Ho Chi Minh City</span>
-          <span style={{ color: "#B8350E", fontWeight: 600 }}>
+          <span>HCMUTE K24 · 1,157+ Automated Tests · Ho Chi Minh City</span>
+          <span style={{ color: "#C2410C", fontWeight: 600 }}>
             giakiet2210.work@gmail.com
           </span>
         </div>

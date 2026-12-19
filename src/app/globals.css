@@ -16,27 +16,46 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-sky: var(--accent-sky);
+  --color-accent-sky-soft: var(--accent-sky-soft);
+  --color-accent-emerald: var(--accent-emerald);
+  --color-accent-emerald-soft: var(--accent-emerald-soft);
 }
 
-/* Light Editorial default (:root) */
+/* Crisp Daylight Studio default (:root) - all pairs verified WCAG AA >= 4.5:1 */
 :root {
   color-scheme: light;
-  --bg-canvas: #f5f3ef;
-  --bg-surface: #ebe8e1;
+  --bg-canvas: #fafafa;
+  --bg-surface: #f4f4f5;
   --bg-elevated: #ffffff;
-  --ink-primary: #141413;
-  --ink-secondary: #4a4844;
-  --ink-muted: #55524c;
-  --border-hairline: rgba(20, 20, 19, 0.12);
-  --border-strong: rgba(20, 20, 19, 0.26);
-  --accent: #b8350e;
-  --accent-hover: #992b0a;
+  --ink-primary: #09090b;
+  --ink-secondary: #3f3f46;
+  --ink-muted: #52525b;
+  --border-hairline: rgba(9, 9, 11, 0.1);
+  --border-strong: rgba(9, 9, 11, 0.22);
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
   --accent-ink: #ffffff;
-  --grid-dot: rgba(20, 20, 19, 0.16);
-  --spotlight-border: rgba(184, 53, 14, 0.44);
-  --spotlight-glow: rgba(184, 53, 14, 0.045);
-  --card-shadow-rest: 0 1px 2px rgba(20, 20, 19, 0.04);
-  --card-shadow-hover: 0 14px 30px -18px rgba(20, 20, 19, 0.22);
+  --accent-sky: #0369a1;
+  --accent-sky-soft: #e0f2fe;
+  --accent-emerald: #047857;
+  --accent-emerald-soft: #ecfdf5;
+  --grid-dot: rgba(9, 9, 11, 0.14);
+  --spotlight-border: rgba(194, 65, 12, 0.42);
+  --spotlight-glow: rgba(194, 65, 12, 0.045);
+  --card-shadow-rest: 0 1px 2px rgba(9, 9, 11, 0.045);
+  --card-shadow-hover: 0 14px 30px -18px rgba(9, 9, 11, 0.2);
+
+  /* Signature BrandMark surface tokens */
+  --brand-tile-bg: #09090b;
+  --brand-tile-stroke: rgba(255, 255, 255, 0.12);
+  --brand-glyph-ink: #fafafa;
+  --brand-bracket-ink: rgba(250, 250, 250, 0.44);
+  --brand-signal: #fb713c;
+
+  /* Physics-based motion easing with progressive linear() spring upgrade */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* 3-size body discipline below hero */
   --text-heading: clamp(1.5rem, 2.4vw, 1.875rem);
@@ -44,26 +63,47 @@
   --text-sm: 0.875rem;
 }
 
-/* Dark Engineering override synced with <meta name="color-scheme"> and data-theme */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017,
+      1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%,
+      1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
+      0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+    );
+  }
+}
+
+/* Deep Carbon-Slate Dark override synced with <meta name="color-scheme"> and data-theme */
 :root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg-canvas: #0e0f11;
-  --bg-surface: #16181c;
-  --bg-elevated: #1d2026;
-  --ink-primary: #f2f0ec;
-  --ink-secondary: #b5b1aa;
-  --ink-muted: #96928b;
-  --border-hairline: rgba(242, 240, 236, 0.12);
-  --border-strong: rgba(242, 240, 236, 0.28);
-  --accent: #f06435;
-  --accent-hover: #ff7a4d;
-  --accent-ink: #0e0f11;
-  --grid-dot: rgba(242, 240, 236, 0.14);
-  --spotlight-border: rgba(240, 100, 53, 0.54);
-  --spotlight-glow: rgba(240, 100, 53, 0.065);
-  --card-shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --card-shadow-hover: 0 18px 36px -18px rgba(0, 0, 0, 0.72);
+  --bg-canvas: #0b0e14;
+  --bg-surface: #121620;
+  --bg-elevated: #181e2b;
+  --ink-primary: #f4f4f5;
+  --ink-secondary: #b4bac6;
+  --ink-muted: #8d96a6;
+  --border-hairline: rgba(244, 244, 245, 0.1);
+  --border-strong: rgba(244, 244, 245, 0.24);
+  --accent: #fb713c;
+  --accent-hover: #ff8a5c;
+  --accent-ink: #0b0e14;
+  --accent-sky: #38bdf8;
+  --accent-sky-soft: rgba(56, 189, 248, 0.12);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.12);
+  --grid-dot: rgba(244, 244, 245, 0.13);
+  --spotlight-border: rgba(251, 113, 60, 0.52);
+  --spotlight-glow: rgba(251, 113, 60, 0.065);
+  --card-shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.38);
+  --card-shadow-hover: 0 18px 36px -18px rgba(0, 0, 0, 0.76);
+
+  --brand-tile-bg: #181e2b;
+  --brand-tile-stroke: rgba(244, 244, 245, 0.16);
+  --brand-glyph-ink: #f4f4f5;
+  --brand-bracket-ink: rgba(244, 244, 245, 0.38);
+  --brand-signal: #fb713c;
 }
 
 html {
@@ -138,7 +178,7 @@ body {
   position: fixed;
   top: 12px;
   left: 12px;
-  z-index: 60;
+  z-index: 70;
   padding: 10px 16px;
   border-radius: 6px;
   background-color: var(--accent);
@@ -146,7 +186,7 @@ body {
   font-size: var(--text-sm);
   font-weight: 500;
   transform: translateY(-160%);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 160ms var(--ease-out-expo);
 }
 
 .skip-link:focus {
@@ -156,14 +196,22 @@ body {
 /* Calm opt-in hover elevation for architectural frames */
 .interactive-link {
   transition:
-    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    background-color 180ms var(--ease-out-expo);
+}
+
+.spring-control {
+  transition:
+    color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    background-color 180ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo);
 }
 
 .media-zoom {
   @media (prefers-reduced-motion: no-preference) {
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 280ms var(--ease-out-expo);
   }
 }
 
@@ -181,6 +229,20 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 90% 82% at 50% 38%, #000 50%, transparent 100%);
 }
 
+/* Dual-temperature Daylight Studio / Carbon-Slate ambient depth behind Hero */
+.hero-atmosphere-mesh {
+  background:
+    radial-gradient(ellipse 48% 54% at 84% 24%, rgba(234, 88, 12, 0.085), transparent 68%),
+    radial-gradient(ellipse 46% 52% at 14% 20%, rgba(14, 165, 233, 0.075), transparent 68%);
+}
+
+:root[data-theme="dark"] .hero-atmosphere-mesh,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .hero-atmosphere-mesh {
+  background:
+    radial-gradient(ellipse 48% 54% at 84% 24%, rgba(251, 113, 60, 0.09), transparent 68%),
+    radial-gradient(ellipse 46% 52% at 14% 20%, rgba(56, 189, 248, 0.07), transparent 68%);
+}
+
 /* Asymmetric Bento surface with zero-rerender mouse-tracked 1px spotlight border */
 .bento-card {
   position: relative;
@@ -189,8 +251,8 @@ body {
   background-color: var(--bg-elevated);
   box-shadow: var(--card-shadow-rest);
   transition:
-    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 180ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo);
 }
 
 .bento-card:hover {
@@ -206,7 +268,7 @@ body {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 220ms var(--ease-out-expo);
 }
 
 /* 1px border ring highlighted along pointer position */
@@ -255,22 +317,18 @@ body {
 .case-study-frame {
   box-shadow: var(--card-shadow-rest);
   transition:
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 200ms var(--ease-out-expo),
+    box-shadow 240ms var(--ease-out-expo);
 }
 
 .group:hover .case-study-frame {
   border-color: var(--border-strong);
   box-shadow: var(--card-shadow-hover);
-  @media (prefers-reduced-motion: no-preference) {
-    transform: translateY(-2px);
-  }
 }
 
 .arrow-slide {
   @media (prefers-reduced-motion: no-preference) {
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 220ms var(--ease-spring);
   }
 }
 
@@ -284,7 +342,293 @@ body {
   transform-origin: left center;
   @media (prefers-reduced-motion: no-preference) {
     transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 320ms var(--ease-out-expo),
+      background-color 200ms var(--ease-out-expo);
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Kinetic CSS Engine: compositor-only keyframes (transform, opacity, SVG)  */
+/* ------------------------------------------------------------------------ */
+
+@keyframes pf-brand-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pf-brand-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pf-brand-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes pf-word-swap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pf-scribble-draw {
+  from {
+    stroke-dashoffset: 260;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pf-marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pf-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Route progress bar pinned to top edge (zero React re-renders, scaleX on GPU) */
+.pf-route-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-sky));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.pf-route-progress[data-state="loading"] {
+  opacity: 1;
+  transform: scaleX(0.82);
+  transition: opacity 120ms linear;
+}
+
+.pf-route-progress[data-state="done"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition: opacity 220ms linear 140ms;
+}
+
+/* Signature BrandMark static defaults */
+.pf-brand-chevron {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pf-brand-signal {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Hero kinetic underline + CAD parallax base states */
+.pf-scribble-path {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+}
+
+.pf-cad-stage {
+  --px: 0px;
+  --py: 0px;
+}
+
+.pf-parallax-card {
+  transform: translate3d(calc(var(--px, 0px) * 0.5), calc(var(--py, 0px) * 0.5), 0);
+}
+
+.pf-parallax-pill-a {
+  transform: translate3d(calc(var(--px, 0px) * -0.9), calc(var(--py, 0px) * -0.9), 0);
+}
+
+.pf-parallax-pill-b {
+  transform: translate3d(calc(var(--px, 0px) * 0.85), calc(var(--py, 0px) * 0.85), 0);
+}
+
+/* Dual-row Kinetic Marquee base styles */
+.pf-marquee {
+  --pf-marquee-duration: 38s;
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.pf-marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Opt-in Motion: all spatial/looping animations guarded by no-preference   */
+/* ------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .pf-page-enter {
+    animation: pf-page-enter 220ms var(--ease-out-expo) backwards;
+  }
+
+  .pf-route-progress[data-state="loading"] {
+    transition:
+      transform 8s cubic-bezier(0.08, 0.82, 0.17, 1),
+      opacity 120ms linear;
+  }
+
+  .pf-route-progress[data-state="done"] {
+    transition:
+      transform 200ms var(--ease-out-expo),
+      opacity 220ms linear 140ms;
+  }
+
+  .pf-brand-chevron {
+    transition: transform 340ms var(--ease-spring);
+  }
+
+  .pf-brand[data-animate="true"] .pf-brand-chevron {
+    animation: pf-brand-draw 620ms var(--ease-out-expo) 80ms backwards;
+  }
+
+  .pf-brand[data-animate="true"] .pf-brand-signal {
+    animation: pf-brand-pop 520ms var(--ease-spring) 380ms backwards;
+  }
+
+  :where(a, button):hover .pf-brand-chevron,
+  .pf-brand:hover .pf-brand-chevron {
+    transform: translate3d(1.5px, 0, 0);
+  }
+
+  /* Max 2 blinks (~0.96s total), strictly under WCAG 2.3.1 (< 3 flashes/sec) */
+  :where(a, button):hover .pf-brand .pf-brand-signal,
+  .pf-brand:hover .pf-brand-signal {
+    animation: pf-brand-blink 480ms ease-in-out 2;
+  }
+
+  .pf-word-swap {
+    animation: pf-word-swap 340ms var(--ease-out-expo) backwards;
+  }
+
+  .pf-scribble-path {
+    animation: pf-scribble-draw 760ms var(--ease-out-expo) 120ms backwards;
+  }
+
+  .pf-parallax-card,
+  .pf-parallax-pill-a,
+  .pf-parallax-pill-b {
+    transition: transform 240ms var(--ease-out-expo);
+  }
+
+  .pf-marquee .pf-marquee-track {
+    animation: pf-marquee-x var(--pf-marquee-duration) linear infinite;
+  }
+
+  .pf-marquee[data-reverse="true"] .pf-marquee-track {
+    animation-direction: reverse;
+  }
+
+  .pf-marquee:hover .pf-marquee-track,
+  .pf-marquee:focus-within .pf-marquee-track,
+  .pf-marquee[data-paused="true"] .pf-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .case-study-frame {
+    transition:
+      border-color 200ms var(--ease-out-expo),
+      box-shadow 240ms var(--ease-out-expo),
+      transform 400ms var(--ease-spring);
+  }
+
+  .group:hover .case-study-frame {
+    transform: translateY(-2px);
+  }
+
+  .spring-control {
+    transition:
+      color 180ms var(--ease-out-expo),
+      border-color 180ms var(--ease-out-expo),
+      background-color 180ms var(--ease-out-expo),
+      box-shadow 200ms var(--ease-out-expo),
+      transform 320ms var(--ease-spring);
+  }
+
+  .spring-control:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-marquee-clone {
+    display: none;
+  }
+
+  .pf-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .pf-marquee-track {
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .pf-parallax-card,
+  .pf-parallax-pill-a,
+  .pf-parallax-pill-b {
+    transform: none;
+  }
+}
+
+/* High-contrast / Windows Forced Colors support */
+@media (forced-colors: active) {
+  .hero-atmosphere-mesh,
+  .bg-architectural-grid {
+    display: none;
+  }
+
+  .bento-card,
+  .case-study-frame,
+  .pf-marquee {
+    border-color: CanvasText;
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
   }
 }
