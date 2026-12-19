@@ -175,7 +175,7 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
         {/* Seamless 2-column product-grade Hero composition */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Emerald availability pill + Kinetic headline + narrative + CTAs */}
-          <div className="space-y-6 lg:col-span-7">
+          <div className="space-y-5 lg:col-span-7">
             <div className="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-accent-emerald/25 bg-accent-emerald-soft px-3.5 py-1.5 text-[13px] leading-snug font-medium text-accent-emerald shadow-2xs sm:rounded-full">
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-emerald opacity-60 motion-reduce:hidden" />
@@ -184,53 +184,70 @@ export function HeroStage({ portraitSrc, isRealPortrait }: HeroStageProps) {
               <span>{dict.hero.availability}</span>
             </div>
 
-            <h1
-              id="hero-heading"
-              onMouseEnter={() => setHeadingPaused(true)}
-              onMouseLeave={() => setHeadingPaused(false)}
-              onFocus={() => setHeadingPaused(true)}
-              onBlur={() => setHeadingPaused(false)}
-              className="text-hero max-w-[19ch] text-ink"
-            >
-              {dict.hero.headlinePrefix}{" "}
-              <span className="relative inline-block max-w-full pb-1 align-baseline text-accent">
-                <span
-                  key={`${locale}-${activeIndex}`}
-                  className="pf-word-swap inline-block"
-                >
-                  {activeAccent}
-                </span>
-                <svg
-                  key={`underline-${locale}-${activeIndex}`}
-                  viewBox="0 0 240 12"
-                  fill="none"
-                  preserveAspectRatio="none"
+            {/* Grid-stacked ghost sizers lock headline height across all rotating accents (0px CLS) */}
+            <div className="grid items-start">
+              {accents.map((accent) => (
+                <div
+                  key={`sizer-${locale}-${accent}`}
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-1 left-0 h-[8px] w-full"
+                  className="text-hero pointer-events-none invisible max-w-[19ch] select-none [grid-area:1/1]"
                 >
-                  <defs>
-                    <linearGradient
-                      id={underlineGradientId}
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="0%"
-                    >
-                      <stop offset="0%" stopColor="var(--accent)" />
-                      <stop offset="100%" stopColor="var(--accent-sky)" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    className="pf-scribble-path"
-                    d="M3 8.8C60 2.6 152 2.4 237 8"
-                    stroke={`url(#${underlineGradientId})`}
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>{" "}
-              {dict.hero.headlineSuffix}
-            </h1>
+                  {dict.hero.headlinePrefix}{" "}
+                  <span className="inline-block max-w-full pb-1 align-baseline">
+                    {accent}
+                  </span>{" "}
+                  {dict.hero.headlineSuffix}
+                </div>
+              ))}
+
+              <h1
+                id="hero-heading"
+                onMouseEnter={() => setHeadingPaused(true)}
+                onMouseLeave={() => setHeadingPaused(false)}
+                onFocus={() => setHeadingPaused(true)}
+                onBlur={() => setHeadingPaused(false)}
+                className="text-hero max-w-[19ch] text-ink [grid-area:1/1]"
+              >
+                {dict.hero.headlinePrefix}{" "}
+                <span className="relative inline-block max-w-full pb-1 align-baseline text-accent">
+                  <span
+                    key={`${locale}-${activeIndex}`}
+                    className="pf-word-swap inline-block"
+                  >
+                    {activeAccent}
+                  </span>
+                  <svg
+                    key={`underline-${locale}-${activeIndex}`}
+                    viewBox="0 0 240 12"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1 left-0 h-[8px] w-full"
+                  >
+                    <defs>
+                      <linearGradient
+                        id={underlineGradientId}
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="0%"
+                      >
+                        <stop offset="0%" stopColor="var(--accent)" />
+                        <stop offset="100%" stopColor="var(--accent-sky)" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      className="pf-scribble-path"
+                      d="M3 8.8C60 2.6 152 2.4 237 8"
+                      stroke={`url(#${underlineGradientId})`}
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>{" "}
+                {dict.hero.headlineSuffix}
+              </h1>
+            </div>
 
             <p className="text-body-scale max-w-[52ch] text-ink-secondary">
               {dict.hero.supporting}

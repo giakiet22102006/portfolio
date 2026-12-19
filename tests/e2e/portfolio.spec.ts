@@ -196,4 +196,25 @@ test.describe("Portfolio E2E verification", () => {
     );
     expect(hasHorizontalOverflow).toBe(false);
   });
+
+  test("locks Hero CTA vertical position when rotating headline accents change line count", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const heading = page.getByRole("heading", { level: 1 });
+    const primaryCta = page.locator('section#top a[href="#work"]');
+
+    await expect(heading).toContainText("sắc nét");
+    const boxBefore = await primaryCta.boundingBox();
+    expect(boxBefore).not.toBeNull();
+
+    // Wait for the 3.6s accent rotation to advance from 3-line to 4-line phrase
+    await expect(heading).toContainText("chuẩn kiểm thử", { timeout: 6500 });
+    await expect(heading).not.toContainText("sắc nét");
+
+    const boxAfter = await primaryCta.boundingBox();
+    expect(boxAfter).not.toBeNull();
+    expect(Math.abs(boxAfter!.y - boxBefore!.y)).toBeLessThanOrEqual(1);
+  });
 });
