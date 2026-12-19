@@ -43,14 +43,14 @@ const THEME_PRESETS: Record<PresetId, ThemePreset> = {
   },
   editorial: {
     id: "editorial",
-    background: "linear-gradient(135deg, #f5f3ef 0%, #ebe8e1 100%)",
-    panel: "rgba(255, 255, 255, 0.94)",
-    border: "rgba(20, 20, 19, 0.16)",
-    ink: "#141413",
-    muted: "#55524c",
-    accent: "#b8350e",
+    background: "linear-gradient(135deg, #fafafa 0%, #f4f4f5 100%)",
+    panel: "rgba(255, 255, 255, 0.96)",
+    border: "rgba(9, 9, 11, 0.14)",
+    ink: "#09090b",
+    muted: "#52525b",
+    accent: "#c2410c",
     accentInk: "#ffffff",
-    swatch: "#b8350e",
+    swatch: "#c2410c",
   },
 };
 
@@ -99,9 +99,9 @@ export function ThemeSwatchWidget() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActivePreset(option.id)}
-                className={`interactive-link inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium ${
+                className={`spring-control inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium ${
                   isSelected
-                    ? "border-hairline-strong bg-surface text-ink"
+                    ? "border-hairline-strong bg-surface text-ink shadow-2xs"
                     : "border-hairline bg-canvas/60 text-ink-muted hover:border-hairline-strong hover:text-ink"
                 }`}
               >

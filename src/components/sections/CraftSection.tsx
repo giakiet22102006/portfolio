@@ -48,24 +48,36 @@ export function CraftSection() {
 
                   <dl className="grid grid-cols-1 gap-4 border-t border-hairline pt-5 sm:grid-cols-3">
                     <div className="space-y-1">
-                      <dt className="text-meta-scale font-medium text-ink">
-                        {dict.craft.frontendPrinciples.performanceLabel}
+                      <dt className="flex items-center gap-2 text-meta-scale font-medium text-ink">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-sky"
+                        />
+                        <span>{dict.craft.frontendPrinciples.performanceLabel}</span>
                       </dt>
                       <dd className="text-meta-scale text-ink-muted">
                         {dict.craft.frontendPrinciples.performanceDetail}
                       </dd>
                     </div>
                     <div className="space-y-1">
-                      <dt className="text-meta-scale font-medium text-ink">
-                        {dict.craft.frontendPrinciples.accessibilityLabel}
+                      <dt className="flex items-center gap-2 text-meta-scale font-medium text-ink">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-emerald"
+                        />
+                        <span>{dict.craft.frontendPrinciples.accessibilityLabel}</span>
                       </dt>
                       <dd className="text-meta-scale text-ink-muted">
                         {dict.craft.frontendPrinciples.accessibilityDetail}
                       </dd>
                     </div>
                     <div className="space-y-1">
-                      <dt className="text-meta-scale font-medium text-ink">
-                        {dict.craft.frontendPrinciples.motionLabel}
+                      <dt className="flex items-center gap-2 text-meta-scale font-medium text-ink">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        />
+                        <span>{dict.craft.frontendPrinciples.motionLabel}</span>
                       </dt>
                       <dd className="text-meta-scale text-ink-muted">
                         {dict.craft.frontendPrinciples.motionDetail}

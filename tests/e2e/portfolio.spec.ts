@@ -125,4 +125,62 @@ test.describe("Portfolio E2E verification", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });
+
+  test("toggles Dual-Row Marquee pause control (WCAG 2.2.2) in VI and EN without aria-pressed", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const pauseBtn = page.getByRole("button", { name: "Tạm dừng", exact: true });
+    await expect(pauseBtn).toBeVisible();
+    await expect(pauseBtn).not.toHaveAttribute("aria-pressed");
+
+    await pauseBtn.click();
+    const resumeBtn = page.getByRole("button", { name: "Chạy tiếp", exact: true });
+    await expect(resumeBtn).toBeVisible();
+    await expect(resumeBtn).not.toHaveAttribute("aria-pressed");
+
+    const pausedStates = await page.locator(".pf-marquee").evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute("data-paused"))
+    );
+    expect(pausedStates).toEqual(["true", "true"]);
+
+    await resumeBtn.click();
+    await expect(page.getByRole("button", { name: "Tạm dừng", exact: true })).toBeVisible();
+
+    // Switch to EN and verify English labels + no aria-pressed
+    await page.getByRole("button", { name: "EN", exact: true }).click();
+    const enPauseBtn = page.getByRole("button", { name: "Pause", exact: true });
+    await expect(enPauseBtn).toBeVisible();
+    await expect(enPauseBtn).not.toHaveAttribute("aria-pressed");
+
+    await enPauseBtn.click();
+    await expect(page.getByRole("button", { name: "Resume", exact: true })).toBeVisible();
+  });
+
+  test("respects prefers-reduced-motion: reduce for marquee and hero accent rotation", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+
+    // Pause control hides when reduced motion is active
+    await expect(page.getByRole("button", { name: "Tạm dừng", exact: true })).toBeHidden();
+
+    // Marquee tracks run no CSS animation under reduced motion
+    const animationNames = await page
+      .locator(".pf-marquee-track")
+      .evaluateAll((tracks) => tracks.map((track) => getComputedStyle(track).animationName));
+    expect(animationNames.every((name) => name === "none")).toBe(true);
+
+    // Hero stays pinned to initial accent phrase [0]
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "Xây dựng ứng dụng web sắc nét"
+    );
+
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(hasHorizontalOverflow).toBe(false);
+  });
 });

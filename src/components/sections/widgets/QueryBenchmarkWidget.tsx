@@ -21,7 +21,7 @@ export function QueryBenchmarkWidget() {
           <div className="space-y-1">
             <h3 className="flex items-center gap-2 text-body-scale font-semibold text-ink">
               <Database
-                className="h-4 w-4 shrink-0 text-accent"
+                className="h-4 w-4 shrink-0 text-accent-emerald"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -41,9 +41,9 @@ export function QueryBenchmarkWidget() {
             type="button"
             aria-pressed={mode === "collscan"}
             onClick={() => setMode("collscan")}
-            className={`interactive-link whitespace-nowrap rounded-md px-2 py-1.5 text-[12px] font-medium sm:px-3 sm:text-[13px] ${
+            className={`spring-control whitespace-nowrap rounded-md px-2 py-1.5 text-[12px] font-medium sm:px-3 sm:text-[13px] ${
               mode === "collscan"
-                ? "bg-elevated text-ink shadow-xs"
+                ? "bg-elevated text-accent shadow-xs"
                 : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -53,9 +53,9 @@ export function QueryBenchmarkWidget() {
             type="button"
             aria-pressed={mode === "ixscan"}
             onClick={() => setMode("ixscan")}
-            className={`interactive-link whitespace-nowrap rounded-md px-2 py-1.5 text-[12px] font-medium sm:px-3 sm:text-[13px] ${
+            className={`spring-control whitespace-nowrap rounded-md px-2 py-1.5 text-[12px] font-medium sm:px-3 sm:text-[13px] ${
               mode === "ixscan"
-                ? "bg-elevated text-accent shadow-xs"
+                ? "bg-elevated text-accent-emerald shadow-xs"
                 : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -71,7 +71,7 @@ export function QueryBenchmarkWidget() {
             <span className="shrink-0 text-ink-muted">{copy.latencyLabel}</span>
             <span
               className={`whitespace-nowrap text-right font-semibold tabular-nums-strict ${
-                isIndexed ? "text-accent" : "text-ink"
+                isIndexed ? "text-accent-emerald" : "text-accent"
               }`}
             >
               {isIndexed ? copy.ixscanLatency : copy.collscanLatency}
@@ -84,7 +84,7 @@ export function QueryBenchmarkWidget() {
           >
             <div
               className={`latency-bar-fill h-full w-full rounded-[3px] ${
-                isIndexed ? "bg-accent" : "bg-ink-secondary"
+                isIndexed ? "bg-accent-emerald" : "bg-accent"
               }`}
               style={{ transform: `scaleX(${scaleX})` }}
             />

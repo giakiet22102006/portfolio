@@ -108,4 +108,25 @@ describe("Portfolio data integrity", () => {
       profile.links.linkedin,
     ]);
   });
+
+  it("validates kinetic hero accents, marquee proof parity, and Daylight preset label", () => {
+    expect(vi.hero.headlineAccents).toHaveLength(3);
+    expect(en.hero.headlineAccents).toHaveLength(3);
+    expect(vi.hero.headlineAccents[0]).toBe(vi.hero.headlineAccent);
+    expect(en.hero.headlineAccents[0]).toBe(en.hero.headlineAccent);
+    expect(vi.hero.headlineAccents[0]).toBe("sắc nét");
+    expect(en.hero.headlineAccents[0]).toBe("crisp web software");
+
+    expect(vi.marquee.proofItems).toHaveLength(7);
+    expect(en.marquee.proofItems).toHaveLength(7);
+    expect(vi.marquee.proofItems.length).toBe(en.marquee.proofItems.length);
+    expect(vi.marquee.pauseLabel).not.toBe(vi.marquee.resumeLabel);
+    expect(en.marquee.pauseLabel).not.toBe(en.marquee.resumeLabel);
+
+    expect(vi.craft.themePreview.presetEditorial).toBe("Porcelain Daylight");
+    expect(en.craft.themePreview.presetEditorial).toBe("Porcelain Daylight");
+
+    const serialized = JSON.stringify({ vi, en, profile, skillGroups, milestones, projects });
+    expect(serialized).not.toContain("giakiet22102006");
+  });
 });

@@ -41,7 +41,7 @@ export function FeaturedCaseStudies({
             </span>
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface/80 px-3 py-1 tabular-nums-strict">
-            <GitFork className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.75} aria-hidden="true" />
+            <GitFork className="h-3.5 w-3.5 text-accent-sky" strokeWidth={1.75} aria-hidden="true" />
             <span>
               {liveStats.forks} {dict.work.forksLabel}
             </span>
@@ -79,7 +79,7 @@ export function FeaturedCaseStudies({
       <Link
         href={`/projects/${project.slug}`}
         aria-label={`${dict.work.readCaseStudy}: ${project.name}`}
-        className="group/cta interactive-link inline-flex items-center gap-1.5 text-meta-scale font-semibold text-accent hover:text-accent-hover"
+        className="group/cta spring-control inline-flex items-center gap-1.5 text-meta-scale font-semibold text-accent hover:text-accent-hover"
       >
         <span>{dict.work.readCaseStudy}</span>
         <ArrowRight className="arrow-slide h-4 w-4" strokeWidth={1.75} aria-hidden="true" />

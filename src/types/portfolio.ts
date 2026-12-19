@@ -56,6 +56,7 @@ export interface Dictionary {
     headline: string;
     headlinePrefix: string;
     headlineAccent: string;
+    headlineAccents: [string, string, string];
     headlineSuffix: string;
     supporting: string;
     primaryCta: string;
@@ -67,6 +68,16 @@ export interface Dictionary {
     verificationLabel: string;
     verificationValue: string;
     verificationNote: string;
+    floatingMetricTests: string;
+    floatingMetricLatency: string;
+  };
+  marquee: {
+    sectionLabel: string;
+    skillsLabel: string;
+    proofLabel: string;
+    pauseLabel: string;
+    resumeLabel: string;
+    proofItems: string[];
   };
   work: {
     heading: string;

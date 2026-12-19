@@ -4,6 +4,7 @@ import { FeaturedCaseStudies } from "@/components/sections/FeaturedCaseStudies";
 import { HeroStage } from "@/components/sections/HeroStage";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { MoreOnGitHub } from "@/components/sections/MoreOnGitHub";
+import { PortfolioMarqueeBand } from "@/components/sections/PortfolioMarqueeBand";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { resolvePortraitSrc } from "@/lib/assets";
@@ -56,6 +57,7 @@ export default async function HomePage() {
   return (
     <>
       <HeroStage portraitSrc={portraitSrc} isRealPortrait={isRealPhoto} />
+      <PortfolioMarqueeBand />
       <FeaturedCaseStudies
         projects={projects}
         githubStatsBySlug={githubStatsBySlug}
