@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { RouteProgressBar } from "@/components/motion/RouteProgressBar";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
 import { vi } from "@/data/locales/vi";
 import { buildPersonJsonLd, getSiteUrl } from "@/lib/seo";
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 // Tiny synchronous anti-FOUC bootstrap script executed before first paint.
-// Default is Light Editorial; only switches if user explicitly saved "dark".
+// Default is Crisp Daylight Studio; only switches if user explicitly saved "dark".
 const THEME_BOOTSTRAP_SCRIPT = `
 (function() {
   try {
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="min-h-screen bg-canvas text-ink antialiased">
+        <RouteProgressBar />
         <LocaleProvider>
           <Header />
           <main id="main-content">{children}</main>

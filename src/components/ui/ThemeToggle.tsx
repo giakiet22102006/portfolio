@@ -19,7 +19,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="interactive-link inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface/60 text-ink hover:border-hairline-strong hover:bg-elevated"
+      className="spring-control inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface/60 text-ink hover:border-hairline-strong hover:bg-elevated"
     >
       {theme === "light" ? (
         <Moon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

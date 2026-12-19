@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -85,21 +86,24 @@ export function Header() {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="interactive-link flex shrink-0 items-baseline gap-2.5 whitespace-nowrap text-[16.5px] font-bold tracking-[-0.02em] text-ink hover:text-accent sm:text-[18px]"
+            className="group interactive-link flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[16px] font-bold tracking-[-0.02em] text-ink hover:text-accent sm:text-[17.5px]"
           >
-            <span className="font-display">{profile.fullName}</span>
-            <span className="hidden text-[13px] font-normal text-ink-muted xl:inline">
-              {profile.handle}
+            <BrandMark size={28} />
+            <span className="flex items-baseline gap-2">
+              <span className="font-display">{profile.fullName}</span>
+              <span className="hidden text-[13px] font-normal text-ink-muted xl:inline">
+                {profile.handle}
+              </span>
             </span>
           </Link>
 
           <div className="flex items-center gap-4 sm:gap-6">
-            <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="interactive-link shrink-0 whitespace-nowrap text-meta-scale font-medium text-ink-secondary hover:text-ink"
+                  className="spring-control shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-meta-scale font-medium text-ink-secondary hover:bg-surface/80 hover:text-ink"
                 >
                   {item.label}
                 </Link>
@@ -114,7 +118,7 @@ export function Header() {
                 aria-controls="mobile-primary-nav"
                 aria-label={mobileMenuOpen ? dict.nav.closeMenu : dict.nav.openMenu}
                 onClick={() => setMobileMenuOpen((open) => !open)}
-                className="interactive-link inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface/60 text-ink hover:border-hairline-strong hover:bg-elevated lg:hidden"
+                className="spring-control inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface/60 text-ink hover:border-hairline-strong hover:bg-elevated lg:hidden"
               >
                 {mobileMenuOpen ? (
                   <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
